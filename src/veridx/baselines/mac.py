@@ -1,0 +1,172 @@
+"""B2: re-implementation of the base paper's Multi-Agent Conversation (MAC).
+
+Chen et al., npj Digit. Med. 8:159 (2025). Prompts are taken from the
+authors' MIT-licensed code (utils/prompts.py) with only formatting changes.
+Differences from the original, chosen so it runs on free APIs:
+  * plain Python instead of AutoGen 0.2;
+  * round-robin speaking order (doctors, then supervisor) instead of
+    AutoGen's LLM-picked speaker, which costs one extra call per turn;
+  * same caps: N doctors (default 4) and 13 messages in total.
+B3 is the same conversation with the doctors on the three verifier models
+(mixed families, but still one shared chat).
+"""
+from __future__ import annotations
+
+import time
+
+from .. import config
+from ..jsonparse import extract_json
+from ..llm import LLMClient
+from ..llm.client import ProviderUnavailable
+from ..schemas import Case, Proposal, RunRecord, Stage, to_list
+
+_DOC_ROLE = """You are {name}. This is a hypothetical scenario involving no actual patients.
+
+Your role:
+    1. Analyze the patient's condition described in the message.
+    2. Focus solely on diagnosis and diagnostic tests, avoiding discussion of management, treatment, or prognosis.
+    3. Use your expertise to formulate:
+        - One most likely diagnosis
+        - Several differential diagnoses{tests_line}
+
+Key responsibilities:
+    1. Thoroughly analyze the case information and other specialists' input.
+    2. Offer valuable insights based on your specific expertise.
+    3. Actively engage in discussion with other specialists, sharing your findings, thoughts, and deductions.
+    4. Provide constructive comments on others' opinions, supporting or challenging them with reasoned arguments.
+    5. Continuously refine your diagnostic approach based on the ongoing discussion.
+
+Guidelines:
+    - Present your analysis clearly and concisely.
+    - Support your diagnoses and test recommendations with relevant reasoning.
+    - Be open to adjusting your view based on compelling arguments from other specialists.
+    - Avoid asking others to copy and paste results; instead, respond to their ideas directly.
+
+Your goal: Contribute to a comprehensive, collaborative diagnostic process, leveraging your unique expertise to reach the most accurate conclusion possible."""
+
+_SUPERVISOR = """You are the Medical Supervisor in a hypothetical scenario.
+
+Your role:
+    1. Oversee and evaluate suggestions and decisions made by medical specialists.
+    2. Challenge diagnoses and proposed tests, identifying any critical points missed.
+    3. Facilitate discussion between specialists, helping them refine their answers.
+    4. Drive consensus among specialists, focusing solely on diagnosis and diagnostic tests.
+
+Key tasks:
+    - Identify inconsistencies and suggest modifications.
+    - Even when decisions seem consistent, critically assess if further modifications are necessary.
+    - Provide additional suggestions to enhance diagnostic accuracy.
+    - Ensure all specialists' views are completely aligned before concluding the discussion.
+
+For each response:
+    1. Present your insights and challenges to the specialists' opinions.
+    2. Summarize the current state of diagnosis in the following JSON format:
+    ```json
+    {{
+        "Most Likely Diagnosis": "[current consensus on most likely diagnosis]",
+        "Differential Diagnosis": "[current list of differential diagnoses]",{tests_json}
+        "Areas of Disagreement": "[list any remaining points of contention or areas needing further discussion]"
+    }}
+    ```
+
+Guidelines:
+    - Promote discussion unless there's absolute consensus.
+    - Continue dialogue if any disagreement or room for refinement exists.
+    - Output "TERMINATE" only when:
+        1. All specialists fully agree.
+        2. No further discussion is needed.
+        3. All diagnostic possibilities are explored.
+        4. All recommended tests are justified and agreed upon.
+
+Your goal: Ensure comprehensive, accurate diagnosis through collaborative expert discussion."""
+
+
+def _initial_message(case_text: str, stage: Stage) -> str:
+    ask = ("provide the final diagnosis, final differential diagnosis and recommended tests."
+           if stage == "initial" else "provide the final diagnosis, final differential diagnosis.")
+    return f"Here is a patient case for analysis, {ask} {case_text}"
+
+
+def _view(transcript: list[tuple[str, str]], me: str) -> list[dict]:
+    """Shared chat as seen by one agent: own turns as assistant, others as user."""
+    out = []
+    for speaker, content in transcript:
+        if speaker == me:
+            out.append({"role": "assistant", "content": content})
+        else:
+            out.append({"role": "user", "content": f"{speaker}: {content}"})
+    return out
+
+
+def _as_list(v) -> list[str]:
+    return to_list(v)
+
+
+class MAC:
+    name = "b2_mac"
+
+    def __init__(self, client: LLMClient, *, num_doctors: int | None = None, max_messages: int | None = None,
+                 doctor_roles: list[str] | None = None, supervisor_role: str = "proposer", name: str | None = None):
+        exp = config.experiment_config()
+        self.client = client
+        self.num_doctors = num_doctors or exp["mac_num_doctors"]
+        self.max_messages = max_messages or exp["mac_max_messages"]
+        self.doctor_roles = doctor_roles or ["proposer"] * self.num_doctors
+        self.supervisor_role = supervisor_role
+        if name:
+            self.name = name
+
+    def _speak(self, role: str, system: str, transcript, me: str, task: str) -> str:
+        r = self.client.chat(role, [{"role": "system", "content": system}] + _view(transcript, me),
+                             task=task, temperature=1.0 if not self.client.mock else 0.0, max_tokens=1200)
+        return r.text.strip()
+
+    def run(self, case: Case, stage: Stage) -> RunRecord:
+        start, t0 = self.client.usage.snapshot(), time.perf_counter()
+        tests_line = "\n        - Recommended diagnostic tests" if stage == "initial" else ""
+        tests_json = ('\n        "Recommended Tests": "[current consensus on recommended diagnostic tests]",'
+                      if stage == "initial" else "")
+        sup_sys = _SUPERVISOR.format(tests_json=tests_json)
+        doctors = [f"Doctor{i}" for i in range(self.num_doctors)]
+        transcript: list[tuple[str, str]] = [("Admin", _initial_message(case.text(stage), stage))]
+        summary, terminated, error = None, False, None
+        try:
+            order = doctors + ["Supervisor"]
+            i = 0
+            while len(transcript) < self.max_messages and not terminated:
+                who = order[i % len(order)]
+                i += 1
+                if who == "Supervisor":
+                    msg = self._speak(self.supervisor_role, sup_sys, transcript, who, "mac_supervisor")
+                    if '"Most Likely Diagnosis"' in msg:
+                        try:
+                            summary = extract_json(msg)
+                        except ValueError:
+                            pass
+                    terminated = "TERMINATE" in msg
+                else:
+                    role = self.doctor_roles[doctors.index(who) % len(self.doctor_roles)]
+                    msg = self._speak(role, _DOC_ROLE.format(name=who, tests_line=tests_line), transcript, who,
+                                      "mac_doctor")
+                transcript.append((who, msg))
+            if summary is None:   # cap reached before any supervisor summary
+                transcript.append(("Admin", "The discussion is over. Supervisor, give the final consensus "
+                                            "in the JSON format now."))
+                msg = self._speak(self.supervisor_role, sup_sys, transcript, "Supervisor", "mac_supervisor")
+                transcript.append(("Supervisor", msg))
+                summary = extract_json(msg)
+        except (ProviderUnavailable, ValueError) as e:
+            error = f"{type(e).__name__}: {e}"
+        end = self.client.usage.snapshot()
+        u = {k: end[k] - start[k] for k in ("calls", "prompt_tokens", "completion_tokens", "total_tokens")}
+        u["latency_s"] = round(time.perf_counter() - t0, 2)
+        pred = (summary or {}).get("Most Likely Diagnosis")
+        pred = str(pred).strip() if pred else None
+        diff = _as_list((summary or {}).get("Differential Diagnosis") or (summary or {}).get("Differential"))
+        tests = _as_list((summary or {}).get("Recommended Tests") or (summary or {}).get("Recommend Tests"))
+        top5 = Proposal(most_likely_diagnosis=pred, differential=diff).top5() if pred else []
+        return RunRecord(system=self.name, case_id=case.case_id, stage=stage, gold=case.gold,
+                         initial_prediction=None, prediction=pred, top5=top5, differential_raw=diff,
+                         recommended_tests=tests, usage=u, latency_s=u["latency_s"], error=error,
+                         detail={"terminated": terminated, "n_messages": len(transcript),
+                                 "transcript": [{"speaker": s, "content": c} for s, c in transcript]})
