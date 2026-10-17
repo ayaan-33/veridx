@@ -1,0 +1,28 @@
+# secrets
+.env
+
+# python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+.pytest_cache/
+
+# downloaded / generated data (re-create with `python -m veridx download-data`)
+data/raw/
+data/cache/
+
+# large run outputs (summaries in results/ are committed)
+results/runs/
+results/llm_cache.sqlite
+
+# OS / editor
+.DS_Store
+.vscode/
+.idea/
+
+# mock-mode outputs (offline plumbing tests, not results)
+results/eval/mock/
+results/calibration/mock/
+data/planted/mock_*

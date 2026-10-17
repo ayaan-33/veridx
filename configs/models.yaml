@@ -1,0 +1,58 @@
+# ------------------------------------------------------------------
+# Providers: all are OpenAI-compatible endpoints with a free tier.
+# rpm = requests per minute we allow ourselves (kept under the free limit).
+# Run `python -m veridx providers` to see which model IDs your keys can use,
+# then edit the model names below if a provider has renamed a model.
+# ------------------------------------------------------------------
+providers:
+  groq:
+    base_url: https://api.groq.com/openai/v1
+    api_key_env: GROQ_API_KEY
+    rpm: 25
+  gemini:
+    base_url: https://generativelanguage.googleapis.com/v1beta/openai/
+    api_key_env: GEMINI_API_KEY
+    rpm: 8
+  cerebras:
+    base_url: https://api.cerebras.ai/v1
+    api_key_env: CEREBRAS_API_KEY
+    rpm: 25
+  openrouter:
+    base_url: https://openrouter.ai/api/v1
+    api_key_env: OPENROUTER_API_KEY
+    rpm: 15
+  ollama:            # fully local, no key; install from https://ollama.com
+    base_url: http://localhost:11434/v1
+    api_key_env: null
+    rpm: 0
+
+# ------------------------------------------------------------------
+# Roles -> ordered list of (provider, model). The first target that has a
+# key and quota is used; on quota/availability errors the next one is tried.
+# Families: gpt-oss (OpenAI open weights), Llama (Meta), Gemini (Google),
+# Qwen (Alibaba). Verifiers A/B/C deliberately use three different families.
+# ------------------------------------------------------------------
+roles:
+  proposer:
+    - {provider: groq, model: openai/gpt-oss-120b}
+    - {provider: cerebras, model: gpt-oss-120b}
+    - {provider: openrouter, model: "openai/gpt-oss-120b:free"}
+  claim_extractor:
+    - {provider: groq, model: openai/gpt-oss-120b}
+    - {provider: cerebras, model: gpt-oss-120b}
+    - {provider: openrouter, model: "openai/gpt-oss-120b:free"}
+  evidence_checker:
+    - {provider: groq, model: llama-3.3-70b-versatile}
+    - {provider: openrouter, model: "meta-llama/llama-3.3-70b-instruct:free"}
+  verifier_a:
+    - {provider: gemini, model: gemini-2.5-flash}
+    - {provider: gemini, model: gemini-2.5-flash-lite}
+  verifier_b:
+    - {provider: groq, model: llama-3.3-70b-versatile}
+    - {provider: openrouter, model: "meta-llama/llama-3.3-70b-instruct:free"}
+  verifier_c:
+    - {provider: groq, model: qwen/qwen3-32b}
+    - {provider: openrouter, model: "qwen/qwen3-235b-a22b:free"}
+  judge:
+    - {provider: gemini, model: gemini-2.5-flash}
+    - {provider: gemini, model: gemini-2.5-flash-lite}

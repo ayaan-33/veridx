@@ -1,0 +1,26 @@
+# Data
+dataset_url: https://raw.githubusercontent.com/geteff1/Multi-agent-conversation-for-disease-diagnosis/main/dataset/rare_disease_302.json
+dataset_sha256: d9f4acfb291f300b2f73e20c66578f9fc7774d0e37d7a563440f1ac48c005b2c
+orphadata_index_url: https://api.orphadata.com/rd-cross-referencing/orphacodes?lang=en
+split_seed: 42
+n_dev: 60
+
+# VeriDx pipeline
+verifiers: [verifier_a, verifier_b, verifier_c]
+max_tool_calls: 3          # per proposer / verifier turn
+max_repropose_loops: 2
+max_claims: 12
+tau_accept: 0.60           # accept if calibrated confidence >= tau (re-tuned on dev)
+max_tokens_per_case: 60000 # hard budget cap for one case/stage
+
+# Aggregator weights (raw score before calibration)
+agg_weights:
+  verdict: 0.6
+  claim_support: 0.3
+  contradiction_penalty: 0.4
+
+# Baselines
+self_consistency_samples: 10
+self_consistency_temperature: 0.7
+mac_num_doctors: 4
+mac_max_messages: 13       # same cap as the base paper (AutoGen max_round)
