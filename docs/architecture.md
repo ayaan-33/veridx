@@ -8,10 +8,10 @@ flowchart LR
     C --> P[Proposer<br/>gpt-oss-120b]
     O[(Orphadata API)] -. tool .-> P
     P --> X[Claim extractor<br/>gpt-oss-120b]
-    X --> E[Evidence checker<br/>Llama-3.3-70B<br/>case_search + Orphadata]
+    X --> E[Evidence checker<br/>Gemma-4-31B<br/>case_search + Orphadata]
     subgraph G1 [G1: isolated verifiers, mixed families]
         VA[Verifier A<br/>Gemini Flash]
-        VB[Verifier B<br/>Llama-3.3-70B]
+        VB[Verifier B<br/>Gemma-4-31B]
         VC[Verifier C<br/>Qwen]
     end
     P --> VA & VB & VC

@@ -6,7 +6,10 @@ Differences from the original, chosen so it runs on free APIs:
   * plain Python instead of AutoGen 0.2;
   * round-robin speaking order (doctors, then supervisor) instead of
     AutoGen's LLM-picked speaker, which costs one extra call per turn;
-  * same caps: N doctors (default 4) and 13 messages in total.
+  * same caps: N doctors (default 4) and 13 messages in total;
+  * each message is capped (mac_message_max_tokens, default 700) and the agents
+    are asked to stay short, so the growing shared chat fits within Groq's free
+    8k-token request limit. The original has no length cap.
 B3 is the same conversation with the doctors on the three verifier models
 (mixed families, but still one shared chat).
 """
@@ -113,13 +116,29 @@ class MAC:
         self.max_messages = max_messages or exp["mac_max_messages"]
         self.doctor_roles = doctor_roles or ["proposer"] * self.num_doctors
         self.supervisor_role = supervisor_role
+        self.message_tokens = exp.get("mac_message_max_tokens", 1200)
         if name:
             self.name = name
 
     def _speak(self, role: str, system: str, transcript, me: str, task: str) -> str:
-        r = self.client.chat(role, [{"role": "system", "content": system}] + _view(transcript, me),
-                             task=task, temperature=1.0 if not self.client.mock else 0.0, max_tokens=1200)
+        # free-tier length cap (a documented deviation from the paper). The supervisor
+        # gets twice the budget because every message must end with the JSON summary.
+        budget = self.message_tokens * (2 if task == "mac_supervisor" else 1)
+        if self.message_tokens < 1200:
+            system = system + "\n\nKeep each message short: at most about 150 words."
+        msgs = [{"role": "system", "content": system}] + _view(transcript, me)
+        temp = 1.0 if not self.client.mock else 0.0
+        r = self.client.chat(role, msgs, task=task, temperature=temp, max_tokens=budget)
+        if not r.text.strip():   # reasoning used the whole budget: one retry with more room
+            r = self.client.chat(role, msgs, task=task, temperature=temp, max_tokens=min(2 * budget, 1600),
+                                 sample_tag="retry")
         return r.text.strip()
+
+    def _turn(self, who: str, doctors: list[str], sup_sys: str, tests_line: str, transcript) -> str:
+        if who == "Supervisor":
+            return self._speak(self.supervisor_role, sup_sys, transcript, who, "mac_supervisor")
+        role = self.doctor_roles[doctors.index(who) % len(self.doctor_roles)]
+        return self._speak(role, _DOC_ROLE.format(name=who, tests_line=tests_line), transcript, who, "mac_doctor")
 
     def run(self, case: Case, stage: Stage) -> RunRecord:
         start, t0 = self.client.usage.snapshot(), time.perf_counter()
@@ -133,28 +152,43 @@ class MAC:
         try:
             order = doctors + ["Supervisor"]
             i = 0
+            stopped_early = None
             while len(transcript) < self.max_messages and not terminated:
                 who = order[i % len(order)]
                 i += 1
+                try:
+                    msg = self._turn(who, doctors, sup_sys, tests_line, transcript)
+                except ProviderUnavailable as e:
+                    # the shared chat outgrew the free tier's per-request limit: end the
+                    # discussion like the round cap does, if a summary already exists
+                    if summary is None:
+                        raise
+                    stopped_early = str(e)[:160]
+                    break
                 if who == "Supervisor":
-                    msg = self._speak(self.supervisor_role, sup_sys, transcript, who, "mac_supervisor")
                     if '"Most Likely Diagnosis"' in msg:
                         try:
-                            summary = extract_json(msg)
+                            parsed = extract_json(msg)
+                            if str(parsed.get("Most Likely Diagnosis") or "").strip():
+                                summary = parsed   # only a summary that names a diagnosis counts
                         except ValueError:
                             pass
                     terminated = "TERMINATE" in msg
-                else:
-                    role = self.doctor_roles[doctors.index(who) % len(self.doctor_roles)]
-                    msg = self._speak(role, _DOC_ROLE.format(name=who, tests_line=tests_line), transcript, who,
-                                      "mac_doctor")
                 transcript.append((who, msg))
-            if summary is None:   # cap reached before any supervisor summary
-                transcript.append(("Admin", "The discussion is over. Supervisor, give the final consensus "
-                                            "in the JSON format now."))
+            for _ in range(2):   # cap reached before a usable supervisor summary
+                if summary is not None:
+                    break
+                transcript.append(("Admin", "The discussion is over. Supervisor, reply with ONLY the final "
+                                            "consensus as the JSON object in the required format, no other text."))
                 msg = self._speak(self.supervisor_role, sup_sys, transcript, "Supervisor", "mac_supervisor")
                 transcript.append(("Supervisor", msg))
-                summary = extract_json(msg)
+                try:
+                    parsed = extract_json(msg)
+                    summary = parsed if str(parsed.get("Most Likely Diagnosis") or "").strip() else None
+                except ValueError:
+                    summary = None
+            if summary is None:
+                raise ValueError("supervisor gave no JSON summary")
         except (ProviderUnavailable, ValueError) as e:
             error = f"{type(e).__name__}: {e}"
         end = self.client.usage.snapshot()
@@ -169,4 +203,5 @@ class MAC:
                          initial_prediction=None, prediction=pred, top5=top5, differential_raw=diff,
                          recommended_tests=tests, usage=u, latency_s=u["latency_s"], error=error,
                          detail={"terminated": terminated, "n_messages": len(transcript),
+                                 "stopped_early": locals().get("stopped_early"),
                                  "transcript": [{"speaker": s, "content": c} for s, c in transcript]})

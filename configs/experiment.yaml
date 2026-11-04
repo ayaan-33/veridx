@@ -24,3 +24,4 @@ self_consistency_samples: 10
 self_consistency_temperature: 0.7
 mac_num_doctors: 4
 mac_max_messages: 13       # same cap as the base paper (AutoGen max_round)
+mac_message_max_tokens: 500 # keeps the shared chat under Groq's free 8k-token request limit

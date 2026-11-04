@@ -171,18 +171,24 @@ class LLMClient:
         import openai
 
         client = self._openai(provider)
-        for attempt in range(5):
+        for attempt in range(8):
             self._limiters[provider].wait()
             t0 = time.perf_counter()
             try:
+                extra = {}
+                if "gpt-oss" in model:
+                    # reasoning models spend max_tokens on hidden reasoning first; keep it short
+                    extra["reasoning_effort"] = "low"
                 resp = client.chat.completions.create(model=model, messages=messages,
-                                                      temperature=temperature, max_tokens=max_tokens)
+                                                      temperature=temperature, max_tokens=max_tokens, **extra)
             except openai.RateLimitError as e:
                 retry_after = _retry_after(e)
-                if retry_after is None or retry_after > 90:
+                body = str(e).lower()
+                daily = any(s in body for s in ("perday", "per day", "exceeded your current quota", "tokens per day"))
+                if daily or retry_after is None or retry_after > 90:
                     # daily / long-window free quota: move to the next provider
                     self._exhausted.add((provider, model))
-                    raise ProviderUnavailable(f"rate/quota limit ({e.__class__.__name__})") from e
+                    raise ProviderUnavailable(f"rate/quota limit: {str(e)[:220]}") from e
                 time.sleep(retry_after + random.random())
                 continue
             except (openai.NotFoundError, openai.BadRequestError, openai.AuthenticationError,
@@ -190,8 +196,13 @@ class LLMClient:
                 self._exhausted.add((provider, model))
                 raise ProviderUnavailable(f"{e.__class__.__name__}: {str(e)[:160]}") from e
             except (openai.APIConnectionError, openai.APITimeoutError, openai.InternalServerError) as e:
-                time.sleep(2 ** attempt + random.random())
+                # 5xx / overload spikes on free tiers: back off up to a minute per try
+                time.sleep(min(60, 3 * 2 ** attempt) + random.random())
                 continue
+            except openai.APIStatusError as e:
+                # e.g. 413: this one request is larger than the free tier's per-request
+                # token limit. Not a daily quota, so the model stays usable for smaller calls.
+                raise ProviderUnavailable(f"HTTP {e.status_code}: {str(e)[:160]}") from e
             text = (resp.choices[0].message.content or "") if resp.choices else ""
             usage = getattr(resp, "usage", None)
             return LLMResponse(

@@ -5,7 +5,7 @@ import json
 import re
 
 _FENCE = re.compile(r"```(?:json)?\s*(.*?)```", re.S | re.I)
-_THINK = re.compile(r"<think>.*?</think>", re.S | re.I)
+_THINK = re.compile(r"<(think|thought)>.*?</\1>", re.S | re.I)
 
 
 def _balanced_objects(text: str) -> list[str]:

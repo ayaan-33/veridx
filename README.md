@@ -63,8 +63,8 @@ enough to start; more providers mean more free quota.
 
 | Provider | Free key | Used for (default) |
 |---|---|---|
-| Groq | https://console.groq.com/keys | proposer (gpt-oss-120b), verifier B and evidence checker (Llama-3.3-70B), verifier C (Qwen) |
-| Google AI Studio | https://aistudio.google.com/apikey | verifier A (Gemini Flash), judge |
+| Groq | https://console.groq.com/keys | proposer and claim extractor (gpt-oss-120b), verifier C (Qwen), judge (gpt-oss-120b) |
+| Google AI Studio | https://aistudio.google.com/apikey | baselines B0–B3 (Gemini 3.5 Flash), verifier A (Gemini Flash), verifier B and evidence checker (Gemma-4-31B) |
 | Cerebras | https://cloud.cerebras.ai | fallback for gpt-oss-120b |
 | OpenRouter | https://openrouter.ai/keys | fallback `:free` models |
 | Ollama (local) | https://ollama.com | optional fully local fallback |
@@ -73,6 +73,8 @@ enough to start; more providers mean more free quota.
 python -m veridx providers          # checks keys, lists model IDs, shows which model each role will use
 ```
 
+Groq's free tier limits one request to 8,000 tokens, which the MAC baseline's
+growing shared chat exceeds, so the baselines run on Gemini instead.
 Providers rename models from time to time. If a role shows `unavailable`,
 pick a current ID from the `providers` listing and edit `configs/models.yaml`.
 

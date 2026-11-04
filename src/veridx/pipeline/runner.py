@@ -19,12 +19,13 @@ from .orchestrator import VeriDx
 
 # name -> factory(client). Ablations from the proposal are registered here too.
 SYSTEMS: dict[str, Callable[[LLMClient], object]] = {
-    "b0": lambda c: SingleLLM(c),
-    "b1": lambda c: SelfConsistency(c),
-    "b2": lambda c: MAC(c),
-    "b2_matched": lambda c: MAC(c, max_messages=7, name="b2_mac_matched"),
+    "b0": lambda c: SingleLLM(c, role="baseline"),
+    "b1": lambda c: SelfConsistency(c, role="baseline"),
+    "b2": lambda c: MAC(c, doctor_roles=["baseline"] * 4, supervisor_role="baseline"),
+    "b2_matched": lambda c: MAC(c, max_messages=7, doctor_roles=["baseline"] * 4, supervisor_role="baseline",
+                                name="b2_mac_matched"),
     "b3": lambda c: MAC(c, doctor_roles=["verifier_a", "verifier_b", "verifier_c", "verifier_a"],
-                        name="b3_mac_mixed"),
+                        supervisor_role="baseline", name="b3_mac_mixed"),
     "veridx": lambda c: VeriDx(c),
     # ablations (A2, A3, A4, A5)
     "veridx_same_model": lambda c: VeriDx(c, verifiers=["verifier_b", "verifier_b", "verifier_b"],

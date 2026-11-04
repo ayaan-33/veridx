@@ -29,8 +29,8 @@ providers:
 # ------------------------------------------------------------------
 # Roles -> ordered list of (provider, model). The first target that has a
 # key and quota is used; on quota/availability errors the next one is tried.
-# Families: gpt-oss (OpenAI open weights), Llama (Meta), Gemini (Google),
-# Qwen (Alibaba). Verifiers A/B/C deliberately use three different families.
+# Families: gpt-oss (OpenAI open weights), Gemma (Google open weights), Gemini (Google),
+# Qwen (Alibaba); Llama-3.3-70B kept as fallback (no longer on Groq's free list, Nov 2026). Verifiers A/B/C deliberately use three different families.
 # ------------------------------------------------------------------
 roles:
   proposer:
@@ -42,17 +42,30 @@ roles:
     - {provider: cerebras, model: gpt-oss-120b}
     - {provider: openrouter, model: "openai/gpt-oss-120b:free"}
   evidence_checker:
+    - {provider: gemini, model: gemma-4-31b-it}
     - {provider: groq, model: llama-3.3-70b-versatile}
     - {provider: openrouter, model: "meta-llama/llama-3.3-70b-instruct:free"}
   verifier_a:
-    - {provider: gemini, model: gemini-2.5-flash}
-    - {provider: gemini, model: gemini-2.5-flash-lite}
+    - {provider: gemini, model: gemini-3.6-flash}
+    - {provider: gemini, model: gemini-3.5-flash}
   verifier_b:
+    - {provider: gemini, model: gemma-4-31b-it}
     - {provider: groq, model: llama-3.3-70b-versatile}
     - {provider: openrouter, model: "meta-llama/llama-3.3-70b-instruct:free"}
   verifier_c:
+    - {provider: groq, model: qwen/qwen3.8-27b}
     - {provider: groq, model: qwen/qwen3-32b}
     - {provider: openrouter, model: "qwen/qwen3-235b-a22b:free"}
+  # B0/B1/B2/B3 baselines: gpt-oss-120b, the same model as the VeriDx proposer.
+  # Every fallback serves the SAME model, so a run never mixes models.
+  # Groq's free tier caps one request at 8k tokens, so MAC messages are capped
+  # (experiment.yaml: mac_message_max_tokens).
+  baseline:
+    - {provider: groq, model: openai/gpt-oss-120b}
+    - {provider: cerebras, model: gpt-oss-120b}
+    - {provider: openrouter, model: "openai/gpt-oss-120b:free"}
+  # judge = a different model family from the baselines it scores
   judge:
-    - {provider: gemini, model: gemini-2.5-flash}
-    - {provider: gemini, model: gemini-2.5-flash-lite}
+    - {provider: gemini, model: gemini-3.5-flash-lite}
+    - {provider: gemini, model: gemma-4-31b-it}
+    - {provider: groq, model: qwen/qwen3.8-27b}
