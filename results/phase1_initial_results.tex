@@ -1,0 +1,101 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,margin=2.2cm]{geometry}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{enumitem}
+\usepackage[font=small,labelfont=bf,skip=6pt]{caption}
+\usepackage[hidelinks]{hyperref}
+
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt}
+\renewcommand{\arraystretch}{1.25}
+\newcolumntype{C}{>{\centering\arraybackslash}X}
+\setlist[itemize]{leftmargin=*,itemsep=3pt,topsep=3pt}
+
+\title{\textbf{VeriDx: Initial Baseline Results (B0 / B2)}\\[4pt]
+\large AI4015 Agentic AI, Phase 1, Group G1-05}
+\author{Gri Raj (23I-0601) \and Ayaan Naveed (23I-0041)\\[4pt]
+\normalsize Supervisor: Muhammad Sajjad}
+\date{}
+
+\begin{document}
+\maketitle
+\vspace{-1.5em}
+
+\begin{tabular}{@{}ll@{}}
+\textbf{Repository:}   & \url{https://github.com/ayaan-33/veridx} \\
+\textbf{Full details:} & \texttt{results/README.md} in the repository
+\end{tabular}
+
+\section*{Setup}
+\begin{itemize}
+  \item \textbf{Data:} first 10 cases of our dev split of the MAC rare-disease set
+        (case ids 3, 8, 11, 15, 20, 22, 24, 36, 40, 46).
+  \item \textbf{Model:} both baselines use \textbf{gpt-oss-120b} (Groq free tier, low
+        reasoning effort). No paid APIs are used.
+  \item \textbf{B0:} one LLM call per case.
+  \item \textbf{B2:} our re-implementation of the base paper's Multi-Agent Conversation
+        (4 doctors and a supervisor, 13-message cap).
+  \item \textbf{Scoring:} Orphanet name/code/synonym match first, then an LLM judge
+        (Gemini 3.5 Flash-Lite, a different model family) on the base paper's 5-point
+        scale. A prediction counts as correct only with score 5.
+\end{itemize}
+
+\section*{Results}
+
+\begin{table}[h]
+\centering
+\caption{B0 (single LLM) on 10 dev cases, both stages.}
+\begin{tabularx}{\textwidth}{@{}l*{6}{C}@{}}
+\toprule
+\textbf{Stage} & \textbf{\textit{n}} & \textbf{Top-1} & \textbf{Top-5} & \textbf{Tests helpful} & \textbf{Tokens / case} & \textbf{Latency / case} \\
+\midrule
+First visit & 10 & \textbf{30\%} (3/10) & 50\% & 50\% & 1,336 & 6.7 s \\
+Follow-up   & 10 & \textbf{50\%} (5/10) & 60\% & --   & 1,401 & 10.5 s \\
+\bottomrule
+\end{tabularx}
+
+\vspace{3pt}
+{\footnotesize 95\% bootstrap CI for top-1: first visit [0\%, 60\%]; follow-up [20\%, 80\%].}
+\end{table}
+
+\begin{table}[h]
+\centering
+\caption{B0 vs.\ B2 (base-paper MAC) on the same cases (ids 3 and 8), first visit.}
+\begin{tabularx}{\textwidth}{@{}l*{5}{C}@{}}
+\toprule
+\textbf{System} & \textbf{Top-1} & \textbf{Top-5} & \textbf{Tokens / case} & \textbf{Calls / case} & \textbf{Latency / case} \\
+\midrule
+B0: single LLM & 0/2 & 0/2 & 1,347  & 1  & 2.4 s \\
+B2: MAC        & 0/2 & 0/2 & 34,008 & 10 & 254 s \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\section*{What these numbers show}
+\begin{itemize}
+  \item \textbf{A working baseline, not yet a comparison.} With $n=10$ (B0) and $n=2$ (B2)
+        the confidence intervals are very wide.
+  \item \textbf{Cost:} MAC used about $25\times$ more tokens and about $100\times$ more
+        time per case than a single call, for the same result on these two cases.
+  \item \textbf{B2 is incomplete.} Groq's free tier allows 200,000 tokens per day for
+        gpt-oss-120b, which ran out after 2 of the 5 planned MAC cases (11, 15 and 20
+        remain). The same command resumes once the daily window resets. B2 was not moved
+        to another model, since B0 and B2 must share one model.
+  \item \textbf{Free-tier deviation:} Groq rejects single requests over 8,000 tokens, so
+        our MAC caps each message (500 tokens; 1,000 for the supervisor) and ends early if
+        the shared chat outgrows the limit.
+  \item \textbf{Different model from the base paper} (gpt-oss-120b, not GPT-4), so these
+        numbers are not directly comparable with its 19.65\% / 34.11\% first-visit figures.
+\end{itemize}
+
+\section*{Reproduce}
+{\small
+\begin{verbatim}
+python -m veridx run --system b0 --split dev --stage both --limit 10
+python -m veridx run --system b2 --split dev --stage initial --limit 5
+python -m veridx evaluate --system b0 --split dev --stage both --limit 10
+\end{verbatim}
+}
+
+\end{document}
