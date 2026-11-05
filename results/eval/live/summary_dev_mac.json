@@ -1,0 +1,67 @@
+{
+ "b0_single|initial": {
+  "n": 5,
+  "n_errors": 0,
+  "top1_acc": 0.2,
+  "top1_ci": [
+   0.0,
+   0.6
+  ],
+  "top5_acc": 0.4,
+  "possible_acc": 0.4,
+  "mean_list_len": 5.4,
+  "tests_helpful_rate": 0.6,
+  "judge_failed": 0,
+  "mean_tokens": 1172.0,
+  "mean_calls": 1.0,
+  "mean_latency_s": 2.308,
+  "right_to_wrong": 0,
+  "wrong_to_right": 0,
+  "flip_to_wrong_rate": 0.0,
+  "flip_to_right_rate": 0.0
+ },
+ "b2_mac|initial": {
+  "n": 5,
+  "n_errors": 3,
+  "top1_acc": 0.0,
+  "top1_ci": [
+   0.0,
+   0.0
+  ],
+  "top5_acc": 0.0,
+  "possible_acc": 0.0,
+  "mean_list_len": 2.6,
+  "tests_helpful_rate": 0.0,
+  "judge_failed": 0,
+  "mean_tokens": 14122.8,
+  "mean_calls": 4.4,
+  "mean_latency_s": 102.01,
+  "mcnemar_vs_b0_single": {
+   "a_only": 1,
+   "b_only": 0,
+   "p_value": 1.0
+  }
+ },
+ "b2_mac_llm_speaker|initial": {
+  "n": 5,
+  "n_errors": 5,
+  "top1_acc": 0.0,
+  "top1_ci": [
+   0.0,
+   0.0
+  ],
+  "top5_acc": 0.0,
+  "possible_acc": 0.0,
+  "mean_list_len": 0.0,
+  "tests_helpful_rate": NaN,
+  "judge_failed": 0,
+  "mean_tokens": 0.0,
+  "mean_calls": 0.0,
+  "mean_latency_s": 0.0,
+  "mcnemar_vs_b0_single": {
+   "a_only": 1,
+   "b_only": 0,
+   "p_value": 1.0
+  }
+ }
+}

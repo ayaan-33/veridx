@@ -1,0 +1,21 @@
+{
+ "n_rationales": 4,
+ "n_claims": 46,
+ "n_planted": 8,
+ "claim_level": {
+  "precision": 0.3333333333333333,
+  "recall": 1.0,
+  "f1": 0.5,
+  "tp": 8,
+  "fp": 16,
+  "fn": 0
+ },
+ "holistic": {
+  "precision": 0.8,
+  "recall": 1.0,
+  "f1": 0.888888888888889,
+  "tp": 8,
+  "fp": 2,
+  "fn": 0
+ }
+}

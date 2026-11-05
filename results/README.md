@@ -60,3 +60,39 @@ python -m veridx run --system b0 --split dev --stage both --limit 10
 python -m veridx run --system b2 --split dev --stage initial --limit 5
 python -m veridx evaluate --system b0 --split dev --stage both --limit 10
 ```
+
+## Checks added after the Phase 1 review (5 Nov 2026)
+
+All five review points are implemented as commands and run together by
+`scripts/review_checks.sh`. `scripts/run_until_done.sh` repeats it every hour
+until every planned run has finished, because the live runs need more free
+quota than one day gives (Groq: 200,000 gpt-oss-120b tokens per day; one VeriDx
+case uses about 16,000 tokens and 11 calls). Runs that stopped on a quota are
+shown as "not run" and are never counted as wrong answers.
+
+| Review point | Command | Output | Status |
+|---|---|---|---|
+| 1. Proposer always gpt-oss-120b | `run --system b0_alt veridx_alt_proposer` | `eval/live/summary_dev.md` | B0 done (below); VeriDx running |
+| 2. Real vs. planted errors | `error-analysis` | `eval/live/real_errors.md` | needs the VeriDx runs |
+| 3. Judge agreement | `judge-audit` | `judge_audit/live/judge_audit.md`, `labels.csv` | positive controls 10/10; negative controls retrying; hand labels to fill |
+| 4. Round-robin vs. AutoGen speaker | `run --system b2_llm_speaker`, `mac-fidelity` | `eval/live/mac_fidelity_initial.md` | running |
+| 5. Calibration stability | `calibration-report` | `eval/live/calibration_veridx.md` | needs at least 10 finished VeriDx runs |
+
+### First result for point 1: a different proposer (B0, same 10 dev cases)
+
+| Proposer | First visit top-1 | Follow-up top-1 | Top-5 (first / follow-up) |
+|---|---|---|---|
+| gpt-oss-120b | 30% (3/10) | 50% (5/10) | 50% / 60% |
+| Qwen3.8-27B | **60%** (6/10) | 50% (5/10) | 60% / 60% |
+
+On first visits Qwen was right on 3 cases where gpt-oss-120b was wrong and
+never the reverse (McNemar exact p = 0.25, not significant with n = 10). The
+choice of proposer can matter, so it is now part of the evaluation.
+
+### Judge labels (point 3): what each of us does
+
+Open `results/judge_audit/live/labels.csv`. For each row, decide on your own
+whether `prediction` names the same disease as `gold` (1 = yes, 0 = no) and
+write it in your column (`label_ayaan` or `label_gri`). Do not look at the
+other person's column or at `judge_correct` first. Then run
+`python -m veridx judge-audit` to get the agreement and Cohen's kappa.
