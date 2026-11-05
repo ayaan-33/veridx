@@ -29,8 +29,10 @@ class SingleLLM:
     """B0: the non-agentic baseline. Same model as the VeriDx proposer, one call."""
     name = "b0_single"
 
-    def __init__(self, client: LLMClient, role: str = "proposer"):
+    def __init__(self, client: LLMClient, role: str = "proposer", name: str | None = None):
         self.client, self.role = client, role
+        if name:
+            self.name = name
 
     def run(self, case: Case, stage: Stage) -> RunRecord:
         start, t0 = self.client.usage.snapshot(), time.perf_counter()
@@ -47,7 +49,8 @@ class SingleLLM:
                          differential_raw=p.differential if p else [],
                          recommended_tests=p.recommended_tests if p else [],
                          usage=u, latency_s=u["latency_s"], error=err,
-                         detail={"rationale": p.rationale if p else ""})
+                         detail={"rationale": p.rationale if p else "",
+                                 "model": self.client.describe_role(self.role)})
 
 
 class SelfConsistency:

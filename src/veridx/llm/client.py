@@ -5,6 +5,7 @@ from __future__ import annotations
 
 import os
 import random
+import sys
 import threading
 import time
 from dataclasses import asdict, dataclass, field
@@ -120,7 +121,7 @@ class LLMClient:
             from openai import OpenAI  # imported lazily so mock mode needs no network libs
             p = self.cfg["providers"][provider]
             self._clients[provider] = OpenAI(base_url=p["base_url"], api_key=self._api_key(provider),
-                                             timeout=120, max_retries=0)
+                                             timeout=90, max_retries=0)
         return self._clients[provider]
 
     def describe_role(self, role: str) -> str:
@@ -160,10 +161,16 @@ class LLMClient:
                 r = self._call(provider, model, role, messages, temperature, max_tokens)
             except ProviderUnavailable as e:
                 errors.append(f"{provider}/{model}: {e}")
+                if os.getenv("VERIDX_LOG"):
+                    print(f"[llm] {task or '-':14s} {role:16s} {provider}/{model} UNAVAILABLE: {str(e)[:100]}",
+                          file=sys.stderr, flush=True)
                 continue
             if self.cache:
                 self.cache.put(key, r.to_dict())
             self.usage.add(r)
+            if os.getenv("VERIDX_LOG"):
+                print(f"[llm] {task or '-':14s} {role:16s} {provider}/{model} "
+                      f"{r.prompt_tokens}+{r.completion_tokens} tok {r.latency_s:.1f}s", file=sys.stderr, flush=True)
             return r
         raise ProviderUnavailable(f"role {role!r}: no provider could answer -> " + "; ".join(errors))
 
@@ -171,13 +178,15 @@ class LLMClient:
         import openai
 
         client = self._openai(provider)
+        transient = 0
         for attempt in range(8):
             self._limiters[provider].wait()
             t0 = time.perf_counter()
             try:
                 extra = {}
-                if "gpt-oss" in model:
+                if "gpt-oss" in model or model.startswith("gemini-3"):
                     # reasoning models spend max_tokens on hidden reasoning first; keep it short
+                    # (Gemma rejects this setting, so it is only sent to gpt-oss and Gemini 3.x)
                     extra["reasoning_effort"] = "low"
                 resp = client.chat.completions.create(model=model, messages=messages,
                                                       temperature=temperature, max_tokens=max_tokens, **extra)
@@ -196,8 +205,14 @@ class LLMClient:
                 self._exhausted.add((provider, model))
                 raise ProviderUnavailable(f"{e.__class__.__name__}: {str(e)[:160]}") from e
             except (openai.APIConnectionError, openai.APITimeoutError, openai.InternalServerError) as e:
-                # 5xx / overload spikes on free tiers: back off up to a minute per try
-                time.sleep(min(60, 3 * 2 ** attempt) + random.random())
+                # 5xx / overload spikes on free tiers: short back-off, and after 3 failures
+                # treat the model as unavailable for this run so the role moves on to its
+                # next fallback instead of waiting for many minutes
+                transient += 1
+                if transient >= 3:
+                    self._exhausted.add((provider, model))
+                    raise ProviderUnavailable(f"repeated transient errors: {str(e)[:120]}") from e
+                time.sleep(min(20, 3 * 2 ** attempt) + random.random())
                 continue
             except openai.APIStatusError as e:
                 # e.g. 413: this one request is larger than the free tier's per-request

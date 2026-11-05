@@ -9,7 +9,7 @@ import numpy as np
 
 from .. import config
 from ..llm import LLMClient
-from ..pipeline.runner import load_runs, system_display_name
+from ..pipeline.runner import _incomplete, load_runs, system_display_name
 from ..schemas import RunRecord, Stage
 from ..tools import Orphadata
 from . import metrics as M
@@ -21,6 +21,14 @@ def eval_dir(mock: bool) -> Path:
 
 
 def score_record(r: RunRecord, client: LLMClient, orpha: Orphadata) -> dict:
+    if (not r.prediction and r.error) or _incomplete(r):
+        # the run did not finish (e.g. a free quota ran out): counted in the error
+        # column only, never as a wrong answer, and not used for accuracy or cost
+        return {"case_id": r.case_id, "stage": r.stage, "gold": r.gold, "prediction": None,
+                "top1_score": None, "top1_method": "not_run", "top1_correct": None, "top1_judge_model": "",
+                "top5_correct": None, "possible_correct": None, "initial_correct": None, "tests_score": None,
+                "confidence": None, "raw_score": None, "decision": None, "agent_correct": {},
+                "tokens": None, "calls": None, "latency_s": None, "error": r.error, "n_list": None}
     top1 = score_most_likely(r.prediction, r.gold, client, orpha)
     top5 = score_list(r.top5, r.gold, client, orpha)
     raw_list = [r.prediction] + r.differential_raw if r.prediction else r.differential_raw
@@ -33,6 +41,7 @@ def score_record(r: RunRecord, client: LLMClient, orpha: Orphadata) -> dict:
     return {
         "case_id": r.case_id, "stage": r.stage, "gold": r.gold, "prediction": r.prediction,
         "top1_score": top1.score, "top1_method": top1.method, "top1_correct": top1.correct,
+        "top1_judge_model": top1.model,
         "top5_correct": top5.correct, "possible_correct": possible.correct,
         "initial_correct": init.correct if r.initial_prediction else None,
         "tests_score": tests.score if tests else None,
@@ -54,13 +63,15 @@ def summarise(rows: list[dict]) -> dict:
     s["top1_ci"] = M.bootstrap_ci(top1)
     s["top5_acc"] = M.accuracy(_ok(rows, "top5_correct"))
     s["possible_acc"] = M.accuracy(_ok(rows, "possible_correct"))
-    s["mean_list_len"] = float(np.mean([x["n_list"] for x in rows])) if rows else float("nan")
+    done = [x for x in rows if x["top1_method"] != "not_run"]
+    s["n_scored"] = len(done)
+    s["mean_list_len"] = float(np.mean([x["n_list"] for x in done])) if done else float("nan")
     tests = _ok(rows, "tests_score")
     s["tests_helpful_rate"] = float(np.mean([t >= 4 for t in tests])) if tests else float("nan")
     s["judge_failed"] = sum(1 for x in rows if x["top1_method"] == "judge_failed")
-    s["mean_tokens"] = float(np.mean([x["tokens"] for x in rows])) if rows else 0.0
-    s["mean_calls"] = float(np.mean([x["calls"] for x in rows])) if rows else 0.0
-    s["mean_latency_s"] = float(np.mean([x["latency_s"] for x in rows])) if rows else 0.0
+    s["mean_tokens"] = float(np.mean([x["tokens"] for x in done])) if done else 0.0
+    s["mean_calls"] = float(np.mean([x["calls"] for x in done])) if done else 0.0
+    s["mean_latency_s"] = float(np.mean([x["latency_s"] for x in done])) if done else 0.0
     # Gap 2: confidence quality (only systems that output a confidence)
     conf_rows = [x for x in rows if x["confidence"] is not None and x["top1_correct"] is not None]
     if conf_rows:
@@ -68,6 +79,8 @@ def summarise(rows: list[dict]) -> dict:
         y = [x["top1_correct"] for x in conf_rows]
         s.update(ece=M.ece(c, y), brier=M.brier(c, y), aurc=M.aurc(c, y),
                  sel_acc_80=M.selective_accuracy(c, y, 0.8))
+        s["ece_ci"] = M.bootstrap_metric_ci(M.ece, c, y)
+        s["brier_ci"] = M.bootstrap_metric_ci(M.brier, c, y)
     dec = [x["decision"] for x in rows if x["decision"]]
     if dec:
         s["escalation_rate"] = sum(d == "ESCALATE" for d in dec) / len(dec)
@@ -138,23 +151,24 @@ def write_summary(results: dict, out_dir: Path, tag: str, client: LLMClient) -> 
     lines = [f"# Results{(' (' + tag.strip('_') + ')') if tag else ''}",
              "", "MOCK MODE - numbers only test the plumbing, they are not research results." if client.mock else
              "Live run. Models per role are listed in configs/models.yaml.", "",
-             "| System | Stage | n | Err | Top-1 % [95% CI] | Top-5 % | Possible % | Tests helpful % | "
+             "| System | Stage | n scored | Not run (quota) | Top-1 % [95% CI] | Top-5 % | Possible % | Tests helpful % | "
              "Tokens/case | Calls/case | Latency s |",
              "|---|---|---|---|---|---|---|---|---|---|---|"]
     for key, s in results.items():
         name, stage = key.split("|")
-        lines.append(f"| {name} | {stage} | {s['n']} | {s['n_errors']} | {_fmt(s['top1_acc'], True)} "
+        lines.append(f"| {name} | {stage} | {s['n_scored']} | {s['n'] - s['n_scored']} | {_fmt(s['top1_acc'], True)} "
                      f"{_fmt(s['top1_ci'], True)} | {_fmt(s['top5_acc'], True)} | {_fmt(s['possible_acc'], True)} | "
                      f"{_fmt(s['tests_helpful_rate'], True)} | {s['mean_tokens']:.0f} | {s['mean_calls']:.1f} | "
                      f"{s['mean_latency_s']:.1f} |")
     gap_rows = [(k, s) for k, s in results.items() if "ece" in s or "flip_to_wrong_rate" in s]
     if gap_rows:
-        lines += ["", "| System | Stage | ECE | Brier | AURC | Sel. acc @80% | Escalation % | Accepted acc % | "
+        lines += ["", "| System | Stage | ECE [95% CI] | Brier | AURC | Sel. acc @80% | Escalation % | Accepted acc % | "
                       "Flip-to-wrong % | Flip-to-right % | Error kappa |",
                   "|---|---|---|---|---|---|---|---|---|---|---|"]
         for key, s in gap_rows:
             name, stage = key.split("|")
-            lines.append(f"| {name} | {stage} | {_fmt(s.get('ece'))} | {_fmt(s.get('brier'))} | "
+            ece_txt = _fmt(s.get('ece')) + (f" {_fmt(s['ece_ci'])}" if s.get('ece_ci') else "")
+            lines.append(f"| {name} | {stage} | {ece_txt} | {_fmt(s.get('brier'))} | "
                          f"{_fmt(s.get('aurc'))} | {_fmt(s.get('sel_acc_80'), True)} | "
                          f"{_fmt(s.get('escalation_rate'), True)} | {_fmt(s.get('accepted_acc'), True)} | "
                          f"{_fmt(s.get('flip_to_wrong_rate'), True)} | {_fmt(s.get('flip_to_right_rate'), True)} | "

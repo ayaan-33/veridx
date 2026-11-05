@@ -16,7 +16,7 @@ flowchart LR
     end
     P --> VA & VB & VC
     E -. claim summary .-> VA & VB & VC
-    VA & VB & VC --> A[Aggregator + isotonic calibration<br/>G2]
+    VA & VB & VC --> A[Aggregator + calibration<br/>isotonic or Platt, G2]
     E --> A
     A --> DEC{confidence >= tau?}
     DEC -- yes --> ACC[ACCEPT: report]
@@ -35,7 +35,7 @@ flowchart LR
 | EXTRACT | claim extractor | proposed diagnosis + rationale | list of `Claim` |
 | CHECK | evidence checker (tools: `case_search`, `orphadata_lookup`) | each claim + retrieved case sentences + Orphanet phenotypes | list of `ClaimCheck` |
 | VERIFY | verifiers A/B/C, **parallel, fresh contexts** | case, diagnosis, differential, claim summary | `Verdict` each |
-| AGGREGATE | rule-based score + isotonic calibrator (no LLM) | verdicts + claim checks | confidence in [0, 1] |
+| AGGREGATE | rule-based score + calibrator, isotonic or Platt (no LLM) | verdicts + claim checks | confidence in [0, 1] |
 | DECIDE | rule | confidence, verdicts, loop count | `ACCEPT` / `REPROPOSE` / `ESCALATE` |
 
 `CaseState` (in `schemas.py`) is the only shared state and only the
@@ -62,7 +62,7 @@ orchestrator writes it. Every agent gets a minimal view built from it.
 | `Claim` | claim_id, text, kind (finding / test_result / history / disease_knowledge / inference) |
 | `ClaimCheck` | claim_id, label (SUPPORTED / CONTRADICTED / NOT_FOUND), evidence, source |
 | `Verdict` | verifier, model, verdict (SUPPORT / REFUTE / UNSURE), confidence, alternative_diagnosis, reason |
-| `CaseState` | case, stage, proposals, claims, claim_checks, verdicts, verdict_history, raw_score, confidence, decision, loops, tool_calls, trace, usage, errors |
+| `CaseState` | case, stage, proposals, claims, claim_checks, claim_history, verdicts, verdict_history, raw_score, confidence, decision, loops, tool_calls, trace, usage, errors |
 | `RunRecord` | what every system saves per case, used by the evaluator |
 
 All LLM outputs are parsed with `jsonparse.extract_json` and validated with

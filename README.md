@@ -63,8 +63,8 @@ enough to start; more providers mean more free quota.
 
 | Provider | Free key | Used for (default) |
 |---|---|---|
-| Groq | https://console.groq.com/keys | proposer and claim extractor (gpt-oss-120b), verifier C (Qwen), judge (gpt-oss-120b) |
-| Google AI Studio | https://aistudio.google.com/apikey | baselines B0–B3 (Gemini 3.5 Flash), verifier A (Gemini Flash), verifier B and evidence checker (Gemma-4-31B) |
+| Groq | https://console.groq.com/keys | proposer, claim extractor and baselines B0–B3 (gpt-oss-120b), verifier C and the alternative proposer (Qwen3.8-27B) |
+| Google AI Studio | https://aistudio.google.com/apikey | verifier A (Gemini Flash, several versions), verifier B and evidence checker (Gemma-4-31B), judge (Gemini Flash-Lite) |
 | Cerebras | https://cloud.cerebras.ai | fallback for gpt-oss-120b |
 | OpenRouter | https://openrouter.ai/keys | fallback `:free` models |
 | Ollama (local) | https://ollama.com | optional fully local fallback |
@@ -103,6 +103,9 @@ verifier's verdict and model, the confidence and the decision (ACCEPT or ESCALAT
 | `veridx_1v` | one verifier | ablation A3 |
 | `veridx_no_claims` | without claim-level checking | ablation A4 |
 | `veridx_no_loop` | without re-proposal | ablation A5 |
+| `b2_llm_speaker` | MAC with AutoGen-style LLM speaker selection instead of round-robin | review point 4 |
+| `b0_alt` | B0 with a different proposer family (Qwen3.8-27B) | review point 1 |
+| `veridx_alt_proposer` | VeriDx with the Qwen proposer, same verifiers | review point 1 |
 
 ```bash
 python -m veridx run --system b0 b2 veridx --split dev --stage both --limit 20
@@ -117,19 +120,35 @@ quota runs out you can run the same command again later and it continues.
 Gap-specific steps:
 
 ```bash
-python -m veridx calibrate                     # fit the isotonic calibrator on dev VeriDx scores (Gap 2)
+python -m veridx calibrate --method platt      # fit the calibrator (isotonic or platt) on dev VeriDx scores (Gap 2)
 python -m veridx planted-build --n 100         # planted-error claim set from VeriDx runs (Gap 3)
 python -m veridx planted-eval                  # claim-level checker vs one holistic check
 ```
+
+Checks added after the Phase 1 review (all in `scripts/review_checks.sh`):
+
+```bash
+python -m veridx calibration-report   # raw vs isotonic vs Platt, cross-validated ECE/Brier with bootstrap CIs
+python -m veridx error-analysis       # evidence checker on REAL proposer mistakes (VeriDx + B0 proposals)
+python -m veridx judge-audit          # judge vs Orphanet positive/negative controls and vs our hand labels
+python -m veridx mac-fidelity         # B2 round-robin vs AutoGen-style speaker selection, case by case
+```
+
+`judge-audit` writes `results/judge_audit/live/labels.csv`. Each annotator fills
+their own column (`label_ayaan`, `label_gri`: 1 = the prediction names the gold
+disease, 0 = it does not) without looking at the other column, then re-runs
+`judge-audit` to get judge-vs-human agreement and Cohen's kappa. Labels
+already in the sheet are kept when it is regenerated.
 
 Recommended order: run dev, evaluate dev, calibrate, then run test.
 
 ## Evaluation
 
 * **Scoring:** `diagnosis_match` first (exact, Orphanet code, Orphanet synonym,
-  spelling). Only unmatched answers go to the LLM judge, which uses the base
-  paper's 5-point rubric. A score of 5 counts as correct. The judge model
-  differs from the proposer.
+  spelling). Only unmatched answers go to the LLM judge (Gemini Flash-Lite
+  only, never another family), which uses the base paper's 5-point rubric. A
+  score of 5 counts as correct. The judge model differs from the proposer and
+  is audited with `judge-audit`.
 * **Accuracy:** top-1, top-5, and the base paper's unconstrained "possible
   diagnosis" accuracy (with mean list length, since longer lists score
   higher). Test-helpfulness rate on first visits.

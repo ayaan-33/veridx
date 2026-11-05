@@ -20,6 +20,21 @@ def bootstrap_ci(values: Sequence[float], n: int = 1000, alpha: float = 0.05, se
     return float(np.quantile(means, alpha / 2)), float(np.quantile(means, 1 - alpha / 2))
 
 
+def bootstrap_metric_ci(fn, conf: Sequence[float], correct: Sequence[bool], n: int = 1000,
+                        alpha: float = 0.05, seed: int = 0) -> tuple[float, float]:
+    """Percentile bootstrap CI of a (conf, correct) metric such as ECE or Brier,
+    resampling cases with replacement."""
+    c, y = np.asarray(conf, float), np.asarray(correct, float)
+    if len(c) == 0:
+        return (float("nan"), float("nan"))
+    rng = np.random.default_rng(seed)
+    vals = []
+    for _ in range(n):
+        idx = rng.integers(0, len(c), len(c))
+        vals.append(fn(c[idx], y[idx]))
+    return float(np.quantile(vals, alpha / 2)), float(np.quantile(vals, 1 - alpha / 2))
+
+
 def mcnemar_exact(a_correct: Sequence[bool], b_correct: Sequence[bool]) -> dict:
     """Exact (binomial) McNemar test on paired correctness."""
     a, b = np.asarray(a_correct, bool), np.asarray(b_correct, bool)
@@ -107,6 +122,16 @@ def selective_accuracy(conf: Sequence[float], correct: Sequence[bool], coverage:
     k = max(1, int(round(coverage * len(c))))
     top = np.argsort(-c, kind="stable")[:k]
     return float(y[top].mean())
+
+
+def auroc(score: Sequence[float], positive: Sequence[bool]) -> float:
+    """Area under the ROC curve (Mann-Whitney), ties counted as half."""
+    s, y = np.asarray(score, float), np.asarray(positive, bool)
+    pos, neg = s[y], s[~y]
+    if len(pos) == 0 or len(neg) == 0:
+        return float("nan")
+    gt = (pos[:, None] > neg[None, :]).sum() + 0.5 * (pos[:, None] == neg[None, :]).sum()
+    return float(gt / (len(pos) * len(neg)))
 
 
 # ---------------------------------------------------------------- Gap 3

@@ -26,3 +26,7 @@ results/llm_cache.sqlite
 results/eval/mock/
 results/calibration/mock/
 data/planted/mock_*
+results/judge_audit/mock/
+
+# local run logs
+run_logs/

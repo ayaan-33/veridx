@@ -41,38 +41,57 @@ def raw_score(verdicts: list[Verdict], checks: list[ClaimCheck], weights: dict) 
 
 
 class Calibrator:
-    """Isotonic regression from raw score to P(correct), fitted on the dev split.
-    Stored as breakpoints so it loads without scikit-learn pickles."""
+    """Maps the raw score to P(correct), fitted on the dev split.
 
-    def __init__(self, xs: list[float] | None = None, ys: list[float] | None = None):
+    method="isotonic" (default in the proposal): isotonic regression, stored as
+    breakpoints so it loads without scikit-learn pickles.
+    method="platt": logistic regression on the raw score, two parameters
+    (a, b). Much more stable on small dev sets (supervisor point 5).
+    Unfitted, it returns the raw score unchanged."""
+
+    def __init__(self, xs: list[float] | None = None, ys: list[float] | None = None, *,
+                 method: str = "isotonic", a: float | None = None, b: float | None = None):
         self.xs, self.ys = xs, ys
+        self.method, self.a, self.b = method, a, b
 
     @property
     def fitted(self) -> bool:
-        return bool(self.xs)
+        return bool(self.xs) if self.method == "isotonic" else self.a is not None
 
     def fit(self, scores: list[float], correct: list[int]) -> "Calibrator":
+        x = np.asarray(scores, float)
+        y = np.asarray(correct, int)
+        if self.method == "platt":
+            if len(set(y.tolist())) < 2:          # one class only: constant probability
+                self.a, self.b = 0.0, float(np.log((y.mean() + 1e-3) / (1 - y.mean() + 1e-3)))
+                return self
+            from sklearn.linear_model import LogisticRegression
+            lr = LogisticRegression(C=1e4).fit(x.reshape(-1, 1), y)   # ~unregularised Platt
+            self.a, self.b = float(lr.coef_[0][0]), float(lr.intercept_[0])
+            return self
         from sklearn.isotonic import IsotonicRegression
-        iso = IsotonicRegression(y_min=0.0, y_max=1.0, out_of_bounds="clip").fit(scores, correct)
-        self.xs = [float(x) for x in iso.X_thresholds_]
-        self.ys = [float(y) for y in iso.y_thresholds_]
+        iso = IsotonicRegression(y_min=0.0, y_max=1.0, out_of_bounds="clip").fit(x, y)
+        self.xs = [float(v) for v in iso.X_thresholds_]
+        self.ys = [float(v) for v in iso.y_thresholds_]
         return self
 
     def __call__(self, score: float) -> float:
         if not self.fitted:
             return score
+        if self.method == "platt":
+            return float(1.0 / (1.0 + np.exp(-(self.a * score + self.b))))
         return float(np.interp(score, self.xs, self.ys))
 
     def save(self, path: Path) -> None:
         path.parent.mkdir(parents=True, exist_ok=True)
-        path.write_text(json.dumps({"xs": self.xs, "ys": self.ys}))
+        path.write_text(json.dumps({"method": self.method, "xs": self.xs, "ys": self.ys, "a": self.a, "b": self.b}))
 
     @classmethod
     def load(cls, path: Path) -> "Calibrator":
         if not path.exists():
             return cls()
         d = json.loads(path.read_text())
-        return cls(d["xs"], d["ys"])
+        return cls(d.get("xs"), d.get("ys"), method=d.get("method", "isotonic"), a=d.get("a"), b=d.get("b"))
 
 
 def decide(confidence: float, verdicts: list[Verdict], loops: int, *, tau_accept: float,

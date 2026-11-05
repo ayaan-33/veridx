@@ -18,11 +18,12 @@ def _critique_block(previous: str, verdicts: list[Verdict]) -> str:
 
 def propose(client: LLMClient, case_text: str, stage: Stage, orpha: Orphadata, *,
             max_tool_calls: int = 3, previous: Proposal | None = None,
-            critiques: list[Verdict] | None = None, tool_log: list | None = None) -> Proposal:
+            critiques: list[Verdict] | None = None, tool_log: list | None = None,
+            role: str = "proposer") -> Proposal:
     critique = _critique_block(previous.most_likely_diagnosis, critiques) if previous and critiques else ""
     system = prompts.PROPOSER_SYSTEM % max_tool_calls
     user = prompts.PROPOSER_USER.format(stage_desc=prompts.STAGE_DESC[stage], case_text=case_text,
                                         critiques=critique)
-    return run_tool_loop(client, "proposer", system, user, task="propose",
+    return run_tool_loop(client, role, system, user, task="propose",
                          tools={"orphadata_lookup": orpha.tool_call}, max_tool_calls=max_tool_calls,
                          schema=Proposal, tool_log=tool_log, agent_name="proposer", max_tokens=2000)

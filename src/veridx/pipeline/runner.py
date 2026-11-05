@@ -26,6 +26,12 @@ SYSTEMS: dict[str, Callable[[LLMClient], object]] = {
                                 name="b2_mac_matched"),
     "b3": lambda c: MAC(c, doctor_roles=["verifier_a", "verifier_b", "verifier_c", "verifier_a"],
                         supervisor_role="baseline", name="b3_mac_mixed"),
+    # supervisor point 4: B2 with AutoGen-style LLM speaker selection instead of round-robin
+    "b2_llm_speaker": lambda c: MAC(c, doctor_roles=["baseline"] * 4, supervisor_role="baseline",
+                                    speaker="llm", name="b2_mac_llm_speaker"),
+    # supervisor point 1: the same systems with a different proposer family (Qwen)
+    "b0_alt": lambda c: SingleLLM(c, role="proposer_alt", name="b0_single_alt"),
+    "veridx_alt_proposer": lambda c: VeriDx(c, proposer_role="proposer_alt", name="veridx_alt_proposer"),
     "veridx": lambda c: VeriDx(c),
     # ablations (A2, A3, A4, A5)
     "veridx_same_model": lambda c: VeriDx(c, verifiers=["verifier_b", "verifier_b", "verifier_b"],
@@ -34,6 +40,12 @@ SYSTEMS: dict[str, Callable[[LLMClient], object]] = {
     "veridx_no_claims": lambda c: VeriDx(c, use_claim_check=False, name="veridx_no_claims"),
     "veridx_no_loop": lambda c: VeriDx(c, max_loops=0, name="veridx_no_loop"),
 }
+
+
+def _incomplete(rec: RunRecord) -> bool:
+    """A VeriDx run where any step could not answer (free quota used up) is re-run
+    later, so results never silently mix complete and partial pipeline runs."""
+    return rec.system.startswith("veridx") and bool(rec.error)
 
 
 def build_system(name: str, client: LLMClient):
@@ -56,10 +68,10 @@ def run_system(name: str, cases: list[Case], stages: list[Stage], client: LLMCli
         out = run_dir(system.name, stage, client.mock) / f"{case.case_id}.json"
         if out.exists() and not overwrite:
             old = RunRecord.model_validate_json(out.read_text())
-            if old.prediction is not None or not old.error:   # finished: skip
+            if (old.prediction is not None or not old.error) and not _incomplete(old):   # finished: skip
                 records.append(old)
                 continue
-            # failed earlier (e.g. quota or no key): try again
+            # failed earlier (e.g. quota or no key) or ran with a verifier missing: try again
         rec = system.run(case, stage)
         out.parent.mkdir(parents=True, exist_ok=True)
         out.write_text(rec.model_dump_json(indent=1))

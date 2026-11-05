@@ -6,7 +6,11 @@
   demo                     run VeriDx end to end on one case and print the report
   run                      run a system (b0, b1, b2, b3, veridx, ablations) on a split
   evaluate                 score saved runs and write results/eval/.../summary.md
-  calibrate                fit the confidence calibrator on dev-split VeriDx scores
+  calibrate                fit the confidence calibrator on dev-split VeriDx scores (--method isotonic|platt)
+  calibration-report       out-of-sample ECE/Brier with bootstrap CIs: raw vs isotonic vs Platt
+  judge-audit              judge vs. Orphanet controls and vs. our hand labels (results/judge_audit)
+  error-analysis           evidence checker on REAL proposer mistakes (VeriDx and B0 proposals)
+  mac-fidelity             B2 round-robin vs. AutoGen-style LLM speaker selection, case by case
   planted-build            build the planted-error claim set (Gap 3)
   planted-eval             evaluate claim-level vs holistic error detection
 Add --mock to any command to run offline with the deterministic mock model.
@@ -110,12 +114,33 @@ def cmd_evaluate(args):
     from .eval.report import evaluate
     client = _client(args)
     ids = {c.case_id for c in _cases(args)}
-    evaluate(args.system, ids, _stages(args.stage), client, tag=f"_{args.split}")
+    evaluate(args.system, ids, _stages(args.stage), client, tag=f"_{args.split}{args.tag}")
 
 
 def cmd_calibrate(args):
     from .eval.calibrate import fit_calibrator
-    fit_calibrator(mock=args.mock or config.mock_enabled())
+    fit_calibrator(mock=args.mock or config.mock_enabled(), system_name=args.system_name, method=args.method,
+                   min_rows=args.min_rows)
+
+
+def cmd_calibration_report(args):
+    from .eval.calibrate import calibration_report
+    calibration_report(mock=args.mock or config.mock_enabled(), system_name=args.system_name)
+
+
+def cmd_judge_audit(args):
+    from .eval.judge_audit import judge_audit
+    judge_audit(_client(args), n_negative=args.negatives)
+
+
+def cmd_error_analysis(args):
+    from .eval.error_analysis import error_analysis
+    error_analysis(_client(args), sources=args.source, system=args.system_name)
+
+
+def cmd_mac_fidelity(args):
+    from .eval.mac_fidelity import mac_fidelity
+    mac_fidelity(mock=args.mock or config.mock_enabled(), stage=args.stage)
 
 
 def cmd_planted_build(args):
@@ -154,9 +179,25 @@ def main(argv=None):
         p.add_argument("--ids", default="", help="comma-separated case ids")
         if name == "run":
             p.add_argument("--overwrite", action="store_true")
+        else:
+            p.add_argument("--tag", default="", help="suffix for the summary file, e.g. _mac")
         p.set_defaults(fn=fn)
 
-    sub.add_parser("calibrate").set_defaults(fn=cmd_calibrate)
+    p = sub.add_parser("calibrate")
+    p.add_argument("--method", choices=["isotonic", "platt"], default="isotonic")
+    p.add_argument("--system-name", default="veridx")
+    p.add_argument("--min-rows", type=int, default=20)
+    p.set_defaults(fn=cmd_calibrate)
+    p = sub.add_parser("calibration-report"); p.add_argument("--system-name", default="veridx")
+    p.set_defaults(fn=cmd_calibration_report)
+    p = sub.add_parser("judge-audit"); p.add_argument("--negatives", type=int, default=12)
+    p.set_defaults(fn=cmd_judge_audit)
+    p = sub.add_parser("error-analysis")
+    p.add_argument("--source", nargs="+", choices=["veridx", "b0"], default=["veridx", "b0"])
+    p.add_argument("--system-name", default="veridx")
+    p.set_defaults(fn=cmd_error_analysis)
+    p = sub.add_parser("mac-fidelity"); p.add_argument("--stage", choices=["initial", "follow_up"], default="initial")
+    p.set_defaults(fn=cmd_mac_fidelity)
     p = sub.add_parser("planted-build"); p.add_argument("--n", type=int, default=100); p.set_defaults(fn=cmd_planted_build)
     p = sub.add_parser("planted-eval"); p.add_argument("--limit", type=int, default=None); p.set_defaults(fn=cmd_planted_eval)
 

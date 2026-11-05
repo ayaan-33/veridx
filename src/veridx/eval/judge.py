@@ -19,6 +19,7 @@ class Score(BaseModel):
     score: int | None
     method: str          # exact | orpha_code | ... | llm_judge | judge_failed | empty
     explanation: str = ""
+    model: str = ""      # judge model that gave the score (empty when no LLM was needed)
 
     @property
     def correct(self) -> bool | None:
@@ -29,12 +30,17 @@ def _llm(client: LLMClient, template: str, task: str, **kw) -> Score:
     messages = [{"role": "system", "content": prompts.JUDGE_SYSTEM},
                 {"role": "user", "content": template.format(**kw)}]
     try:
-        out, _ = call_json(client, "judge", messages, task=task, max_tokens=300)
+        out, r = call_json(client, "judge", messages, task=task, max_tokens=300)
         raw = out.get("Score", out.get("score"))
         return Score(score=int(float(str(raw).strip("[] "))), method="llm_judge",
-                     explanation=str(out.get("Explanation", ""))[:300])
+                     explanation=str(out.get("Explanation", ""))[:300], model=f"{r.provider}/{r.model}")
     except (AgentError, ProviderUnavailable, ValueError, TypeError) as e:
         return Score(score=None, method="judge_failed", explanation=str(e)[:200])
+
+
+def judge_most_likely(pred: str, gold: str, client: LLMClient) -> Score:
+    """The LLM judge alone, without the Orphanet matcher (used by the judge audit)."""
+    return _llm(client, prompts.JUDGE_MOST_LIKELY, "judge", gold=gold, prediction=pred)
 
 
 def score_most_likely(pred: str | None, gold: str, client: LLMClient, orpha: Orphadata) -> Score:

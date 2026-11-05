@@ -145,6 +145,10 @@ class MockBackend:
                            "Recommended Tests": ["Genetic testing"], "Areas of Disagreement": []})
         return f"```json\n{body}\n```" + ("\nTERMINATE" if n_sup >= 1 else "")
 
+    def _mac_select(self, messages, sample_tag):
+        roles = re.findall(r"'([A-Za-z]+\d*)'", messages[0]["content"])
+        return roles[_h(_all_text(messages)[-300:], sample_tag) % len(roles)] if roles else "Supervisor"
+
     # ---------------------------------------------------------------- judge
     def _judge(self, messages, sample_tag):
         t = _last_user(messages)

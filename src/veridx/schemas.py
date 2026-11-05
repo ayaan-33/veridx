@@ -107,6 +107,7 @@ class CaseState(BaseModel):
     claim_checks: list[ClaimCheck] = Field(default_factory=list)
     verdicts: list[Verdict] = Field(default_factory=list)
     verdict_history: list[list[Verdict]] = Field(default_factory=list)
+    claim_history: list[dict] = Field(default_factory=list)
     raw_score: Optional[float] = None
     confidence: Optional[float] = None
     decision: Optional[Decision] = None

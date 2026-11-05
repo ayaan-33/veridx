@@ -4,8 +4,11 @@ Chen et al., npj Digit. Med. 8:159 (2025). Prompts are taken from the
 authors' MIT-licensed code (utils/prompts.py) with only formatting changes.
 Differences from the original, chosen so it runs on free APIs:
   * plain Python instead of AutoGen 0.2;
-  * round-robin speaking order (doctors, then supervisor) instead of
-    AutoGen's LLM-picked speaker, which costs one extra call per turn;
+  * speaker order: speaker="round_robin" (default, used for B2) cycles doctors
+    then supervisor; speaker="llm" re-creates AutoGen's "auto" selection (the
+    group-chat manager asks the model which role speaks next, with AutoGen's
+    own selection prompt) and is used to check that the change does not move
+    MAC's results much (system b2_llm_speaker);
   * same caps: N doctors (default 4) and 13 messages in total;
   * each message is capped (mac_message_max_tokens, default 700) and the agents
     are asked to stay short, so the growing shared chat fits within Groq's free
@@ -84,6 +87,15 @@ Guidelines:
 Your goal: Ensure comprehensive, accurate diagnosis through collaborative expert discussion."""
 
 
+# AutoGen 0.2 GroupChat defaults (select_speaker_msg / select_speaker_prompt_template)
+_SELECT_SYSTEM = """You are in a role play game. The following roles are available:
+{roles}.
+
+Read the following conversation.
+Then select the next role from {agentlist} to play. Only return the role."""
+_SELECT_PROMPT = "Read the above conversation. Then select the next role from {agentlist} to play. Only return the role."
+
+
 def _initial_message(case_text: str, stage: Stage) -> str:
     ask = ("provide the final diagnosis, final differential diagnosis and recommended tests."
            if stage == "initial" else "provide the final diagnosis, final differential diagnosis.")
@@ -109,7 +121,8 @@ class MAC:
     name = "b2_mac"
 
     def __init__(self, client: LLMClient, *, num_doctors: int | None = None, max_messages: int | None = None,
-                 doctor_roles: list[str] | None = None, supervisor_role: str = "proposer", name: str | None = None):
+                 doctor_roles: list[str] | None = None, supervisor_role: str = "proposer", name: str | None = None,
+                 speaker: str = "round_robin"):
         exp = config.experiment_config()
         self.client = client
         self.num_doctors = num_doctors or exp["mac_num_doctors"]
@@ -117,6 +130,9 @@ class MAC:
         self.doctor_roles = doctor_roles or ["proposer"] * self.num_doctors
         self.supervisor_role = supervisor_role
         self.message_tokens = exp.get("mac_message_max_tokens", 1200)
+        if speaker not in ("round_robin", "llm"):
+            raise ValueError("speaker must be 'round_robin' or 'llm'")
+        self.speaker = speaker
         if name:
             self.name = name
 
@@ -140,6 +156,31 @@ class MAC:
         role = self.doctor_roles[doctors.index(who) % len(self.doctor_roles)]
         return self._speak(role, _DOC_ROLE.format(name=who, tests_line=tests_line), transcript, who, "mac_doctor")
 
+    def _select(self, order: list[str], last: str | None, transcript, log: list) -> str:
+        """Next speaker. round_robin: fixed cycle. llm: AutoGen-style selection by the
+        manager model; like AutoGen, an answer naming no single role (or a failed call)
+        falls back to the next agent in the list."""
+        nxt = order[(order.index(last) + 1) % len(order)] if last in order else order[0]
+        if self.speaker == "round_robin":
+            return nxt
+        roles = "\n".join(f"{a}: {'Medical Supervisor who checks the specialists and drives consensus' if a == 'Supervisor' else 'medical specialist who proposes and discusses diagnoses'}"
+                          for a in order)
+        agentlist = str(order)
+        msgs = ([{"role": "system", "content": _SELECT_SYSTEM.format(roles=roles, agentlist=agentlist)}]
+                + _view(transcript, "__manager__")
+                + [{"role": "user", "content": _SELECT_PROMPT.format(agentlist=agentlist)}])
+        try:
+            r = self.client.chat(self.supervisor_role, msgs, task="mac_select", temperature=0.0, max_tokens=300,
+                                 sample_tag=f"sel{len(transcript)}")
+            named = [a for a in order if a.lower() in r.text.lower()]
+            choice = named[0] if len(named) == 1 else nxt
+            log.append({"turn": len(transcript), "raw": r.text.strip()[:40], "chosen": choice,
+                        "fallback": len(named) != 1})
+            return choice
+        except ProviderUnavailable as e:
+            log.append({"turn": len(transcript), "raw": f"error: {str(e)[:60]}", "chosen": nxt, "fallback": True})
+            return nxt
+
     def run(self, case: Case, stage: Stage) -> RunRecord:
         start, t0 = self.client.usage.snapshot(), time.perf_counter()
         tests_line = "\n        - Recommended diagnostic tests" if stage == "initial" else ""
@@ -149,13 +190,13 @@ class MAC:
         doctors = [f"Doctor{i}" for i in range(self.num_doctors)]
         transcript: list[tuple[str, str]] = [("Admin", _initial_message(case.text(stage), stage))]
         summary, terminated, error = None, False, None
+        selections: list[dict] = []
         try:
             order = doctors + ["Supervisor"]
-            i = 0
+            who = None
             stopped_early = None
             while len(transcript) < self.max_messages and not terminated:
-                who = order[i % len(order)]
-                i += 1
+                who = self._select(order, who, transcript, selections)
                 try:
                     msg = self._turn(who, doctors, sup_sys, tests_line, transcript)
                 except ProviderUnavailable as e:
@@ -202,6 +243,8 @@ class MAC:
         return RunRecord(system=self.name, case_id=case.case_id, stage=stage, gold=case.gold,
                          initial_prediction=None, prediction=pred, top5=top5, differential_raw=diff,
                          recommended_tests=tests, usage=u, latency_s=u["latency_s"], error=error,
-                         detail={"terminated": terminated, "n_messages": len(transcript),
+                         detail={"terminated": terminated, "n_messages": len(transcript), "speaker": self.speaker,
+                                 "selections": selections,
+                                 "speaker_sequence": [s for s, _ in transcript],
                                  "stopped_early": locals().get("stopped_early"),
                                  "transcript": [{"speaker": s, "content": c} for s, c in transcript]})

@@ -16,7 +16,8 @@ from ..schemas import Case, CaseState, RunRecord, Stage
 from ..tools import Orphadata
 
 def calibrator_path(mock: bool):
-    return config.RESULTS_DIR / "calibration" / ("mock" if mock else "live") / "veridx_isotonic.json"
+    # holds an isotonic or a Platt calibrator (see Calibrator.method)
+    return config.RESULTS_DIR / "calibration" / ("mock" if mock else "live") / "veridx_calibrator.json"
 
 
 class BudgetExceeded(RuntimeError):
@@ -28,11 +29,13 @@ class VeriDx:
 
     def __init__(self, client: LLMClient, orpha: Orphadata | None = None, *,
                  verifiers: list[str] | None = None, use_claim_check: bool = True,
-                 max_loops: int | None = None, calibrator: Calibrator | None = None, name: str | None = None):
+                 max_loops: int | None = None, calibrator: Calibrator | None = None, name: str | None = None,
+                 proposer_role: str = "proposer"):
         exp = config.experiment_config()
         self.client = client
         self.orpha = orpha or Orphadata(offline=client.mock)
         self.verifiers = verifiers or exp["verifiers"]
+        self.proposer_role = proposer_role   # "proposer_alt" swaps the proposer model (supervisor point 1)
         self.use_claim_check = use_claim_check
         self.max_loops = exp["max_repropose_loops"] if max_loops is None else max_loops
         self.max_tool_calls = exp["max_tool_calls"]
@@ -58,7 +61,7 @@ class VeriDx:
         try:
             # PROPOSE
             proposal = propose(self.client, text, stage, self.orpha, max_tool_calls=self.max_tool_calls,
-                               tool_log=st.tool_calls)
+                               tool_log=st.tool_calls, role=self.proposer_role)
             st.proposals.append(proposal)
             st.log("propose", diagnosis=proposal.most_likely_diagnosis)
             while True:
@@ -69,6 +72,11 @@ class VeriDx:
                     st.claim_checks = check_claims(self.client, st.claims, text, proposal, self.orpha,
                                                    tool_log=st.tool_calls)
                     summary = summarise_checks(st.claims, st.claim_checks)
+                    # keep every round's claims: the error analysis needs the checks made on
+                    # the FIRST proposal, before any re-proposal replaced it
+                    st.claim_history.append({"diagnosis": proposal.most_likely_diagnosis,
+                                             "claims": [c.model_dump() for c in st.claims],
+                                             "checks": [c.model_dump() for c in st.claim_checks]})
                     st.log("check", n_claims=len(st.claims),
                            contradicted=sum(c.label == "CONTRADICTED" for c in st.claim_checks))
                 else:
@@ -91,7 +99,8 @@ class VeriDx:
                     break
                 st.loops += 1
                 proposal = propose(self.client, text, stage, self.orpha, max_tool_calls=self.max_tool_calls,
-                                   previous=proposal, critiques=verdicts, tool_log=st.tool_calls)
+                                   previous=proposal, critiques=verdicts, tool_log=st.tool_calls,
+                                   role=self.proposer_role)
                 st.proposals.append(proposal)
                 st.log("repropose", loop=st.loops, diagnosis=proposal.most_likely_diagnosis)
         except (AgentError, ProviderUnavailable, BudgetExceeded) as e:
@@ -124,6 +133,8 @@ class VeriDx:
             detail={"raw_score": st.raw_score, "loops": st.loops,
                     "claims": [c.model_dump() for c in st.claims],
                     "claim_checks": [c.model_dump() for c in st.claim_checks],
+                    "claim_history": st.claim_history,
+                    "proposer_model": self.client.describe_role(self.proposer_role),
                     "verdict_history": [[v.model_dump() for v in vs] for vs in st.verdict_history],
                     "proposals": [p.model_dump() for p in st.proposals],
                     "tool_calls": st.tool_calls, "trace": st.trace},
