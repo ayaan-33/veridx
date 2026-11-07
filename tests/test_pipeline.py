@@ -22,8 +22,14 @@ def test_veridx_end_to_end(cases, mock_client):
             assert 0.0 <= st.confidence <= 1.0
             assert st.loops <= 2
             assert [t["step"] for t in st.trace][:3] == ["propose", "check", "verify"]
+            assert st.trace[0]["input"]["case_text"] == case.text(stage)
+            assert st.trace[0]["output"]["most_likely_diagnosis"] == st.proposals[0].most_likely_diagnosis
+            assert all("input" in event and "output" in event for event in st.trace)
+            assert st.tool_calls
+            assert all({"args", "result", "executed"} <= event.keys() for event in st.tool_calls)
             rec = system.run(case, stage)
             assert isinstance(rec, RunRecord) and rec.prediction
+            assert rec.detail["trace"] and rec.detail["tool_calls"]
 
 
 def test_verifiers_do_not_see_each_other(cases, mock_client):

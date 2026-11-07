@@ -63,7 +63,8 @@ class VeriDx:
             proposal = propose(self.client, text, stage, self.orpha, max_tool_calls=self.max_tool_calls,
                                tool_log=st.tool_calls, role=self.proposer_role)
             st.proposals.append(proposal)
-            st.log("propose", diagnosis=proposal.most_likely_diagnosis)
+            st.log("propose", input={"case_id": case.case_id, "stage": stage, "case_text": text},
+                   output=proposal.model_dump(), diagnosis=proposal.most_likely_diagnosis)
             while True:
                 self._check_budget(start["total_tokens"])
                 # EXTRACT + CHECK (Gap 3)
@@ -77,34 +78,53 @@ class VeriDx:
                     st.claim_history.append({"diagnosis": proposal.most_likely_diagnosis,
                                              "claims": [c.model_dump() for c in st.claims],
                                              "checks": [c.model_dump() for c in st.claim_checks]})
-                    st.log("check", n_claims=len(st.claims),
+                    st.log("check", input={"diagnosis": proposal.most_likely_diagnosis,
+                                           "claims": [c.model_dump() for c in st.claims]},
+                           output=[c.model_dump() for c in st.claim_checks], n_claims=len(st.claims),
                            contradicted=sum(c.label == "CONTRADICTED" for c in st.claim_checks))
                 else:
                     st.claims, st.claim_checks, summary = [], [], "Claim checking disabled."
+                    st.log("check", input={"diagnosis": proposal.most_likely_diagnosis},
+                           output={"enabled": False})
                 # VERIFY (Gap 1): isolated, parallel, mixed model families
                 verdicts, errs = verify_independently(self.client, self.verifiers, text, proposal, summary,
                                                       self.orpha, self.max_tool_calls, tool_log=st.tool_calls)
                 st.errors += errs
                 st.verdicts = verdicts
                 st.verdict_history.append(verdicts)
-                st.log("verify", verdicts=[f"{v.verifier}:{v.verdict}:{v.confidence:.2f}" for v in verdicts])
+                st.log("verify", input={"case_id": case.case_id, "stage": stage,
+                                        "diagnosis": proposal.most_likely_diagnosis,
+                                        "differential": proposal.differential, "claim_summary": summary},
+                       output={"verdicts": [v.model_dump() for v in verdicts], "errors": errs},
+                       verdicts=[f"{v.verifier}:{v.verdict}:{v.confidence:.2f}" for v in verdicts])
                 # AGGREGATE + DECIDE (Gap 2)
                 st.raw_score = raw_score(verdicts, st.claim_checks, self.weights)
                 st.confidence = self.calibrator(st.raw_score)
                 st.decision = decide(st.confidence, verdicts, st.loops, tau_accept=self.tau,
                                      max_loops=self.max_loops)
-                st.log("decide", raw=round(st.raw_score, 3), confidence=round(st.confidence, 3),
-                       decision=st.decision)
+                st.log("decide", input={"raw_score": st.raw_score, "confidence": st.confidence,
+                                        "tau_accept": self.tau, "loops": st.loops,
+                                        "max_loops": self.max_loops,
+                                        "verdicts": [v.model_dump() for v in verdicts]},
+                       output=st.decision, raw=round(st.raw_score, 3),
+                       confidence=round(st.confidence, 3), decision=st.decision)
                 if st.decision != "REPROPOSE":
                     break
                 st.loops += 1
+                previous = proposal
                 proposal = propose(self.client, text, stage, self.orpha, max_tool_calls=self.max_tool_calls,
-                                   previous=proposal, critiques=verdicts, tool_log=st.tool_calls,
+                                   previous=previous, critiques=verdicts, tool_log=st.tool_calls,
                                    role=self.proposer_role)
                 st.proposals.append(proposal)
-                st.log("repropose", loop=st.loops, diagnosis=proposal.most_likely_diagnosis)
+                st.log("repropose", input={"case_id": case.case_id, "stage": stage,
+                                           "previous_diagnosis": previous.most_likely_diagnosis,
+                                           "critiques": [v.model_dump() for v in verdicts]},
+                       output=proposal.model_dump(), loop=st.loops,
+                       diagnosis=proposal.most_likely_diagnosis)
         except (AgentError, ProviderUnavailable, BudgetExceeded) as e:
             st.errors.append(f"{type(e).__name__}: {e}")
+            st.log("error", input={"case_id": case.case_id, "stage": stage},
+                   output={"type": type(e).__name__, "message": str(e)})
             if st.decision is None:
                 st.decision = "ESCALATE"   # fail safe: anything broken goes to a human
         end = self.client.usage.snapshot()

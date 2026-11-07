@@ -193,3 +193,64 @@ See [`results/README.md`](results/README.md).
 |---|---|
 | Gri Raj | orchestrator and state, LLM client and providers, verifiers and aggregator, calibration, evaluation metrics |
 | Ayaan Naveed | data pipeline, tools, claim extractor and evidence checker, baselines (B0–B3), planted-error set, judge |
+
+## Phase 2 execution and observability
+
+The per-case run JSON records the state-machine inputs and outputs, proposals,
+claims, checks, verifier decisions, and tool interactions. Each tool event
+includes its arguments, returned result, and whether it was executed; orchestration
+trace events include the relevant inputs and outputs. These files are written
+under `results/runs/` (ignored by Git because full trajectories can be large).
+`python -m veridx demo --case-id 0 --mock --json` prints a complete trace for an
+offline example.
+
+Run the same systems on the fixed test split and save a combined E1–E6 summary:
+
+```bash
+# First fit/select calibration using only the dev split. Review the report and
+# use its recommended method; this example shows Platt scaling.
+python -m veridx run --system b0 b1 veridx --split dev --stage both
+python -m veridx evaluate --system b0 b1 veridx --split dev --stage both
+python -m veridx calibration-report
+python -m veridx calibrate --method platt
+
+# Then run the fixed test split.
+bash scripts/phase2_reproduce.sh
+```
+
+Set `LIMIT=5` for a small workflow check. Use the fixed dev split for any
+calibrator selection or threshold changes; do not use test results for tuning.
+The evaluation summary and per-case scores are written to
+`results/eval/live/summary_<split>_phase2.{md,json}` and
+`results/eval/live/scores_*.jsonl`.
+
+| Experiment | Implemented comparison |
+|---|---|
+| E1: baseline | B0 single LLM and B1 self-consistency |
+| E2: base paper | B2 MAC, token-matched B2, and mixed-model shared-chat B3 |
+| E3: proposed system | Full VeriDx |
+| E4: gap-wise | Gap 1: B2/B3 vs. isolated VeriDx; Gap 2: B1 vs. VeriDx confidence metrics; Gap 3: claim-level vs. holistic planted-error evaluation |
+| E5: ablation | Same-model, one-verifier, no-claim-check, and no-reproposal VeriDx variants |
+| E6: efficiency & reliability | Tokens, calls, latency, and failed/incomplete runs in the saved summary |
+
+### Gap-resolution status
+
+The following are implementation status only; experimental outcomes remain
+pending the reproducible runs above. The base-paper values must be reported
+from the paper rather than described as reproduced unless the repository run
+actually reproduces them.
+
+| Gap | Method / component | Metric | Base paper result | Our result | Addressed? |
+|---|---|---|---|---|---|
+| 1: verifier independence | Isolated parallel verifiers; mixed model roles | Flip-to-wrong rate; mean pairwise error kappa | Not reported for these metrics | Pilot: 0% flip-to-wrong and kappa 0.40 (n=4 completed cases); full evaluation pending | Partially (implemented; hypothesis unverified) |
+| 2: calibrated escalation | Rule-based aggregation, dev-fitted calibrator, accept/repropose/escalate | ECE, Brier, AURC, selective accuracy, escalation rate | Not reported for these metrics | Pilot: ECE 0.073, Brier 0.171, selective accuracy 100% (n=4); full evaluation pending | Partially (implemented; hypothesis unverified) |
+| 3: claim-level grounding | Claim extractor, case/Orphanet evidence retrieval, evidence checker | Precision, recall, and F1 on planted errors | Not directly comparable; evaluated against holistic checking | Pilot: claim-level F1 0.50 vs. holistic F1 0.89 (46 claims, 8 planted errors); larger evaluation pending | Partially (implemented; hypothesis unverified) |
+
+Development iterations and measured effects are tracked in
+[`docs/devlog.md`](docs/devlog.md). The Phase 2 implementation is still in
+progress; no full-split result is claimed by this status table.
+
+The reproduction script currently makes one pass per system. The Phase 2
+requirement for at least three stochastic repetitions and reporting their
+mean/standard deviation still needs a repetition-aware runner and aggregation;
+do not treat bootstrap confidence intervals as a substitute for repeated runs.

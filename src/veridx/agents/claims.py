@@ -50,9 +50,13 @@ def check_claims(client: LLMClient, claims: list[Claim], case_text: str, proposa
     reference = []
     if any(c.kind == "disease_knowledge" for c in claims):
         entry = orpha.lookup(proposal.most_likely_diagnosis)
+        result = {"found": entry is not None}
+        if entry:
+            result.update(entry.brief(n_pheno=25))
         if tool_log is not None:
             tool_log.append({"agent": "evidence_checker", "tool": "orphadata_lookup",
-                             "args": {"name": proposal.most_likely_diagnosis}, "found": entry is not None})
+                             "args": {"name": proposal.most_likely_diagnosis}, "result": result,
+                             "executed": True, "found": entry is not None})
         if entry:
             reference = entry.phenotypes[:25]
     payload = {"proposed_diagnosis": proposal.most_likely_diagnosis, "claims": []}
@@ -60,7 +64,9 @@ def check_claims(client: LLMClient, claims: list[Claim], case_text: str, proposa
         hits = case_search(c.text, case_text, k=3)
         if tool_log is not None:
             tool_log.append({"agent": "evidence_checker", "tool": "case_search",
-                             "args": {"query": c.text[:80]}, "found": bool(hits)})
+                             "args": {"query": c.text, "case_text": case_text, "k": 3},
+                             "result": [h.model_dump() for h in hits],
+                             "executed": True, "found": bool(hits)})
         item = {"claim_id": c.claim_id, "kind": c.kind, "text": c.text,
                 "case_evidence": [h.sentence for h in hits]}
         if c.kind == "disease_knowledge":

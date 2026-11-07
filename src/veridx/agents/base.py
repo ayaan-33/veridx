@@ -59,6 +59,12 @@ def run_tool_loop(client: LLMClient, role: str, system: str, user: str, *, task:
             args = data.get("args") or {}
             messages.append({"role": "assistant", "content": json.dumps(data)})
             if used >= max_tool_calls or name not in tools:
+                reason = ("tool-call limit reached" if used >= max_tool_calls
+                          else f"unknown tool: {name}")
+                result = {"error": reason}
+                if tool_log is not None:
+                    tool_log.append({"agent": agent_name, "tool": name, "args": args,
+                                     "result": result, "executed": False, "found": False})
                 messages.append({"role": "user", "content":
                                  "No more tool calls are allowed. Reply now with your final JSON (action=final)."})
                 continue
@@ -68,8 +74,9 @@ def run_tool_loop(client: LLMClient, role: str, system: str, user: str, *, task:
                 result = {"error": f"bad arguments: {e}"}
             used += 1
             if tool_log is not None:
-                tool_log.append({"agent": agent_name, "tool": name, "args": args,
-                                 "found": bool(result.get("found", True))})
+                tool_log.append({"agent": agent_name, "tool": name, "args": args, "result": result,
+                                 "executed": True,
+                                 "found": bool(result.get("found", "error" not in result))})
             messages.append({"role": "user", "content":
                              f"TOOL RESULT ({name}): {json.dumps(result, ensure_ascii=False)}\n"
                              "Continue. Reply with JSON only."})
