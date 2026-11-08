@@ -1,0 +1,8 @@
+system,stored_name,stage,expected,complete,failed,missing,total_tokens,total_calls,coverage
+b0,b0_single,initial,60,5,0,55,5725,5,0.0833
+b2,b2_mac,initial,60,5,0,55,157422,47,0.0833
+veridx,veridx,initial,60,5,0,55,82721,64,0.0833
+veridx_1v,veridx_1v,initial,60,5,0,55,39963,29,0.0833
+veridx_no_claims,veridx_no_claims,initial,60,2,3,55,22914,21,0.0333
+veridx_no_loop,veridx_no_loop,initial,60,5,0,55,46292,36,0.0833
+veridx_same_model,veridx_same_model,initial,60,5,0,55,70992,55,0.0833

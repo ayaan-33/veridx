@@ -254,3 +254,11 @@ The reproduction script currently makes one pass per system. The Phase 2
 requirement for at least three stochastic repetitions and reporting their
 mean/standard deviation still needs a repetition-aware runner and aggregation;
 do not treat bootstrap confidence intervals as a substitute for repeated runs.
+
+## Phase 2 final-day reproducibility and audit
+
+See [Phase 2 submission guide](docs/PHASE2_SUBMISSION.md) for an explicit E1–E6 mapping, honest limitations, and the one-day execution order. The new `scripts/phase2_one_day.sh` resumes all required main and ablation runs; `python scripts/phase2_audit.py --split test` generates machine-readable run coverage in `results/phase2_audit/`. An audit showing missing runs is **not** an experimental result.
+
+### Changes since Phase 1
+
+Added a resumable Phase 2 orchestration script, offline experiment-coverage auditing, and an evidence-based submission checklist. These changes do not alter the fixed research gaps, original dataset split, or the baseline model definitions. Full test-set evaluation, independent judge validation, and three stochastic trials still require live API access and must be reported only after execution.

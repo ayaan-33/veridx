@@ -1,26 +1,26 @@
 {
  "controls": {
   "n_positive": 10,
-  "n_negative": 0,
-  "n_failed": 13,
+  "n_negative": 10,
+  "n_failed": 0,
   "positive_recall": 1.0,
-  "negative_specificity": NaN,
+  "negative_specificity": 1.0,
   "agreement": {
-   "n": 10,
+   "n": 20,
    "agreement": 1.0,
-   "kappa": NaN,
+   "kappa": 1.0,
    "both_correct": 10,
-   "both_wrong": 0,
+   "both_wrong": 10,
    "first_only_correct": 0,
    "second_only_correct": 0
   },
   "judge_models": [
-   "gemini/gemini-3.5-flash-lite"
+   "groq/openai/gpt-oss-120b"
   ]
  },
  "human": {
-  "n_items": 22,
-  "sheet": "results/judge_audit/live/labels.csv",
+  "n_items": 29,
+  "sheet": "results\\judge_audit\\live\\labels.csv",
   "judge_vs_label_ayaan": {
    "n": 0
   },

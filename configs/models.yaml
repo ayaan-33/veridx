@@ -45,21 +45,13 @@ roles:
   # Gemma on the free Gemini API is sometimes down (HTTP 500), so the checker falls
   # back to the smaller Gemma, then to Gemini 3.1 Flash-Lite (not used by the judge).
   evidence_checker:
-    - {provider: gemini, model: gemma-4-31b-it}
-    - {provider: gemini, model: gemma-4-26b-a4b-it}
-    - {provider: gemini, model: gemini-3.1-flash-lite}
+    - {provider: groq, model: openai/gpt-oss-20b}
   # Gemini free keys allow ~20 requests/day per model, so verifier A rotates through
   # several Gemini Flash versions (same family, Google) before giving up.
   verifier_a:
-    - {provider: gemini, model: gemini-3.6-flash}
-    - {provider: gemini, model: gemini-3.8-flash}
-    - {provider: gemini, model: gemini-3-flash-preview}
-    - {provider: gemini, model: gemini-3.7-flash}
-    - {provider: gemini, model: gemini-3.5-flash}
-    - {provider: gemini, model: gemini-flash-latest}
+    - {provider: groq, model: openai/gpt-oss-20b}
   verifier_b:
-    - {provider: gemini, model: gemma-4-31b-it}
-    - {provider: gemini, model: gemma-4-26b-a4b-it}
+    - {provider: groq, model: openai/gpt-oss-120b}
   verifier_c:
     - {provider: groq, model: qwen/qwen3.8-27b}
     - {provider: openrouter, model: "qwen/qwen3-235b-a22b:free"}
@@ -81,5 +73,4 @@ roles:
   # is marked judge_failed and re-scored the next day (judge answers are cached),
   # so all accuracy numbers come from one judge family (see `judge-audit`).
   judge:
-    - {provider: gemini, model: gemini-3.5-flash-lite}
-    - {provider: gemini, model: gemini-flash-lite-latest}
+    - {provider: groq, model: openai/gpt-oss-120b}

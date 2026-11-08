@@ -1,21 +1,21 @@
 {
- "n_rationales": 4,
- "n_claims": 46,
- "n_planted": 8,
+ "n_rationales": 8,
+ "n_claims": 94,
+ "n_planted": 16,
  "claim_level": {
-  "precision": 0.3333333333333333,
+  "precision": 0.3404255319148936,
   "recall": 1.0,
-  "f1": 0.5,
-  "tp": 8,
-  "fp": 16,
+  "f1": 0.5079365079365079,
+  "tp": 16,
+  "fp": 31,
   "fn": 0
  },
  "holistic": {
-  "precision": 0.8,
+  "precision": 0.6153846153846154,
   "recall": 1.0,
-  "f1": 0.888888888888889,
-  "tp": 8,
-  "fp": 2,
+  "f1": 0.761904761904762,
+  "tp": 16,
+  "fp": 10,
   "fn": 0
  }
 }

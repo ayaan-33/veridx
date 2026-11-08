@@ -34,10 +34,18 @@ def mac_fidelity(mock: bool, stage: str = "initial") -> dict:
     rr = {r.case_id: r for r in load_runs(RR, stage, mock) if r.prediction}
     llm = {r.case_id: r for r in load_runs(LLM, stage, mock) if r.prediction}
     s_rr, s_llm = _scores(mock, RR, stage), _scores(mock, LLM, stage)
-    ids = sorted(set(rr) & set(llm) & set(s_rr) & set(s_llm))
+ 
+    ids = sorted(
+        i for i in (set(rr) & set(llm) & set(s_rr) & set(s_llm))
+        if s_rr[i].get("top1_correct") is not None
+        and s_llm[i].get("top1_correct") is not None
+    )
+
     if not ids:
-        raise RuntimeError("no case has finished, scored runs in both speaker modes; run and evaluate b2 and "
-                           "b2_llm_speaker on the same cases first")
+        raise RuntimeError(
+            "No cases have valid Top-1 scores in both speaker modes. "
+            "Complete and evaluate b2 and b2_llm_speaker on matching cases."
+        )
     per_case, sel = [], Counter()
     fallback = []
     for i in ids:

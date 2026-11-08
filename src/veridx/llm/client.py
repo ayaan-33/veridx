@@ -97,7 +97,11 @@ class LLMClient:
                  models_cfg: dict | None = None):
         self.cfg = models_cfg or config.models_config()
         self.mock = config.mock_enabled() if mock is None else mock
-        self.cache = ResponseCache(config.RESULTS_DIR / "llm_cache.sqlite") if use_cache and not self.mock else None
+        self.cache = (
+            ResponseCache(config.RESULTS_DIR / "llm_cache.sqlite")
+            if use_cache and not self.mock and os.getenv("VERIDX_DISABLE_CACHE") != "1"
+            else None
+        )
         self.usage = UsageLog()
         self._limiters = {name: _RateLimiter(p.get("rpm", 0)) for name, p in self.cfg["providers"].items()}
         self._clients: dict[str, object] = {}
@@ -162,7 +166,7 @@ class LLMClient:
             except ProviderUnavailable as e:
                 errors.append(f"{provider}/{model}: {e}")
                 if os.getenv("VERIDX_LOG"):
-                    print(f"[llm] {task or '-':14s} {role:16s} {provider}/{model} UNAVAILABLE: {str(e)[:100]}",
+                    print(f"[llm] {task or '-':14s} {role:16s} {provider}/{model} UNAVAILABLE: {str(e)[:1000]}",
                           file=sys.stderr, flush=True)
                 continue
             if self.cache:
@@ -197,13 +201,20 @@ class LLMClient:
                 if daily or retry_after is None or retry_after > 90:
                     # daily / long-window free quota: move to the next provider
                     self._exhausted.add((provider, model))
-                    raise ProviderUnavailable(f"rate/quota limit: {str(e)[:220]}") from e
+                    raise ProviderUnavailable(f"rate/quota limit: {str(e)[:1000]}") from e
                 time.sleep(retry_after + random.random())
                 continue
-            except (openai.NotFoundError, openai.BadRequestError, openai.AuthenticationError,
+            except openai.BadRequestError as e:
+                raise ProviderUnavailable(
+                    f"BadRequestError: {str(e)[:160]}"
+                ) from e
+
+            except (openai.NotFoundError, openai.AuthenticationError,
                     openai.PermissionDeniedError) as e:
                 self._exhausted.add((provider, model))
-                raise ProviderUnavailable(f"{e.__class__.__name__}: {str(e)[:160]}") from e
+                raise ProviderUnavailable(
+                    f"{e.__class__.__name__}: {str(e)[:160]}"
+                ) from e
             except (openai.APIConnectionError, openai.APITimeoutError, openai.InternalServerError) as e:
                 # 5xx / overload spikes on free tiers: short back-off, and after 3 failures
                 # treat the model as unavailable for this run so the role moves on to its

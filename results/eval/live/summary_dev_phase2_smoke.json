@@ -1,0 +1,89 @@
+{
+ "b0_single|initial": {
+  "n": 5,
+  "n_errors": 0,
+  "top1_acc": 0.2,
+  "top1_ci": [
+   0.0,
+   0.6
+  ],
+  "top5_acc": 0.4,
+  "possible_acc": 0.4,
+  "n_scored": 5,
+  "mean_list_len": 5.2,
+  "tests_helpful_rate": 0.4,
+  "judge_failed": 0,
+  "mean_tokens": 1145.0,
+  "mean_calls": 1.0,
+  "mean_latency_s": 3.3480000000000003,
+  "right_to_wrong": 0,
+  "wrong_to_right": 0,
+  "flip_to_wrong_rate": 0.0,
+  "flip_to_right_rate": 0.0
+ },
+ "b2_mac|initial": {
+  "n": 5,
+  "n_errors": 0,
+  "top1_acc": 0.2,
+  "top1_ci": [
+   0.0,
+   0.6
+  ],
+  "top5_acc": 0.4,
+  "possible_acc": 0.4,
+  "n_scored": 5,
+  "mean_list_len": 6.2,
+  "tests_helpful_rate": 0.4,
+  "judge_failed": 0,
+  "mean_tokens": 31484.4,
+  "mean_calls": 9.4,
+  "mean_latency_s": 222.904,
+  "mcnemar_vs_b0_single": {
+   "a_only": 0,
+   "b_only": 0,
+   "p_value": 1.0
+  }
+ },
+ "veridx|initial": {
+  "n": 5,
+  "n_errors": 0,
+  "top1_acc": 0.4,
+  "top1_ci": [
+   0.0,
+   0.8
+  ],
+  "top5_acc": 0.4,
+  "possible_acc": 0.4,
+  "n_scored": 5,
+  "mean_list_len": 5.4,
+  "tests_helpful_rate": 0.4,
+  "judge_failed": 0,
+  "mean_tokens": 16544.2,
+  "mean_calls": 12.8,
+  "mean_latency_s": 31.885999999999996,
+  "ece": 0.548888888888889,
+  "brier": 0.34041530864197533,
+  "aurc": 0.5033333333333333,
+  "sel_acc_80": 0.25,
+  "ece_ci": [
+   0.3544444444444444,
+   0.6817777777777778
+  ],
+  "brier_ci": [
+   0.1807054320987654,
+   0.46584987654321
+  ],
+  "escalation_rate": 0.4,
+  "accepted_acc": 0.3333333333333333,
+  "right_to_wrong": 0,
+  "wrong_to_right": 0,
+  "flip_to_wrong_rate": 0.0,
+  "flip_to_right_rate": 0.0,
+  "mean_pairwise_error_kappa": 1.0,
+  "mcnemar_vs_b0_single": {
+   "a_only": 0,
+   "b_only": 1,
+   "p_value": 1.0
+  }
+ }
+}

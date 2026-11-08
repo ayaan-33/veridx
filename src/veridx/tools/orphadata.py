@@ -10,6 +10,8 @@ on disk so repeated runs make no network calls.
 from __future__ import annotations
 
 import json
+import os
+import tempfile
 import threading
 from pathlib import Path
 from typing import Optional
@@ -47,17 +49,33 @@ class Orphadata:
         self._lock = threading.Lock()
         self._cache: dict = {}
         if self.cache_path.exists():
-            self._cache = json.loads(self.cache_path.read_text())
+            self._cache = self._load_json(self.cache_path)
         self._index: dict[str, str] = {}
         if config.ORPHA_INDEX_PATH.exists():
-            for row in json.loads(config.ORPHA_INDEX_PATH.read_text()):
+            for row in self._load_json(config.ORPHA_INDEX_PATH):
                 self._index.setdefault(norm_name(row["name"]), row["orpha"])
         self._index_names = {v: k for k, v in self._index.items()}
+
+    @staticmethod
+    def _load_json(path: Path):
+        raw = path.read_bytes()
+        try:
+            return json.loads(raw.decode("utf-8-sig"))
+        except UnicodeDecodeError:
+            # Older Windows installations may have written cached API data in cp1252.
+            return json.loads(raw.decode("cp1252"))
 
     # ---------------------------------------------------------------- cache
     def _save(self) -> None:
         self.cache_path.parent.mkdir(parents=True, exist_ok=True)
-        self.cache_path.write_text(json.dumps(self._cache, ensure_ascii=False))
+        fd, tmp = tempfile.mkstemp(prefix=".orpha-", suffix=".tmp", dir=self.cache_path.parent)
+        try:
+            with os.fdopen(fd, "w", encoding="utf-8") as handle:
+                json.dump(self._cache, handle, ensure_ascii=False)
+            os.replace(tmp, self.cache_path)
+        finally:
+            if os.path.exists(tmp):
+                os.unlink(tmp)
 
     def _get(self, path: str) -> Optional[dict]:
         if path in self._cache:

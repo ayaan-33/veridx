@@ -26,7 +26,7 @@ def verify_one(client: LLMClient, role: str, case_text: str, proposal: Proposal,
     v = run_tool_loop(client, role, prompts.VERIFIER_SYSTEM % max_tool_calls, user, task="verify",
                       tools={"orphadata_lookup": orpha.tool_call}, max_tool_calls=max_tool_calls,
                       schema=Verdict, tool_log=tool_log, agent_name=label, temperature=temperature,
-                      sample_tag=sample_tag, max_tokens=3000)   # room for thinking models (Gemma)
+                      sample_tag=sample_tag, max_tokens=512)   # room for thinking models (Gemma)
     v.verifier, v.model = label, client.describe_role(role)
     return v
 

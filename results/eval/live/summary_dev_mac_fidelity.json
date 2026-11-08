@@ -1,0 +1,43 @@
+{
+ "b2_mac|initial": {
+  "n": 5,
+  "n_errors": 0,
+  "top1_acc": 0.2,
+  "top1_ci": [
+   0.0,
+   0.6
+  ],
+  "top5_acc": 0.4,
+  "possible_acc": 0.4,
+  "n_scored": 5,
+  "mean_list_len": 6.2,
+  "tests_helpful_rate": 0.4,
+  "judge_failed": 0,
+  "mean_tokens": 31484.4,
+  "mean_calls": 9.4,
+  "mean_latency_s": 222.904
+ },
+ "b2_mac_llm_speaker|initial": {
+  "n": 5,
+  "n_errors": 2,
+  "top1_acc": 0.0,
+  "top1_ci": [
+   0.0,
+   0.0
+  ],
+  "top5_acc": 1.0,
+  "possible_acc": 1.0,
+  "n_scored": 3,
+  "mean_list_len": 6.333333333333333,
+  "tests_helpful_rate": NaN,
+  "judge_failed": 2,
+  "mean_tokens": 40043.333333333336,
+  "mean_calls": 15.333333333333334,
+  "mean_latency_s": 127.58999999999999,
+  "mcnemar_vs_b2_mac": {
+   "a_only": 0,
+   "b_only": 0,
+   "p_value": 1.0
+  }
+ }
+}

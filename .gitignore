@@ -1,5 +1,7 @@
 # secrets
 .env
+.env.local
+.env.*.local
 
 # python
 __pycache__/
@@ -8,6 +10,22 @@ __pycache__/
 .venv/
 venv/
 .pytest_cache/
+.tox/
+.nox/
+.mypy_cache/
+.ruff_cache/
+.hypothesis/
+.coverage
+.coverage.*
+coverage.xml
+htmlcov/
+.ipynb_checkpoints/
+
+# build artifacts
+build/
+dist/
+pip-wheel-metadata/
+site/
 
 # downloaded / generated data (re-create with `python -m veridx download-data`)
 data/raw/
@@ -16,6 +34,7 @@ data/cache/
 # large run outputs (summaries in results/ are committed)
 results/runs/
 results/llm_cache.sqlite
+results/llm_cache.sqlite-*
 
 # OS / editor
 .DS_Store
@@ -30,3 +49,11 @@ results/judge_audit/mock/
 
 # local run logs
 run_logs/
+*.log
+*.tmp
+*.swp
+*~
+
+# OS metadata
+Thumbs.db
+Desktop.ini

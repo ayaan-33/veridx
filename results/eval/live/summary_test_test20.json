@@ -1,0 +1,20 @@
+{
+ "veridx|initial": {
+  "n": 20,
+  "n_errors": 20,
+  "top1_acc": NaN,
+  "top1_ci": [
+   NaN,
+   NaN
+  ],
+  "top5_acc": NaN,
+  "possible_acc": NaN,
+  "n_scored": 0,
+  "mean_list_len": NaN,
+  "tests_helpful_rate": NaN,
+  "judge_failed": 0,
+  "mean_tokens": 0.0,
+  "mean_calls": 0.0,
+  "mean_latency_s": 0.0
+ }
+}

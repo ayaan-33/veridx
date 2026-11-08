@@ -6,6 +6,8 @@ a free-tier daily limit continues the next day where it left off.
 from __future__ import annotations
 
 import json
+import os
+import tempfile
 from pathlib import Path
 from typing import Callable
 
@@ -67,14 +69,25 @@ def run_system(name: str, cases: list[Case], stages: list[Stage], client: LLMCli
     for case, stage in tqdm(jobs, desc=f"{system.name}", unit="case"):
         out = run_dir(system.name, stage, client.mock) / f"{case.case_id}.json"
         if out.exists() and not overwrite:
-            old = RunRecord.model_validate_json(out.read_text())
-            if (old.prediction is not None or not old.error) and not _incomplete(old):   # finished: skip
+            try:
+                old = RunRecord.model_validate_json(out.read_text(encoding="utf-8"))
+            except (ValueError, UnicodeError, OSError):
+                old = None  # Empty, truncated or invalid result: rerun this case.
+            if old is not None and (old.prediction is not None or not old.error) and not _incomplete(old):
                 records.append(old)
                 continue
             # failed earlier (e.g. quota or no key) or ran with a verifier missing: try again
         rec = system.run(case, stage)
         out.parent.mkdir(parents=True, exist_ok=True)
-        out.write_text(rec.model_dump_json(indent=1))
+        # Atomic UTF-8 write prevents interrupted runs leaving empty JSON files.
+        fd, temporary = tempfile.mkstemp(prefix=".run-", suffix=".tmp", dir=out.parent)
+        try:
+            with os.fdopen(fd, "w", encoding="utf-8") as f:
+                f.write(rec.model_dump_json(indent=1))
+            os.replace(temporary, out)
+        finally:
+            if os.path.exists(temporary):
+                os.unlink(temporary)
         records.append(rec)
     return records
 
@@ -83,12 +96,24 @@ def load_runs(system_name: str, stage: Stage, mock: bool, case_ids: set[int] | N
     d = run_dir(system_name, stage, mock)
     if not d.exists():
         return []
-    recs = [RunRecord.model_validate_json(p.read_text()) for p in sorted(d.glob("*.json"))]
+    recs = []
+    for p in sorted(d.glob("*.json")):
+        try:
+            recs.append(RunRecord.model_validate_json(p.read_text(encoding="utf-8")))
+        except (ValueError, UnicodeError, OSError):
+            continue  # Incomplete result is not a valid completed run.
     return [r for r in recs if case_ids is None or r.case_id in case_ids]
 
 
 def system_display_name(key: str) -> str:
     """CLI key (b0) -> stored name (b0_single)."""
+    known = {"b0": "b0_single", "b0_alt": "b0_single_alt", "b1": "b1_self_consistency",
+             "b2": "b2_mac", "b2_matched": "b2_mac_matched", "b2_llm_speaker": "b2_mac_llm_speaker",
+             "b3": "b3_mac_mixed", "veridx": "veridx", "veridx_alt_proposer": "veridx_alt_proposer",
+             "veridx_same_model": "veridx_same_model", "veridx_1v": "veridx_1v",
+             "veridx_no_claims": "veridx_no_claims", "veridx_no_loop": "veridx_no_loop"}
+    if key in known:
+        return known[key]
     return build_system(key, LLMClient(mock=True, use_cache=False)).name
 
 

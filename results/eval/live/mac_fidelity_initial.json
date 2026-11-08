@@ -1,0 +1,95 @@
+{
+ "stage": "initial",
+ "n": 3,
+ "top1_round_robin": 0.0,
+ "top1_llm_speaker": 0.0,
+ "same_correctness": 1.0,
+ "same_final_diagnosis": 1.0,
+ "mcnemar": {
+  "a_only": 0,
+  "b_only": 0,
+  "p_value": 1.0
+ },
+ "mean_messages_rr": 10.0,
+ "mean_messages_llm": 8.666666666666666,
+ "mean_tokens_rr": 29477.666666666668,
+ "mean_tokens_llm": 40043.333333333336,
+ "llm_speaker_turns": {
+  "Doctor0": 5,
+  "Doctor1": 4,
+  "Doctor2": 4,
+  "Doctor3": 4,
+  "Supervisor": 6
+ },
+ "selector_fallback_rate": 0.0,
+ "cases": [
+  {
+   "case_id": 3,
+   "gold": "Johanson-Blizzard Syndrome",
+   "round_robin": "Pendred syndrome (autosomal\u2011recessive SLC26A4 loss\u2011of\u2011function)",
+   "llm_speaker": "Pendred syndrome (autosomal\u2011recessive SLC26A4 loss\u2011of\u2011function)",
+   "rr_correct": false,
+   "llm_correct": false,
+   "same_final_diagnosis": true,
+   "rr_messages": 13,
+   "llm_messages": 12,
+   "rr_tokens": 43189,
+   "llm_tokens": 67010,
+   "llm_speaker_order": [
+    "Doctor0",
+    "Doctor1",
+    "Doctor2",
+    "Doctor3",
+    "Supervisor",
+    "Doctor0",
+    "Doctor1",
+    "Doctor2",
+    "Doctor3",
+    "Supervisor",
+    "Supervisor"
+   ]
+  },
+  {
+   "case_id": 8,
+   "gold": "fibular aplasia, tibial campomelia, and oligosyndactyly (FATCO syndrome)",
+   "round_robin": "Autosomal\u2011recessive split\u2011hand/foot malformation (SHFM) \u2013 likely SHFM\u202f1 (7q21.3) or SHFM\u202f3 (10q24) with pathogenic variants/deletions in TP63, DLX5/DLX6, or BHLHA9",
+   "llm_speaker": "Autosomal\u2011recessive split\u2011hand/foot malformation (SHFM) \u2013 likely SHFM\u202f1 (7q21.3) or SHFM\u202f3 (10q24) with pathogenic variants/deletions in TP63, DLX5/DLX6, or BHLHA9",
+   "rr_correct": false,
+   "llm_correct": false,
+   "same_final_diagnosis": true,
+   "rr_messages": 6,
+   "llm_messages": 6,
+   "rr_tokens": 12025,
+   "llm_tokens": 21077,
+   "llm_speaker_order": [
+    "Doctor0",
+    "Doctor1",
+    "Doctor2",
+    "Doctor3",
+    "Supervisor"
+   ]
+  },
+  {
+   "case_id": 11,
+   "gold": "Osteochondritis dissecans",
+   "round_robin": "Salter\u2011Harris I/II physeal stress fracture of the proximal epiphysis of the middle phalanx with delayed healing/partial growth\u2011plate arrest (over\u2011use injury from indoor climbing)",
+   "llm_speaker": "Salter\u2011Harris I/II physeal stress fracture of the proximal epiphysis of the middle phalanx with delayed healing/partial growth\u2011plate arrest",
+   "rr_correct": false,
+   "llm_correct": false,
+   "same_final_diagnosis": true,
+   "rr_messages": 11,
+   "llm_messages": 8,
+   "rr_tokens": 33219,
+   "llm_tokens": 32043,
+   "llm_speaker_order": [
+    "Doctor0",
+    "Doctor1",
+    "Doctor2",
+    "Doctor3",
+    "Supervisor",
+    "Doctor0",
+    "Supervisor"
+   ]
+  }
+ ]
+}

@@ -1,0 +1,154 @@
+{
+  "generated_utc": "2026-11-08T09:04:37.030417+00:00",
+  "split": "dev",
+  "stages": [
+    "initial"
+  ],
+  "mode": "live",
+  "coverage": [
+    {
+      "system": "b0",
+      "stored_name": "b0_single",
+      "stage": "initial",
+      "expected": 60,
+      "complete": 5,
+      "failed": 0,
+      "missing": 55,
+      "total_tokens": 5725,
+      "total_calls": 5,
+      "coverage": 0.0833
+    },
+    {
+      "system": "b2",
+      "stored_name": "b2_mac",
+      "stage": "initial",
+      "expected": 60,
+      "complete": 5,
+      "failed": 0,
+      "missing": 55,
+      "total_tokens": 157422,
+      "total_calls": 47,
+      "coverage": 0.0833
+    },
+    {
+      "system": "veridx",
+      "stored_name": "veridx",
+      "stage": "initial",
+      "expected": 60,
+      "complete": 5,
+      "failed": 0,
+      "missing": 55,
+      "total_tokens": 82721,
+      "total_calls": 64,
+      "coverage": 0.0833
+    },
+    {
+      "system": "veridx_1v",
+      "stored_name": "veridx_1v",
+      "stage": "initial",
+      "expected": 60,
+      "complete": 5,
+      "failed": 0,
+      "missing": 55,
+      "total_tokens": 39963,
+      "total_calls": 29,
+      "coverage": 0.0833
+    },
+    {
+      "system": "veridx_no_claims",
+      "stored_name": "veridx_no_claims",
+      "stage": "initial",
+      "expected": 60,
+      "complete": 2,
+      "failed": 3,
+      "missing": 55,
+      "total_tokens": 22914,
+      "total_calls": 21,
+      "coverage": 0.0333
+    },
+    {
+      "system": "veridx_no_loop",
+      "stored_name": "veridx_no_loop",
+      "stage": "initial",
+      "expected": 60,
+      "complete": 5,
+      "failed": 0,
+      "missing": 55,
+      "total_tokens": 46292,
+      "total_calls": 36,
+      "coverage": 0.0833
+    },
+    {
+      "system": "veridx_same_model",
+      "stored_name": "veridx_same_model",
+      "stage": "initial",
+      "expected": 60,
+      "complete": 5,
+      "failed": 0,
+      "missing": 55,
+      "total_tokens": 70992,
+      "total_calls": 55,
+      "coverage": 0.0833
+    }
+  ],
+  "experiment_run_readiness": {
+    "E1_single_baseline": {
+      "runs_complete": false,
+      "systems": [
+        "b0"
+      ]
+    },
+    "E2_base_paper_reimplementation": {
+      "runs_complete": false,
+      "systems": [
+        "b2"
+      ]
+    },
+    "E3_proposed": {
+      "runs_complete": false,
+      "systems": [
+        "veridx"
+      ]
+    },
+    "E4_gap_independence": {
+      "runs_complete": false,
+      "systems": [
+        "veridx",
+        "veridx_same_model",
+        "veridx_1v"
+      ]
+    },
+    "E4_gap_confidence": {
+      "runs_complete": false,
+      "systems": [
+        "veridx"
+      ]
+    },
+    "E4_gap_grounding": {
+      "runs_complete": false,
+      "systems": [
+        "veridx",
+        "veridx_no_claims"
+      ]
+    },
+    "E5_ablations": {
+      "runs_complete": false,
+      "systems": [
+        "veridx",
+        "veridx_same_model",
+        "veridx_1v",
+        "veridx_no_claims",
+        "veridx_no_loop"
+      ]
+    },
+    "E6_efficiency_reliability": {
+      "runs_complete": false,
+      "systems": [
+        "b0",
+        "b2",
+        "veridx"
+      ]
+    }
+  },
+  "caution": "Run coverage is not evidence of valid accuracy or a reproduced base-paper result. E4 calibration, planted errors, repeated stochastic trials, human audit, and E6 must be independently verified."
+}

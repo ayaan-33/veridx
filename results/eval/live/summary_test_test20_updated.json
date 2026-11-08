@@ -1,0 +1,39 @@
+{
+ "veridx|initial": {
+  "n": 20,
+  "n_errors": 19,
+  "top1_acc": 0.0,
+  "top1_ci": [
+   0.0,
+   0.0
+  ],
+  "top5_acc": 0.0,
+  "possible_acc": 0.0,
+  "n_scored": 1,
+  "mean_list_len": 5.0,
+  "tests_helpful_rate": 0.0,
+  "judge_failed": 0,
+  "mean_tokens": 38777.0,
+  "mean_calls": 27.0,
+  "mean_latency_s": 72.29,
+  "ece": 0.3017220479449224,
+  "brier": 0.09103619421607806,
+  "aurc": 1.0,
+  "sel_acc_80": 0.0,
+  "ece_ci": [
+   0.3017220479449224,
+   0.3017220479449224
+  ],
+  "brier_ci": [
+   0.09103619421607806,
+   0.09103619421607806
+  ],
+  "escalation_rate": 1.0,
+  "accepted_acc": NaN,
+  "right_to_wrong": 0,
+  "wrong_to_right": 0,
+  "flip_to_wrong_rate": NaN,
+  "flip_to_right_rate": 0.0,
+  "mean_pairwise_error_kappa": NaN
+ }
+}
