@@ -29,6 +29,7 @@ def _failure_category(row: dict, run) -> str | None:
 
 def _trajectory(run) -> dict:
     return {
+        "llm_calls": run.detail.get("llm_calls", []),
         "trace": run.detail.get("trace", []),
         "tool_calls": run.detail.get("tool_calls", []),
         "proposals": run.detail.get("proposals", []),
@@ -39,12 +40,14 @@ def _trajectory(run) -> dict:
     }
 
 
-def failure_analysis(client: LLMClient, system: str, stages: list[Stage]) -> dict:
+def failure_analysis(client: LLMClient, system: str, stages: list[Stage], *, repeat: int = 0,
+                     split: str | None = None) -> dict:
     """Write failure counts and up to two successful/failed trajectories per stage."""
-    out = eval_dir(client.mock)
+    out = eval_dir(client.mock, repeat)
     findings = {}
     for stage in stages:
-        scores_path = out / f"scores_{system}_{stage}.jsonl"
+        suffix = f"_{split}" if split else ""
+        scores_path = out / f"scores_{system}_{stage}{suffix}.jsonl"
         if not scores_path.exists():
             raise FileNotFoundError(f"{scores_path} not found; run and evaluate {system} first")
         rows = [json.loads(line) for line in scores_path.read_text(encoding="utf-8").splitlines()
@@ -88,6 +91,9 @@ def failure_analysis(client: LLMClient, system: str, stages: list[Stage]) -> dic
                                         if item["category"] in failure_order else len(failure_order),
                                         item["case_id"], item["repeat"]))
         findings[stage] = {
+            "category_rates": {k: v / len(rows) for k, v in sorted(categories.items())} if rows else {},
+            "success_count": len(successes), "failure_count": len(failures),
+            "representative_cases_complete": len(successes) >= 2 and len(failures) >= 2,
             "n_runs": len(rows),
             "n_scored": sum(row.get("top1_correct") is not None for row in rows),
             "categories": dict(sorted(categories.items())),
@@ -95,11 +101,23 @@ def failure_analysis(client: LLMClient, system: str, stages: list[Stage]) -> dic
             "failure_examples": failures[:2],
         }
 
-    result = {"system": system, "mock": client.mock, "stages": findings}
+    result = {"system": system, "mock": client.mock, "repeat": repeat, "split": split,
+              "stages": findings,
+              "category_interpretations": {
+                  "incomplete_run": ["Provider, budget or output failure", "Inspect errors and retry"],
+                  "unscored_judge_failure": ["Judge could not score", "Retry and audit agreement"],
+                  "right_to_wrong_after_revision": ["Incorrect critique displaced the proposal",
+                                                    "Validate revision criteria on dev"],
+                  "incorrect_diagnosis_accepted": ["Misleading agreement or confidence",
+                                                 "Audit diversity and dev calibration"],
+                  "wrong_with_contradicted_claims": ["Grounding did not correct the diagnosis",
+                                                    "Review contradiction handling on dev"],
+                  "incorrect_unresolved_or_escalated": ["Insufficient or ambiguous evidence",
+                                                       "Review missing evidence with human labels"]}}
     out.mkdir(parents=True, exist_ok=True)
-    (out / f"failure_analysis_{system}.json").write_text(json.dumps(result, indent=1, default=str),
+    (out / f"failure_analysis_{system}{'_' + split if split else ''}.json").write_text(json.dumps(result, indent=1, default=str),
                                                          encoding="utf-8")
-    (out / f"failure_analysis_{system}.md").write_text(_markdown(result), encoding="utf-8")
+    (out / f"failure_analysis_{system}{'_' + split if split else ''}.md").write_text(_markdown(result), encoding="utf-8")
     print(_markdown(result))
     return result
 

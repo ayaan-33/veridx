@@ -34,7 +34,7 @@ def mac_fidelity(mock: bool, stage: str = "initial") -> dict:
     rr = {r.case_id: r for r in load_runs(RR, stage, mock) if r.prediction}
     llm = {r.case_id: r for r in load_runs(LLM, stage, mock) if r.prediction}
     s_rr, s_llm = _scores(mock, RR, stage), _scores(mock, LLM, stage)
- 
+
     ids = sorted(
         i for i in (set(rr) & set(llm) & set(s_rr) & set(s_llm))
         if s_rr[i].get("top1_correct") is not None

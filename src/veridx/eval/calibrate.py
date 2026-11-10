@@ -26,6 +26,7 @@ import math
 import numpy as np
 
 from ..agents import Calibrator
+from .. import config
 from ..pipeline.orchestrator import calibrator_path
 from . import metrics as M
 from .report import eval_dir
@@ -34,12 +35,17 @@ METHODS = ("raw", "isotonic", "platt")
 
 
 def _rows(mock: bool, system_name: str) -> list[dict]:
+    # Fixed dev membership is mandatory even when the generic scores were overwritten.
+    dev = set(json.loads(config.SPLIT_PATH.read_text(encoding="utf-8"))["dev"])
     rows = []
     for stage in ("initial", "follow_up"):
         p = eval_dir(mock) / f"scores_{system_name}_{stage}.jsonl"
+        dev_path = eval_dir(mock) / f"scores_{system_name}_{stage}_dev.jsonl"
+        if dev_path.exists():
+            p = dev_path
         if p.exists():
             rows += [json.loads(l) for l in p.read_text().splitlines() if l.strip()]
-    return [r for r in rows if r.get("raw_score") is not None and r.get("top1_correct") is not None]
+    return [r for r in rows if r["case_id"] in dev and r.get("raw_score") is not None and r.get("top1_correct") is not None]
 
 
 def fit_calibrator(mock: bool, system_name: str = "veridx", method: str = "isotonic",

@@ -16,8 +16,9 @@ from . import metrics as M
 from .judge import score_list, score_most_likely, score_tests
 
 
-def eval_dir(mock: bool) -> Path:
-    return config.RESULTS_DIR / "eval" / ("mock" if mock else "live")
+def eval_dir(mock: bool, repeat: int = 0) -> Path:
+    base = config.RESULTS_DIR / "eval" / ("mock" if mock else "live")
+    return base / f"repeat_{repeat}" if repeat else base
 
 
 def score_record(r: RunRecord, client: LLMClient, orpha: Orphadata) -> dict:
@@ -28,7 +29,7 @@ def score_record(r: RunRecord, client: LLMClient, orpha: Orphadata) -> dict:
                 "top1_score": None, "top1_method": "not_run", "top1_correct": None, "top1_judge_model": "",
                 "top5_correct": None, "possible_correct": None, "initial_correct": None, "tests_score": None,
                 "confidence": None, "raw_score": None, "decision": None, "agent_correct": {},
-                "tokens": None, "calls": None, "latency_s": None, "error": r.error, "n_list": None}
+                "tokens": r.usage.get("total_tokens", 0), "calls": r.usage.get("calls", 0), "latency_s": r.latency_s, "error": r.error, "n_list": None}
     top1 = score_most_likely(r.prediction, r.gold, client, orpha)
     top5 = score_list(r.top5, r.gold, client, orpha)
     raw_list = [r.prediction] + r.differential_raw if r.prediction else r.differential_raw
@@ -48,7 +49,9 @@ def score_record(r: RunRecord, client: LLMClient, orpha: Orphadata) -> dict:
         "confidence": r.confidence, "raw_score": r.detail.get("raw_score"), "decision": r.decision,
         "agent_correct": agents, "tokens": r.usage.get("total_tokens", 0),
         "calls": r.usage.get("calls", 0), "latency_s": r.latency_s, "error": r.error,
-        "n_list": len(raw_list),
+        "n_list": len(raw_list), "cached_calls": r.usage.get("cached_calls", 0),
+        "tool_calls": r.usage.get("tool_calls", len(r.detail.get("tool_calls", []))),
+        "repeat": r.detail.get("reproducibility", {}).get("repeat", 0),
     }
 
 
@@ -64,7 +67,7 @@ def summarise(rows: list[dict]) -> dict:
     s["top5_acc"] = M.accuracy(_ok(rows, "top5_correct"))
     s["possible_acc"] = M.accuracy(_ok(rows, "possible_correct"))
     done = [x for x in rows if x["top1_method"] != "not_run"]
-    s["n_scored"] = len(done)
+    s["n_scored"] = len(top1)
     s["mean_list_len"] = float(np.mean([x["n_list"] for x in done])) if done else float("nan")
     tests = _ok(rows, "tests_score")
     s["tests_helpful_rate"] = float(np.mean([t >= 4 for t in tests])) if tests else float("nan")
@@ -72,6 +75,14 @@ def summarise(rows: list[dict]) -> dict:
     s["mean_tokens"] = float(np.mean([x["tokens"] for x in done])) if done else 0.0
     s["mean_calls"] = float(np.mean([x["calls"] for x in done])) if done else 0.0
     s["mean_latency_s"] = float(np.mean([x["latency_s"] for x in done])) if done else 0.0
+    s["failure_rate"] = s["n_errors"] / len(rows) if rows else float("nan")
+    s["judge_failure_rate"] = s["judge_failed"] / len(rows) if rows else float("nan")
+    s["total_tokens_including_failures"] = sum(x.get("tokens") or 0 for x in rows)
+    s["total_calls_including_failures"] = sum(x.get("calls") or 0 for x in rows)
+    s["total_latency_s_including_failures"] = sum(x.get("latency_s") or 0 for x in rows)
+    s["mean_tool_calls"] = float(np.mean([x.get("tool_calls", 0) for x in rows])) if rows else 0
+    s["cached_call_fraction"] = (sum(x.get("cached_calls", 0) for x in rows) /
+                               max(1, s["total_calls_including_failures"]))
     # Gap 2: confidence quality (only systems that output a confidence)
     conf_rows = [x for x in rows if x["confidence"] is not None and x["top1_correct"] is not None]
     if conf_rows:
@@ -100,24 +111,36 @@ def summarise(rows: list[dict]) -> dict:
 
 
 def evaluate(system_keys: list[str], case_ids: set[int], stages: list[Stage], client: LLMClient,
-             orpha: Orphadata | None = None, tag: str = "") -> dict:
+             orpha: Orphadata | None = None, tag: str = "", repeat: int = 0,
+             split: str | None = None) -> dict:
     orpha = orpha or Orphadata(offline=client.mock)
-    out_dir = eval_dir(client.mock)
+    out_dir = eval_dir(client.mock, repeat)
     out_dir.mkdir(parents=True, exist_ok=True)
     results, per_case = {}, {}
     for key in system_keys:
         name = system_display_name(key)
         for stage in stages:
-            runs = load_runs(name, stage, client.mock, case_ids)
+            runs = load_runs(name, stage, client.mock, case_ids, repeat=repeat)
             if not runs:
                 print(f"  (no runs for {name}/{stage}; run them first)")
                 continue
             rows = [score_record(r, client, orpha) for r in runs]
+            for row in rows:
+                row["repeat"] = repeat
+                row["split"] = split
+            if split:
+                (out_dir / f"scores_{name}_{stage}_{split}.jsonl").write_text(
+                    "".join(json.dumps(row) + "\n" for row in rows), encoding="utf-8")
             per_case[(name, stage)] = rows
-            with open(out_dir / f"scores_{name}_{stage}.jsonl", "w") as f:
+            with open(out_dir / f"scores_{name}_{stage}.jsonl", "w", encoding="utf-8") as f:
                 for row in rows:
                     f.write(json.dumps(row) + "\n")
-            results[f"{name}|{stage}"] = summarise(rows)
+            summary = summarise(rows)
+            summary["n_expected"] = len(case_ids)
+            summary["n_missing"] = len(case_ids - {r.case_id for r in runs})
+            summary["complete"] = (not summary["n_missing"] and not summary["n_errors"]
+                                   and summary["n_scored"] == len(case_ids))
+            results[f"{name}|{stage}"] = summary
     # paired McNemar test of every system against the first one listed (usually b0)
     names = [system_display_name(k) for k in system_keys]
     for stage in stages:

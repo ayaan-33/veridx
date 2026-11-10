@@ -17,6 +17,8 @@ from .. import config
 from ..baselines import MAC, SelfConsistency, SingleLLM
 from ..llm import LLMClient
 from ..schemas import Case, RunRecord, Stage
+from ..provenance import environment, run_metadata
+from ..agents import Calibrator
 from .orchestrator import VeriDx
 
 # name -> factory(client). Ablations from the proposal are registered here too.
@@ -40,6 +42,7 @@ SYSTEMS: dict[str, Callable[[LLMClient], object]] = {
                                           name="veridx_same_model"),
     "veridx_1v": lambda c: VeriDx(c, verifiers=["verifier_a"], name="veridx_1v"),
     "veridx_no_claims": lambda c: VeriDx(c, use_claim_check=False, name="veridx_no_claims"),
+    "veridx_no_calibration": lambda c: VeriDx(c, calibrator=Calibrator(), name="veridx_no_calibration"),
     "veridx_no_loop": lambda c: VeriDx(c, max_loops=0, name="veridx_no_loop"),
 }
 
@@ -47,7 +50,7 @@ SYSTEMS: dict[str, Callable[[LLMClient], object]] = {
 def _incomplete(rec: RunRecord) -> bool:
     """A VeriDx run where any step could not answer (free quota used up) is re-run
     later, so results never silently mix complete and partial pipeline runs."""
-    return rec.system.startswith("veridx") and bool(rec.error)
+    return bool(rec.error) or not bool(rec.prediction)
 
 
 def build_system(name: str, client: LLMClient):
@@ -56,8 +59,10 @@ def build_system(name: str, client: LLMClient):
     return SYSTEMS[name](client)
 
 
-def run_dir(system_name: str, stage: Stage, mock: bool) -> Path:
+def run_dir(system_name: str, stage: Stage, mock: bool, repeat: int = 0) -> Path:
     base = config.RUNS_DIR / ("mock" if mock else "live")
+    if repeat:
+        base = base / "trials" / f"repeat_{repeat}"
     return base / system_name / stage
 
 
@@ -65,19 +70,33 @@ def run_system(name: str, cases: list[Case], stages: list[Stage], client: LLMCli
                overwrite: bool = False) -> list[RunRecord]:
     system = build_system(name, client)
     records = []
+    source = environment(client.mock)
     jobs = [(c, s) for s in stages for c in cases]
     for case, stage in tqdm(jobs, desc=f"{system.name}", unit="case"):
-        out = run_dir(system.name, stage, client.mock) / f"{case.case_id}.json"
+        out = run_dir(system.name, stage, client.mock, client.repeat) / f"{case.case_id}.json"
         if out.exists() and not overwrite:
             try:
                 old = RunRecord.model_validate_json(out.read_text(encoding="utf-8"))
             except (ValueError, UnicodeError, OSError):
                 old = None  # Empty, truncated or invalid result: rerun this case.
-            if old is not None and (old.prediction is not None or not old.error) and not _incomplete(old):
+            if old is not None and client.repeat:
+                previous = old.detail.get("reproducibility", {})
+                current = run_metadata(client, case, stage, source)
+                for field in ("source_sha256", "requested_seed", "case_sha256", "repeat"):
+                    if previous.get(field) != current[field]:
+                        raise RuntimeError(f"Refusing mixed configurations in {out}; {field} changed. "
+                                           "Use a new --repeat or explicitly --overwrite.")
+            if old is not None and not _incomplete(old):
                 records.append(old)
                 continue
             # failed earlier (e.g. quota or no key) or ran with a verifier missing: try again
+        event_start = len(client.events)
+        usage_start = client.usage.snapshot()
         rec = system.run(case, stage)
+        rec.detail["reproducibility"] = run_metadata(client, case, stage, source)
+        rec.detail["llm_calls"] = client.events[event_start:]
+        rec.usage["cached_calls"] = client.usage.snapshot()["cached_calls"] - usage_start["cached_calls"]
+        rec.usage["tool_calls"] = len(rec.detail.get("tool_calls", []))
         out.parent.mkdir(parents=True, exist_ok=True)
         # Atomic UTF-8 write prevents interrupted runs leaving empty JSON files.
         fd, temporary = tempfile.mkstemp(prefix=".run-", suffix=".tmp", dir=out.parent)
@@ -92,8 +111,8 @@ def run_system(name: str, cases: list[Case], stages: list[Stage], client: LLMCli
     return records
 
 
-def load_runs(system_name: str, stage: Stage, mock: bool, case_ids: set[int] | None = None) -> list[RunRecord]:
-    d = run_dir(system_name, stage, mock)
+def load_runs(system_name: str, stage: Stage, mock: bool, case_ids: set[int] | None = None, repeat: int = 0) -> list[RunRecord]:
+    d = run_dir(system_name, stage, mock, repeat)
     if not d.exists():
         return []
     recs = []
@@ -112,6 +131,7 @@ def system_display_name(key: str) -> str:
              "b3": "b3_mac_mixed", "veridx": "veridx", "veridx_alt_proposer": "veridx_alt_proposer",
              "veridx_same_model": "veridx_same_model", "veridx_1v": "veridx_1v",
              "veridx_no_claims": "veridx_no_claims", "veridx_no_loop": "veridx_no_loop"}
+    known["veridx_no_calibration"] = "veridx_no_calibration"
     if key in known:
         return known[key]
     return build_system(key, LLMClient(mock=True, use_cache=False)).name

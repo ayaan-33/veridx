@@ -32,8 +32,8 @@ def download_dataset(force: bool = False) -> Path:
         config.DATASET_PATH.write_bytes(r.content)
     digest = hashlib.sha256(config.DATASET_PATH.read_bytes()).hexdigest()
     if digest != exp["dataset_sha256"]:
-        print(f"WARNING: dataset checksum {digest} differs from the pinned one; "
-              "the upstream file may have changed.")
+        raise ValueError(f"Dataset checksum {digest} differs from the pinned one. "
+                         "Restore the approved dataset before running experiments.")
     if force or not config.ORPHA_INDEX_PATH.exists():
         r = requests.get(exp["orphadata_index_url"], timeout=180)
         r.raise_for_status()

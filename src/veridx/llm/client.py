@@ -4,6 +4,7 @@ providers, a response cache and token/latency accounting."""
 from __future__ import annotations
 
 import os
+import copy
 import random
 import sys
 import threading
@@ -94,7 +95,12 @@ class LLMClient:
     """
 
     def __init__(self, mock: bool | None = None, use_cache: bool = True,
-                 models_cfg: dict | None = None):
+                 models_cfg: dict | None = None, *, repeat: int = 0, seed: int | None = None):
+        if repeat < 0:
+            raise ValueError("repeat must be nonnegative")
+        self.repeat, self.seed = repeat, seed
+        self.events: list[dict] = []
+        self._event_lock = threading.Lock()
         self.cfg = models_cfg or config.models_config()
         self.mock = config.mock_enabled() if mock is None else mock
         self.cache = (
@@ -107,6 +113,17 @@ class LLMClient:
         self._clients: dict[str, object] = {}
         self._exhausted: set[tuple[str, str]] = set()
         self._mock = MockBackend()
+
+    def _record(self, response, role, messages, task, temperature, max_tokens, sample_tag):
+        self.usage.add(response)
+        with self._event_lock:
+            self.events.append({"role": role, "task": task, "messages": copy.deepcopy(messages),
+                                "temperature": temperature, "max_tokens": max_tokens,
+                                "sample_tag": sample_tag, "repeat": self.repeat,
+                                "requested_seed": self.seed,
+                                "provider_seed_sent": bool(not self.mock and self.seed is not None and
+                                    self.cfg["providers"][response.provider].get("supports_seed", False)),
+                                "response": response.to_dict()})
 
     # ------------------------------------------------------------------ utils
     def targets(self, role: str) -> list[dict]:
@@ -139,12 +156,15 @@ class LLMClient:
     # ------------------------------------------------------------------- chat
     def chat(self, role: str, messages: list[dict], *, task: str = "", temperature: float = 0.0,
              max_tokens: int = 1500, sample_tag: str = "") -> LLMResponse:
+        # Independent trials never reuse a different trial's cached response.
+        if self.repeat or self.seed is not None:
+            sample_tag = f"trial={self.repeat};seed={self.seed};{sample_tag}"
         if self.mock:
             t0 = time.perf_counter()
             text = self._mock.complete(task, messages, f"{role}:{sample_tag}" if task == "verify" else sample_tag)
             r = LLMResponse(text, role, "mock", "mock", sum(len(m["content"]) for m in messages) // 4,
                             len(text) // 4, time.perf_counter() - t0)
-            self.usage.add(r)
+            self._record(r, role, messages, task, temperature, max_tokens, sample_tag)
             return r
 
         errors = []
@@ -159,19 +179,24 @@ class LLMClient:
             key = cache_key(provider, model, messages, temperature, max_tokens, sample_tag)
             if self.cache and (hit := self.cache.get(key)):
                 r = LLMResponse(**{**hit, "role": role, "cached": True, "latency_s": 0.0})
-                self.usage.add(r)
+                self._record(r, role, messages, task, temperature, max_tokens, sample_tag)
                 return r
             try:
                 r = self._call(provider, model, role, messages, temperature, max_tokens)
             except ProviderUnavailable as e:
                 errors.append(f"{provider}/{model}: {e}")
+                with self._event_lock:
+                    self.events.append({"role": role, "task": task, "provider": provider, "model": model,
+                                        "temperature": temperature, "max_tokens": max_tokens,
+                                        "messages": copy.deepcopy(messages), "error": str(e),
+                                        "repeat": self.repeat, "requested_seed": self.seed})
                 if os.getenv("VERIDX_LOG"):
                     print(f"[llm] {task or '-':14s} {role:16s} {provider}/{model} UNAVAILABLE: {str(e)[:1000]}",
                           file=sys.stderr, flush=True)
                 continue
             if self.cache:
                 self.cache.put(key, r.to_dict())
-            self.usage.add(r)
+            self._record(r, role, messages, task, temperature, max_tokens, sample_tag)
             if os.getenv("VERIDX_LOG"):
                 print(f"[llm] {task or '-':14s} {role:16s} {provider}/{model} "
                       f"{r.prompt_tokens}+{r.completion_tokens} tok {r.latency_s:.1f}s", file=sys.stderr, flush=True)
@@ -192,6 +217,8 @@ class LLMClient:
                     # reasoning models spend max_tokens on hidden reasoning first; keep it short
                     # (Gemma rejects this setting, so it is only sent to gpt-oss and Gemini 3.x)
                     extra["reasoning_effort"] = "low"
+                if self.seed is not None and self.cfg["providers"][provider].get("supports_seed", False):
+                    extra["seed"] = self.seed
                 resp = client.chat.completions.create(model=model, messages=messages,
                                                       temperature=temperature, max_tokens=max_tokens, **extra)
             except openai.RateLimitError as e:
