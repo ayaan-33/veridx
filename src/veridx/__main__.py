@@ -10,6 +10,9 @@
   calibration-report       out-of-sample ECE/Brier with bootstrap CIs: raw vs isotonic vs Platt
   judge-audit              judge vs. Orphanet controls and vs. our hand labels (results/judge_audit)
   error-analysis           evidence checker on REAL proposer mistakes (VeriDx and B0 proposals)
+  failure-analysis         failure categories and representative trajectories of one system
+  repeated-report          mean and SD over independent trials (--repeat 0 1 2)
+  phase2-report            E1-E6 tables, gap-resolution table, figure data, trace samples
   mac-fidelity             B2 round-robin vs. AutoGen-style LLM speaker selection, case by case
   planted-build            build the planted-error claim set (Gap 3)
   planted-eval             evaluate claim-level vs holistic error detection
@@ -27,7 +30,8 @@ from . import config
 
 def _client(args):
     from .llm import LLMClient
-    return LLMClient(mock=args.mock or config.mock_enabled())
+    return LLMClient(mock=args.mock or config.mock_enabled(), repeat=getattr(args, "repeat", 0) or 0,
+                     seed=getattr(args, "seed", None))
 
 
 def _stages(s: str) -> list[str]:
@@ -37,6 +41,9 @@ def _stages(s: str) -> list[str]:
 def _cases(args):
     from .data import load_split
     cases = load_split(args.split)
+    if getattr(args, "ids_file", ""):
+        wanted = set(json.loads(open(args.ids_file, encoding="utf-8").read())["case_ids"])
+        cases = [c for c in cases if c.case_id in wanted]
     if args.ids:
         wanted = {int(x) for x in args.ids.split(",")}
         cases = [c for c in cases if c.case_id in wanted]
@@ -114,7 +121,8 @@ def cmd_evaluate(args):
     from .eval.report import evaluate
     client = _client(args)
     ids = {c.case_id for c in _cases(args)}
-    evaluate(args.system, ids, _stages(args.stage), client, tag=f"_{args.split}{args.tag}")
+    evaluate(args.system, ids, _stages(args.stage), client, tag=f"_{args.split}{args.tag}", repeat=args.repeat,
+             split=args.split)
 
 
 def cmd_calibrate(args):
@@ -136,6 +144,21 @@ def cmd_judge_audit(args):
 def cmd_error_analysis(args):
     from .eval.error_analysis import error_analysis
     error_analysis(_client(args), sources=args.source, system=args.system_name)
+
+
+def cmd_failure_analysis(args):
+    from .eval.failure_analysis import failure_analysis
+    failure_analysis(_client(args), args.system_name, _stages(args.stage), repeat=args.repeat, split=args.split_tag)
+
+
+def cmd_repeated_report(args):
+    from .eval.repeated import repeated_report
+    repeated_report(mock=args.mock or config.mock_enabled(), repeats=args.repeats, split=args.split, tag=args.tag)
+
+
+def cmd_phase2_report(args):
+    from .eval.phase2_report import build
+    build()
 
 
 def cmd_mac_fidelity(args):
@@ -177,6 +200,9 @@ def main(argv=None):
         p.add_argument("--stage", choices=["initial", "follow_up", "both"], default="both")
         p.add_argument("--limit", type=int, default=None, help="only the first N cases of the split")
         p.add_argument("--ids", default="", help="comma-separated case ids")
+        p.add_argument("--ids-file", default="", help="JSON file with a fixed case_ids list (e.g. data/splits/eval_test20_v1.json)")
+        p.add_argument("--repeat", type=int, default=0, help="independent trial number (0 = main run; 1, 2 = extra trials)")
+        p.add_argument("--seed", type=int, default=None, help="seed sent to providers that support it")
         if name == "run":
             p.add_argument("--overwrite", action="store_true")
         else:
@@ -196,6 +222,18 @@ def main(argv=None):
     p.add_argument("--source", nargs="+", choices=["veridx", "b0"], default=["veridx", "b0"])
     p.add_argument("--system-name", default="veridx")
     p.set_defaults(fn=cmd_error_analysis)
+    p = sub.add_parser("failure-analysis")
+    p.add_argument("--system-name", default="veridx")
+    p.add_argument("--stage", choices=["initial", "follow_up", "both"], default="initial")
+    p.add_argument("--repeat", type=int, default=0)
+    p.add_argument("--split-tag", default=None, help="read scores_<system>_<stage>_<split-tag>.jsonl")
+    p.set_defaults(fn=cmd_failure_analysis)
+    p = sub.add_parser("repeated-report")
+    p.add_argument("--repeats", type=int, nargs="+", default=[0, 1, 2])
+    p.add_argument("--split", default="test")
+    p.add_argument("--tag", default="_phase2")
+    p.set_defaults(fn=cmd_repeated_report)
+    sub.add_parser("phase2-report").set_defaults(fn=cmd_phase2_report)
     p = sub.add_parser("mac-fidelity"); p.add_argument("--stage", choices=["initial", "follow_up"], default="initial")
     p.set_defaults(fn=cmd_mac_fidelity)
     p = sub.add_parser("planted-build"); p.add_argument("--n", type=int, default=100); p.set_defaults(fn=cmd_planted_build)

@@ -7,7 +7,8 @@ n_dev: 60
 
 # VeriDx pipeline
 verifiers: [verifier_a, verifier_b, verifier_c]
-max_tool_calls: 3          # per proposer / verifier turn
+verifier_max_tool_calls: 0 # verifiers judge from the case + claim-check summary (free-tier quota)
+max_tool_calls: 1          # per proposer / verifier turn (was 3 in Phase 1; 1 keeps the free daily quotas, see docs/devlog.md)
 max_repropose_loops: 2
 max_claims: 12
 tau_accept: 0.60           # accept if calibrated confidence >= tau (re-tuned on dev)

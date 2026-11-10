@@ -38,7 +38,7 @@ SYSTEMS: dict[str, Callable[[LLMClient], object]] = {
     "veridx_alt_proposer": lambda c: VeriDx(c, proposer_role="proposer_alt", name="veridx_alt_proposer"),
     "veridx": lambda c: VeriDx(c),
     # ablations (A2, A3, A4, A5)
-    "veridx_same_model": lambda c: VeriDx(c, verifiers=["verifier_b", "verifier_b", "verifier_b"],
+    "veridx_same_model": lambda c: VeriDx(c, verifiers=["verifier_a", "verifier_a", "verifier_a"],
                                           name="veridx_same_model"),
     "veridx_1v": lambda c: VeriDx(c, verifiers=["verifier_a"], name="veridx_1v"),
     "veridx_no_claims": lambda c: VeriDx(c, use_claim_check=False, name="veridx_no_claims"),

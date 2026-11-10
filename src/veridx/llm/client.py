@@ -142,7 +142,7 @@ class LLMClient:
             from openai import OpenAI  # imported lazily so mock mode needs no network libs
             p = self.cfg["providers"][provider]
             self._clients[provider] = OpenAI(base_url=p["base_url"], api_key=self._api_key(provider),
-                                             timeout=90, max_retries=0)
+                                             timeout=p.get("timeout", 90), max_retries=0)
         return self._clients[provider]
 
     def describe_role(self, role: str) -> str:
@@ -232,6 +232,12 @@ class LLMClient:
                 time.sleep(retry_after + random.random())
                 continue
             except openai.BadRequestError as e:
+                if "tool_use_failed" in str(e) or "failed_generation" in str(e):
+                    # the model emitted a native tool call that the API rejected: a bad
+                    # sample, not a broken request -- sample again
+                    transient += 1
+                    if transient < 4:
+                        continue
                 raise ProviderUnavailable(
                     f"BadRequestError: {str(e)[:160]}"
                 ) from e
@@ -243,12 +249,11 @@ class LLMClient:
                     f"{e.__class__.__name__}: {str(e)[:160]}"
                 ) from e
             except (openai.APIConnectionError, openai.APITimeoutError, openai.InternalServerError) as e:
-                # 5xx / overload spikes on free tiers: short back-off, and after 3 failures
-                # treat the model as unavailable for this run so the role moves on to its
-                # next fallback instead of waiting for many minutes
+                # 5xx / overload spikes on free tiers: short back-off; after 4 failures this
+                # call moves to the next fallback. The model is NOT disabled for the rest of
+                # the run: under parallel load a 5xx is usually momentary.
                 transient += 1
-                if transient >= 3:
-                    self._exhausted.add((provider, model))
+                if transient >= 4:
                     raise ProviderUnavailable(f"repeated transient errors: {str(e)[:120]}") from e
                 time.sleep(min(20, 3 * 2 ** attempt) + random.random())
                 continue

@@ -1,18 +1,18 @@
 # VeriDx architecture
 
-This matches the architecture diagram in the Phase 1 proposal (Deliverable B).
+Phase 2 configuration (frozen 10 Nov 2026). Model choices and the reasons they changed since Phase 1 are in the README ("Changes since Phase 1") and `docs/devlog.md`.
 
 ```mermaid
 flowchart LR
     D[(MAC-302 dataset<br/>+ planted-error set)] --> C[Patient case<br/>initial / follow-up]
     C --> P[Proposer<br/>gpt-oss-120b]
     O[(Orphadata API)] -. tool .-> P
-    P --> X[Claim extractor<br/>gpt-oss-120b]
-    X --> E[Evidence checker<br/>Gemma-4-31B<br/>case_search + Orphadata]
+    P --> X[Claim extractor<br/>gpt-oss-20b]
+    X --> E[Evidence checker<br/>gpt-oss-20b<br/>case_search + Orphadata]
     subgraph G1 [G1: isolated verifiers, mixed families]
-        VA[Verifier A<br/>Gemini Flash]
-        VB[Verifier B<br/>Gemma-4-31B]
-        VC[Verifier C<br/>Qwen]
+        VA[Verifier A<br/>Qwen3.8-27B]
+        VB[Verifier B<br/>Gemini Flash-Lite]
+        VC[Verifier C<br/>gpt-oss-20b]
     end
     P --> VA & VB & VC
     E -. claim summary .-> VA & VB & VC

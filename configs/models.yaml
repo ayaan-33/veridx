@@ -8,11 +8,12 @@ providers:
   groq:
     base_url: https://api.groq.com/openai/v1
     api_key_env: GROQ_API_KEY
-    rpm: 25
+    rpm: 100        # Groq allows 30 requests/min PER MODEL; four Groq models are used
   gemini:
     base_url: https://generativelanguage.googleapis.com/v1beta/openai/
     api_key_env: GEMINI_API_KEY
-    rpm: 8
+    rpm: 14         # Gemini Flash-Lite free tier allows 15 requests per minute
+    timeout: 45     # Gemini sometimes hangs under load; fail over sooner
   cerebras:
     base_url: https://api.cerebras.ai/v1
     api_key_env: CEREBRAS_API_KEY
@@ -38,23 +39,34 @@ roles:
     - {provider: groq, model: openai/gpt-oss-120b}
     - {provider: cerebras, model: gpt-oss-120b}
     - {provider: openrouter, model: "openai/gpt-oss-120b:free"}
+  # Phase 2 (frozen 10 Nov 2026). The claim extractor and the evidence checker
+  # run on gpt-oss-20b so that gpt-oss-120b's free daily budget (200k tokens on
+  # Groq) is kept for the proposer and the baselines, which must share one model.
+  # Fallbacks used once gpt-oss-20b's free 200k tokens/day ran out (22:20 on
+  # 10 Nov): gpt-oss-safeguard-20b is a fine-tune of the same 20B model with its
+  # own quota; it rejects the evidence checker's larger requests (HTTP 413), so
+  # the checker falls back to Qwen3.8. Every run records the model of each call.
   claim_extractor:
-    - {provider: groq, model: openai/gpt-oss-120b}
-    - {provider: cerebras, model: gpt-oss-120b}
-    - {provider: openrouter, model: "openai/gpt-oss-120b:free"}
-  # Gemma on the free Gemini API is sometimes down (HTTP 500), so the checker falls
-  # back to the smaller Gemma, then to Gemini 3.1 Flash-Lite (not used by the judge).
+    - {provider: groq, model: openai/gpt-oss-20b}
+    - {provider: groq, model: openai/gpt-oss-safeguard-20b}
   evidence_checker:
     - {provider: groq, model: openai/gpt-oss-20b}
-  # Gemini free keys allow ~20 requests/day per model, so verifier A rotates through
-  # several Gemini Flash versions (same family, Google) before giving up.
-  verifier_a:
-    - {provider: groq, model: openai/gpt-oss-20b}
-  verifier_b:
-    - {provider: groq, model: openai/gpt-oss-120b}
-  verifier_c:
     - {provider: groq, model: qwen/qwen3.8-27b}
-    - {provider: openrouter, model: "qwen/qwen3-235b-a22b:free"}
+  # Gap 1: three verifiers from three different model families: Qwen3.8 (Alibaba),
+  # Gemini Flash (Google) and gpt-oss-20b (OpenAI open weights). Gemma 4 was down
+  # on 10 Nov 2026 and ALLaM-2-7B could not keep to the JSON format (see
+  # docs/devlog.md). Verifier C shares the proposer's family but not its size;
+  # this is a stated threat to validity.
+  verifier_a:
+    - {provider: groq, model: qwen/qwen3.8-27b}
+  verifier_b:
+    - {provider: gemini, model: gemini-3.5-flash-lite}
+    - {provider: gemini, model: gemini-3-flash-preview}
+    - {provider: gemini, model: gemini-flash-latest}
+    - {provider: gemini, model: gemini-3.8-flash}
+  verifier_c:
+    - {provider: groq, model: openai/gpt-oss-20b}
+    - {provider: groq, model: openai/gpt-oss-safeguard-20b}
   # B0/B1/B2/B3 baselines: gpt-oss-120b, the same model as the VeriDx proposer.
   # Every fallback serves the SAME model, so a run never mixes models.
   # Groq's free tier caps one request at 8k tokens, so MAC messages are capped
@@ -68,9 +80,10 @@ roles:
   proposer_alt:
     - {provider: groq, model: qwen/qwen3.8-27b}
     - {provider: openrouter, model: "qwen/qwen3-235b-a22b:free"}
-  # judge = Gemini Flash-Lite only, a family no system under test uses as proposer.
-  # No fallback to another family: if every Flash-Lite quota is used up the score
-  # is marked judge_failed and re-scored the next day (judge answers are cached),
-  # so all accuracy numbers come from one judge family (see `judge-audit`).
+  # judge = Gemini 3.5 Flash-Lite for every reported score (Google; a different
+  # family from the gpt-oss proposer and baselines). Qwen3.8 was the judge until
+  # its free 200k tokens/day ran out at 22:35 on 10 Nov (it also serves verifier
+  # A); all scores were then recomputed with this judge so that every number
+  # comes from ONE judge. Audited with `judge-audit`.
   judge:
-    - {provider: groq, model: openai/gpt-oss-120b}
+    - {provider: gemini, model: gemini-3.5-flash-lite}

@@ -1,0 +1,11 @@
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}
+\begin{axis}[width=\columnwidth,height=4.6cm,xlabel={Coverage},ylabel={Risk (\% wrong)},legend pos=north west,legend style={font=\scriptsize},ymin=0,ymax=100]
+\addplot+[mark=none,thick] coordinates {(0.143,0.0) (0.286,0.0) (0.429,0.0) (0.571,25.0) (0.714,40.0) (0.857,50.0) (1.000,57.1)}; \addlegendentry{calibrated}
+\addplot+[mark=none,thick] coordinates {(0.143,0.0) (0.286,0.0) (0.429,0.0) (0.571,25.0) (0.714,40.0) (0.857,50.0) (1.000,57.1)}; \addlegendentry{raw}
+\end{axis}
+\end{tikzpicture}
+\caption{Risk--coverage curve of VeriDx on the test set: answering the most confident cases first.}
+\label{fig:riskcov}
+\end{figure}

@@ -194,71 +194,154 @@ See [`results/README.md`](results/README.md).
 | Gri Raj | orchestrator and state, LLM client and providers, verifiers and aggregator, calibration, evaluation metrics |
 | Ayaan Naveed | data pipeline, tools, claim extractor and evidence checker, baselines (B0–B3), planted-error set, judge |
 
-## Phase 2 execution and observability
+## Phase 2: final system, experiments and results
 
-The per-case run JSON records the state-machine inputs and outputs, proposals,
-claims, checks, verifier decisions, and tool interactions. Each tool event
-includes its arguments, returned result, and whether it was executed; orchestration
-trace events include the relevant inputs and outputs. These files are written
-under `results/runs/` (ignored by Git because full trajectories can be large).
-`python -m veridx demo --case-id 0 --mock --json` prints a complete trace for an
-offline example.
+### Architecture
 
-Run the same systems on the fixed test split and save a combined E1–E6 summary:
-
-```bash
-# First fit/select calibration using only the dev split. Review the report and
-# use its recommended method; this example shows Platt scaling.
-python -m veridx run --system b0 b1 veridx --split dev --stage both
-python -m veridx evaluate --system b0 b1 veridx --split dev --stage both
-python -m veridx calibration-report
-python -m veridx calibrate --method platt
-
-# Then run the fixed test split.
-bash scripts/phase2_reproduce.sh
+```mermaid
+flowchart LR
+    C[Patient case<br/>first visit] --> P[Proposer<br/>gpt-oss-120b<br/>+ Orphadata tool]
+    P --> X[Claim extractor<br/>gpt-oss-20b]
+    X --> E[Evidence checker<br/>gpt-oss-20b<br/>case_search + Orphadata]
+    subgraph G1 [Gap 1: isolated verifiers, three families]
+        VA[Verifier A<br/>Qwen3.8-27B]
+        VB[Verifier B<br/>Gemini Flash-Lite]
+        VC[Verifier C<br/>gpt-oss-20b]
+    end
+    P --> VA & VB & VC
+    E -. claim summary .-> VA & VB & VC
+    VA & VB & VC --> A[Aggregator + Platt calibrator<br/>Gap 2]
+    E -- Gap 3 --> A
+    A --> D{confidence >= 0.6?}
+    D -- yes --> ACC[ACCEPT]
+    D -- refuted, loops < 2 --> P
+    D -- no --> ESC[ESCALATE to clinician]
 ```
 
-Set `LIMIT=5` for a small workflow check. Use the fixed dev split for any
-calibrator selection or threshold changes; do not use test results for tuning.
-The evaluation summary and per-case scores are written to
-`results/eval/live/summary_<split>_phase2.{md,json}` and
-`results/eval/live/scores_*.jsonl`.
+Each switchable gap component and the system that removes it (E5):
 
-| Experiment | Implemented comparison |
+| Gap | Component (code) | Switched off by |
+|---|---|---|
+| 1. Verifier independence | `agents/verifier.py` (`verify_independently`), roles `verifier_a/b/c` | `veridx_same_model` (3 copies of Qwen3.8), `veridx_1v` (one verifier) |
+| 2. Calibrated escalation | `agents/aggregator.py` (`raw_score`, `Calibrator`, `decide`) | `veridx_no_calibration` (raw score) |
+| 3. Claim-level grounding | `agents/claims.py` (`extract_claims`, `check_claims`) | `veridx_no_claims` |
+| Re-proposal loop | `pipeline/orchestrator.py` | `veridx_no_loop` |
+
+### Configuration and environment variables
+
+| Variable / file | Purpose |
 |---|---|
-| E1: baseline | B0 single LLM and B1 self-consistency |
-| E2: base paper | B2 MAC, token-matched B2, and mixed-model shared-chat B3 |
-| E3: proposed system | Full VeriDx |
-| E4: gap-wise | Gap 1: B2/B3 vs. isolated VeriDx; Gap 2: B1 vs. VeriDx confidence metrics; Gap 3: claim-level vs. holistic planted-error evaluation |
-| E5: ablation | Same-model, one-verifier, no-claim-check, and no-reproposal VeriDx variants |
-| E6: efficiency & reliability | Tokens, calls, latency, and failed/incomplete runs in the saved summary |
+| `GROQ_API_KEY` | required for the Phase 2 configuration (all roles run on Groq's free tier) |
+| `GEMINI_API_KEY`, `CEREBRAS_API_KEY`, `OPENROUTER_API_KEY` | optional fallbacks (see `.env.example`) |
+| `VERIDX_LOG=1` | print every model call (role, model, tokens, latency) to stderr |
+| `VERIDX_MOCK=1` or `--mock` | run offline with the deterministic mock model |
+| `configs/models.yaml` | model per role (frozen for Phase 2 on 10 Nov 2026) |
+| `configs/experiment.yaml` | caps: tool calls per turn, re-proposal loops, acceptance threshold 0.6, MAC limits |
+| `data/splits/eval_test20_v1.json` | the fixed 20-case evaluation set (category-stratified sample of the test split) |
+| `data/splits/calib_dev15_v1.json` | the 15 dev cases used only to fit the calibrator |
 
-### Gap-resolution status
+### Reproducing the experiments
 
-The following are implementation status only; experimental outcomes remain
-pending the reproducible runs above. The base-paper values must be reported
-from the paper rather than described as reproduced unless the repository run
-actually reproduces them.
+```bash
+python -m pip install -e '.[dev]'      # Python 3.11+
+cp .env.example .env                   # add GROQ_API_KEY
+python -m veridx download-data         # dataset (checksum-pinned) + Orphanet index
+bash experiments/run_all.sh            # E1-E6, resumable; re-run after a free-quota stop
+python -m veridx phase2-report         # rebuild every table below from the saved results
+```
+
+| Exp. | What it shows | Command (inside `experiments/run_all.sh`) | Output |
+|---|---|---|---|
+| E1 | Baseline B0, 3 trials | `run --system b0 --repeat 0/1/2` | `results/phase2/e1_e3_main.*` |
+| E2 | Base paper: our MAC re-implementation on the same cases, plus the published GPT-4 numbers (not reproduced) | `run --system b2` | `results/phase2/e1_e3_main.*` |
+| E3 | Full VeriDx, 3 trials | `run --system veridx --repeat 0/1/2` | `results/phase2/e1_e3_main.*`, `results/eval/live/repeated_test_phase2.md` |
+| E4 | One experiment per gap | `evaluate`, `planted-eval`, `error-analysis` | `results/phase2/e4_gapwise.*` |
+| E5 | Ablations | `run --system veridx_same_model veridx_1v veridx_no_calibration veridx_no_claims veridx_no_loop` | `results/phase2/e5_ablation.*` |
+| E6 | Cost, latency, reliability | from the same run records | `results/phase2/e6_efficiency.*` |
+| — | Failure analysis with trajectories | `failure-analysis` | `results/eval/live/failure_analysis_veridx.md`, `logs/sample/` |
+| — | Judge reliability | `judge-audit` | `results/judge_audit/live/` |
+
+Every run file (`results/runs/live/`, not committed because of size) holds the
+full trajectory: each state transition with its inputs and outputs, every tool
+call with arguments and results, and every LLM call with messages, model,
+tokens and latency. A representative sample is committed in `logs/sample/`.
+
+### Results
+
+Generated by `python -m veridx phase2-report`; do not edit by hand.
+
+<!-- PHASE2_RESULTS_START -->
+**Gap-resolution table (first visit, fixed 20-case test set)**
 
 | Gap | Method / component | Metric | Base paper result | Our result | Addressed? |
 |---|---|---|---|---|---|
-| 1: verifier independence | Isolated parallel verifiers; mixed model roles | Flip-to-wrong rate; mean pairwise error kappa | Not reported for these metrics | Pilot: 0% flip-to-wrong and kappa 0.40 (n=4 completed cases); full evaluation pending | Partially (implemented; hypothesis unverified) |
-| 2: calibrated escalation | Rule-based aggregation, dev-fitted calibrator, accept/repropose/escalate | ECE, Brier, AURC, selective accuracy, escalation rate | Not reported for these metrics | Pilot: ECE 0.073, Brier 0.171, selective accuracy 100% (n=4); full evaluation pending | Partially (implemented; hypothesis unverified) |
-| 3: claim-level grounding | Claim extractor, case/Orphanet evidence retrieval, evidence checker | Precision, recall, and F1 on planted errors | Not directly comparable; evaluated against holistic checking | Pilot: claim-level F1 0.50 vs. holistic F1 0.89 (46 claims, 8 planted errors); larger evaluation pending | Partially (implemented; hypothesis unverified) |
+| Gap 1 | Isolated parallel verifiers from three model families | Error κ (vs. same-model); flip-to-wrong | Not reported (shared chat, one model) | κ 0.80 vs –; flip 0.0% vs – | Not |
+| Gap 2 | Rule-based aggregator + dev-fitted Platt calibrator + accept / re-propose / escalate | ECE (calibrated vs raw); accepted-case accuracy | No confidence or abstention | ECE 0.25 vs 0.38; accepted 60.0% vs all 42.9% | Fully |
+| Gap 3 | Claim extractor + evidence checker (case search, Orphadata) | Planted-error F1; real-error detection vs false alarm | No claim-level check | F1 0.43 vs holistic 0.86; real 0.0% vs 0.0% | Not |
 
-Development iterations and measured effects are tracked in
-[`docs/devlog.md`](docs/devlog.md). The Phase 2 implementation is still in
-progress; no full-split result is claimed by this status table.
+**E1-E3: first-visit accuracy on the fixed 20-case test set (published base-paper numbers are not reproduced)**
 
-The reproduction script currently makes one pass per system. The Phase 2
-requirement for at least three stochastic repetitions and reporting their
-mean/standard deviation still needs a repetition-aware runner and aggregation;
-do not treat bootstrap confidence intervals as a substitute for repeated runs.
+| Exp. | System | Scored | Trials | Top-1 (mean ± SD) | 95% CI (trial 0) | Top-5 | Tokens/case | Calls/case | Latency s |
+|---|---|---|---|---|---|---|---|---|---|
+| E1 | B0: single LLM (gpt-oss-120b) | 18/20 | 3 | 36.3% ± 2.2% | [17, 61] | 50.0% | 1,264 | 1.0 | 7.6 |
+| E2 | B2: MAC re-implementation (gpt-oss-120b) | 0/20 | 0 | – | – | – | – | – | – |
+| E3 | VeriDx (full system) | 7/20 | 1 | 42.9% | [14, 71] | 42.9% | 7,778 | 7.0 | 59.6 |
+| E2 | Base paper, GPT-4 MAC (published, 302 cases) | 302 | – | 34.1% | – | – | – | – | – |
+| E2 | Base paper, GPT-4 single agent (published) | 302 | – | 19.7% | – | – | – | – | – |
 
-## Phase 2 final-day reproducibility and audit
+**E4: gap-wise metrics on the test set (comparison column: same-model, no-calibration or no-claims variant)**
 
-See [Phase 2 submission guide](docs/PHASE2_SUBMISSION.md) for an explicit E1–E6 mapping, honest limitations, and the one-day execution order. The new `scripts/phase2_one_day.sh` resumes all required main and ablation runs; `python scripts/phase2_audit.py --split test` generates machine-readable run coverage in `results/phase2_audit/`. An audit showing missing runs is **not** an experimental result.
+| Gap | Metric | VeriDx | Ablation / comparison | B2 (MAC) |
+|---|---|---|---|---|
+| Gap 1 | Flip-to-wrong rate (first vs. final answer) | 0.0% | – | – |
+| Gap 1 | Mean pairwise error κ between verifiers (lower = more independent) | 0.80 | – | – |
+| Gap 1 | Top-1 accuracy | 42.9% | 0.0% | – |
+| Gap 2 | ECE, calibrated (dev-fitted Platt) [95% CI] | 0.252 [0.01, 0.53] | – | – |
+| Gap 2 | ECE, raw aggregator score [95% CI] | 0.382 [0.17, 0.61] | – | – |
+| Gap 2 | Brier (calibrated / raw) | 0.235 / 0.261 | – | – |
+| Gap 2 | AURC (lower is better) | 0.246 | – | – |
+| Gap 2 | Escalation rate; accuracy of accepted cases | 28.6%; 60.0% (n=5) | 12.5%; 42.9% | no abstention |
+| Gap 3 | Planted errors: claim-level F1 (holistic F1) | 0.43 (0.86) | – | – |
+| Gap 3 | Real wrong proposals flagged (any contradicted claim) | 0.0% | – | – |
+| Gap 3 | Top-1 accuracy without claim checking | 42.9% | 33.3% | – |
+
+**E5: ablation study, removing one gap-specific component at a time (trial 0)**
+
+| Variant | Scored | Top-1 | Top-5 | ECE | Escalated | Acc. accepted | Tokens/case |
+|---|---|---|---|---|---|---|---|
+| Full VeriDx | 7/20 | 42.9% | 42.9% | 0.252 | 28.6% | 60.0% | 7,778 |
+| Gap 1: three copies of one verifier model | 1/20 | 0.0% | 0.0% | 0.345 | 100.0% | – | 6,660 |
+| Gap 1: one verifier only | 4/20 | 25.0% | 25.0% | 0.249 | 50.0% | 50.0% | 5,126 |
+| Gap 2: no calibrator (raw score) | 8/20 | 37.5% | 37.5% | 0.416 | 12.5% | 42.9% | 7,620 |
+| Gap 3: no claim-level checking | 3/20 | 33.3% | 33.3% | 0.053 | 66.7% | 100.0% | 4,218 |
+| No re-proposal loop | 8/20 | 37.5% | 37.5% | 0.118 | 50.0% | 75.0% | 6,894 |
+
+**E6: cost, latency and reliability per case (trial 0; cached calls are excluded from latency only)**
+
+| System | Tokens/case | LLM calls | Tool calls | Latency s | Failed runs | Judge failures | Runs with fallback model |
+|---|---|---|---|---|---|---|---|
+| B0 single LLM | 1,264 | 1.0 | 0.0 | 7.6 | 0/20 | 2 | – |
+| B2 MAC | – | – | – | – | – | 0 | – |
+| VeriDx | 7,778 | 7.0 | 12.9 | 59.6 | 12/20 | 1 | 17/20 |
+| Gap 1: three copies of one verifier model | 6,660 | 6.5 | 12.5 | 6.4 | 18/20 | 1 | 16/20 |
+| Gap 1: one verifier only | 5,126 | 4.2 | 12.6 | 1.5 | 15/20 | 1 | 13/20 |
+| Gap 2: no calibrator (raw score) | 7,620 | 6.9 | 12.8 | 1.5 | 6/15 | 1 | 12/15 |
+| Gap 3: no claim-level checking | 4,218 | 4.5 | 0.0 | 33.0 | 4/8 | 1 | 3/8 |
+| No re-proposal loop | 6,894 | 6.2 | 11.6 | 1.4 | 8/17 | 1 | 12/17 |
+
+<!-- PHASE2_RESULTS_END -->
 
 ### Changes since Phase 1
 
-Added a resumable Phase 2 orchestration script, offline experiment-coverage auditing, and an evidence-based submission checklist. These changes do not alter the fixed research gaps, original dataset split, or the baseline model definitions. Full test-set evaluation, independent judge validation, and three stochastic trials still require live API access and must be reported only after execution.
+| Change | Reason |
+|---|---|
+| Verifiers: A Qwen3.8-27B, B Gemini Flash-Lite (was Gemini Flash), C gpt-oss-20b (was Qwen); Gemma 4 and ALLaM-2-7B tried and dropped | Gemma returned HTTP 500 all evening on 10 Nov and ALLaM-2-7B could not keep to the JSON format; see `docs/devlog.md` |
+| Claim extractor and evidence checker on gpt-oss-20b | keep gpt-oss-120b's free 200k tokens/day for the proposer and baselines |
+| Judge: Gemini 3.5 Flash-Lite for every reported score (as in Phase 1) | Qwen3.8 judged briefly but ran out of daily quota on 10 Nov; all scores were recomputed with one judge; audited with `judge-audit` |
+| Tool calls per turn: proposer 3 → 1, verifiers 3 → 0 (they still receive the evidence checker's summary) | free-tier quota |
+| Calibrator: Platt instead of isotonic | cross-validated comparison on dev (supervisor's Phase 1 point 5) |
+| Evaluation on a fixed 20-case stratified test subset, first visit only, instead of all 242 test cases x 2 stages | the full test set does not fit the free daily quotas; the subset is fixed in `data/splits/` and never used for tuning |
+| B2 uses a round-robin speaker order; an AutoGen-style selector (`b2_llm_speaker`) is kept for the fidelity check | free-tier cost; supervisor's Phase 1 point 4 |
+
+Development iterations and their measured effects are in
+[`docs/devlog.md`](docs/devlog.md).

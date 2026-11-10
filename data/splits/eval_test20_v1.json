@@ -1,0 +1,28 @@
+{
+ "name": "eval_test20_v1",
+ "source_split": "test",
+ "selection": "category-stratified round-robin, random.Random(2026)",
+ "use": "final evaluation (E1-E6); never used for tuning",
+ "case_ids": [
+  14,
+  25,
+  34,
+  42,
+  50,
+  103,
+  107,
+  152,
+  161,
+  170,
+  175,
+  208,
+  216,
+  222,
+  232,
+  238,
+  251,
+  271,
+  276,
+  295
+ ]
+}

@@ -1,42 +1,37 @@
-# Phase 2 submission / reproducibility guide
+# Phase 2 submission guide
 
-## What is actually implemented
+## What the repository contains
 
-The repository includes B0, B1, B2 (MAC approximation), B3, VeriDx, and the independent-verifier, single-verifier, no-claim-check and no-reproposal ablations. The source implements claim extraction/checking, confidence calibration, retryable model access, saved run records, scoring, planted-error evaluation, and judge auditing. This does **not** imply that the base paper's original code or its GPT-4 results have been reproduced.
+| Requirement (Phase 2 brief) | Where |
+|---|---|
+| Complete agentic pipeline with tools and logged trajectories | `src/veridx/pipeline/orchestrator.py`; full traces in run files; sample in `logs/sample/` |
+| One switchable component per gap | README, "Each switchable gap component" table |
+| Robustness and iterative improvement | retries, fallbacks, unfinished-run handling (`llm/client.py`, `pipeline/runner.py`); `docs/devlog.md` |
+| E1-E6 scripts that save results | `experiments/run_all.sh` (sequential) or `experiments/run_parallel.sh` (same runs, sharded) |
+| Results, tables, figure data | `results/phase2/`, `results/eval/live/`, `paper/generated/` (all from `python -m veridx phase2-report`) |
+| Gap-resolution table | README "Results" and `results/phase2/gap_resolution.md` |
+| Tests | `tests/` (`python -m pytest -q`) |
+| `.env.example`, dependencies | repository root, `pyproject.toml`, `requirements.txt` |
 
-## Run order for one remaining day
+## Base-paper comparison
+E2 has two parts and they must be labelled differently in the paper:
+* **Reproduced by us:** B2, our MAC re-implementation, run on the same 20 test
+  cases with the same model as B0 and VeriDx.
+* **Taken from the paper:** GPT-4 MAC 34.11% and GPT-4 single agent 19.65%
+  top-1 (first visit, all 302 cases). Not reproduced.
 
-1. `python -m pip install -e '.[dev]'` and set provider keys in `.env` (never commit this file).
-2. `PYTHONPATH=src pytest -q` and `python -m veridx providers`.
-3. `python -m veridx download-data`. Keep the committed `data/splits/split_v1.json` fixed.
-4. Run development experiments before fitting thresholds: `SPLIT=dev STAGE=initial LIMIT=60 bash scripts/phase2_one_day.sh`.
-5. `python -m veridx evaluate --system b0 b2 veridx veridx_same_model veridx_1v veridx_no_claims veridx_no_loop --split dev --stage initial`.
-6. `python -m veridx calibrate --method platt` (development only). `python -m veridx planted-build --n 100` then `python -m veridx planted-eval` when the required records exist.
-7. Run test without tuning: `SPLIT=test STAGE=initial bash scripts/phase2_one_day.sh`; repeat the same command after transient failures (cached successful calls and complete runs are reused).
-8. `python -m veridx evaluate --system b0 b2 veridx veridx_same_model veridx_1v veridx_no_claims veridx_no_loop --split test --stage initial --tag _phase2`.
-9. `python scripts/phase2_audit.py --split test --stage initial`. Inspect incomplete cases and failed judge calls. Run follow-up stage and repeat runs with separately recorded seeds/configurations if quota allows. The required **three stochastic repetitions** are not automatically supplied by rerunning cached outputs; use separately preserved trial directories/caches and disclose if not achieved.
-10. Run `python -m veridx calibration-report`, `python -m veridx error-analysis`, `python -m veridx judge-audit`, and `python -m veridx mac-fidelity` when prerequisites exist. Fill independent human labels for judge audit.
+## Manual steps (group members only)
+1. Write the 8-10 page IEEE paper in `paper/main.tex` in your own words (the
+   course forbids AI-generated writing). Every number must come from
+   `docs/paper_facts.md` / `results/phase2/`.
+2. Fill your own column of `results/judge_audit/live/labels.csv` (1 = same
+   disease, 0 = not) without looking at the other column, then run
+   `python -m veridx judge-audit`.
+3. Run Turnitin (similarity and AI-writing) on the final PDF.
+4. Commit, push, and create the `phase2-final` tag/release on GitHub.
+5. Group head submits on Classroom: `Phase2_G1-05_23I-0601_Paper.pdf`,
+   `Phase2_G1-05_23I-0601_Similarity.pdf`, `Phase2_G1-05_23I-0601_AIReport.pdf`,
+   the Overleaf ZIP, the repository link and the release link.
 
-## Evidence and interpretation
-
-| Required experiment | Available approach | Important qualification |
-|---|---|---|
-| E1 | `b0` single LLM | Record model and prompt |
-| E2 | `b2` shared-conversation MAC | Reimplementation, **not** original paper's published GPT-4 run |
-| E3 | `veridx` | Requires all configured verifier families; Groq alone cannot demonstrate heterogeneous providers/families unless suitable distinct Groq models are configured and validated |
-| E4 gap 1 | `veridx` vs `veridx_same_model`, `veridx_1v` | Verify actual resolved model IDs, not role names |
-| E4 gap 2 | calibration, selective accuracy and escalation | Fit only on dev; do not tune on test |
-| E4 gap 3 | planted-error and real-error checks | Distinguish synthetic planted errors from natural hallucinations |
-| E5 | component removal variants | Evaluate on identical fixed case IDs |
-| E6 | tokens/calls/latency/error rates in saved records | Include judge costs separately when relevant; cached calls distort live latency |
-
-The base-paper primary-consultation GPT-4 MAC top-1 accuracy of 34.11% and follow-up 53.86% are **published numbers**, not directly comparable to Groq runs without matching evaluation/model settings. Do not label them as reproduced.
-
-## Mandatory manual deliverables
-
-- Write the 8–10 page IEEE/ACM research paper yourselves: the course prohibits AI-generated paper writing. All reported results must be reproducible from saved files. Provide 25–30 verifiable citations and the required gap-resolution table.
-- Obtain Turnitin similarity and AI-writing reports for the **same final paper**.
-- Obtain and document Phase 1 supervisor feedback and any approved changes.
-- Commit work with genuine authorship and create the `phase2-final` GitHub release/tag before 11:55 PM PKT, 8 November 2026. Neither the tag nor the Classroom submission can be performed by this local package.
-
-**Clinical safety:** research-only. The app's automatic ACCEPT is a benchmark decision, not a clinically approved diagnosis. Never use it for patient care.
+**Clinical safety:** research only. ACCEPT is a benchmark decision, not a
+clinical diagnosis.

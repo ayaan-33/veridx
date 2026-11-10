@@ -39,6 +39,7 @@ class VeriDx:
         self.use_claim_check = use_claim_check
         self.max_loops = exp["max_repropose_loops"] if max_loops is None else max_loops
         self.max_tool_calls = exp["max_tool_calls"]
+        self.verifier_tool_calls = exp.get("verifier_max_tool_calls", self.max_tool_calls)
         self.max_claims = exp["max_claims"]
         self.tau = exp["tau_accept"]
         self.weights = exp["agg_weights"]
@@ -88,7 +89,7 @@ class VeriDx:
                            output={"enabled": False})
                 # VERIFY (Gap 1): isolated, parallel, mixed model families
                 verdicts, errs = verify_independently(self.client, self.verifiers, text, proposal, summary,
-                                                      self.orpha, self.max_tool_calls, tool_log=st.tool_calls)
+                                                      self.orpha, self.verifier_tool_calls, tool_log=st.tool_calls)
                 st.errors += errs
                 st.verdicts = verdicts
                 st.verdict_history.append(verdicts)

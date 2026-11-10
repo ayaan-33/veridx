@@ -1,0 +1,23 @@
+{
+ "name": "calib_dev15_v1",
+ "source_split": "dev",
+ "selection": "category-stratified round-robin, random.Random(2026)",
+ "use": "calibrator fitting only (Gap 2)",
+ "case_ids": [
+  3,
+  8,
+  24,
+  36,
+  40,
+  53,
+  56,
+  164,
+  168,
+  171,
+  182,
+  199,
+  215,
+  218,
+  226
+ ]
+}

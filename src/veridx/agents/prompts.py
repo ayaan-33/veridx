@@ -99,7 +99,8 @@ Final answer format (JSON only):
  "verdict": "SUPPORT" | "REFUTE" | "UNSURE",
  "confidence": <probability from 0 to 1 that the proposed diagnosis is correct>,
  "alternative_diagnosis": "<your best alternative if you REFUTE, else null>",
- "reason": "<2-4 sentences>"}"""
+ "reason": "<one or two short sentences, at most 40 words>"}
+Reply with exactly one JSON object and nothing else."""
 
 VERIFIER_USER = """CASE:
 {case_text}

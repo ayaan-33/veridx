@@ -1,0 +1,171 @@
+% ==================================================================
+%  AI4015 Agentic AI -- Phase 2 research paper -- Group G1-05
+%  IEEE two-column conference template (IEEEtran). Upload the whole
+%  `paper/` folder to Overleaf (it includes generated/ and refs.bib).
+%
+%  THIS FILE IS A SCAFFOLD, NOT THE PAPER. The course requires the paper
+%  to be written by the group members in their own words; AI-generated
+%  writing is not allowed and is checked by Turnitin. Everything below
+%  marked  % WRITE:  is yours to write. The tables and figures under
+%  generated/ are produced by `python -m veridx phase2-report` from the
+%  saved results, so every number in them is traceable to the repository.
+%  `docs/paper_facts.md` lists each number with the file it comes from.
+% ==================================================================
+\documentclass[conference]{IEEEtran}
+\usepackage[T1]{fontenc}
+\usepackage{cite}
+\usepackage{amsmath,amssymb}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{xcolor}
+\usepackage{tikz}
+\usetikzlibrary{positioning,arrows.meta,fit}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.18}
+\usepackage{url}
+\usepackage[hidelinks]{hyperref}
+
+\begin{document}
+
+\title{% WRITE: final title
+VeriDx: Independent Multi-Agent Verification of AI-Generated Medical Diagnoses}
+
+\author{
+\IEEEauthorblockN{Gri Raj (23I-0601)}
+\IEEEauthorblockA{FAST-NUCES, Islamabad\\ % WRITE: email
+\texttt{email@example.com}}
+\and
+\IEEEauthorblockN{Ayaan Naveed (23I-0041)}
+\IEEEauthorblockA{FAST-NUCES, Islamabad\\ % WRITE: email
+\texttt{email@example.com}}
+\and
+\IEEEauthorblockN{Project code: G1-05}
+\IEEEauthorblockA{AI4015 Agentic AI, Fall 2026\\Supervisor: Muhammad Sajjad}
+}
+
+\maketitle
+
+\begin{abstract}
+% WRITE (150-250 words): problem, approach, main quantitative results
+% (from results/phase2/gap_resolution.md and e1_e3_main.md), contribution.
+\end{abstract}
+
+\begin{IEEEkeywords}
+% WRITE: 4-6 keywords
+\end{IEEEkeywords}
+
+% ------------------------------------------------------------------
+\section{Introduction}
+% WRITE: motivation (rare-disease diagnosis), the three research gaps,
+% research questions RQ1-RQ3, and a short list of contributions.
+% CITE here: chen2025mac, nguengang2020prevalence, singhal2023medpalm,
+% mcduff2025ddx, tu2025amie, ji2023hallucination.
+
+% ------------------------------------------------------------------
+\section{Related Work}
+% WRITE: synthesis of the Phase 1 literature review; position against the
+% base paper. Suggested groups:
+%  multi-agent medical reasoning: tang2024medagents, kim2024mdagents,
+%    wang2025colacare, zhou2025mam, peng2025tor, ma2026medla, zhu2025medagentboard,
+%    jiang2025medagentbench, liao2025reflectool, zoller2025collectives
+%  debate and self-improvement: du2024debate, liang2024divergent,
+%    wang2023selfconsistency, madaan2023selfrefine, wu2023autogen, yao2023react
+%  hallucination and grounding: min2023factscore, manakul2023selfcheckgpt,
+%    pandit2025medhallu
+%  confidence and abstention: guo2017calibration, tian2023justask,
+%    geifman2017selective
+
+% ------------------------------------------------------------------
+\section{Problem Formulation}
+% WRITE: task (case text -> most likely diagnosis + differential + tests +
+% ACCEPT/ESCALATE decision with a confidence), inputs, outputs, notation, and
+% hypotheses H1-H3 from the Phase 1 proposal.
+
+% ------------------------------------------------------------------
+\section{Proposed System}
+% WRITE: agents and roles, tools (orphadata_lookup, case_search,
+% diagnosis_match), shared state (CaseState), the state machine, and the
+% component for each gap. Refer to Fig.~\ref{fig:arch}.
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}[font=\scriptsize, node distance=3mm and 4mm,
+  box/.style={draw, rounded corners=2pt, align=center, minimum height=6mm, inner sep=2pt},
+  arr/.style={-{Stealth[length=2mm]}}]
+\node[box] (case) {Patient\\case};
+\node[box, right=of case] (prop) {Proposer\\gpt-oss-120b};
+\node[box, right=of prop] (ext) {Claim\\extractor};
+\node[box, below=of ext] (chk) {Evidence\\checker};
+\node[box, below=7mm of prop] (va) {Verifier A\\Qwen3.8};
+\node[box, below=of va] (vb) {Verifier B\\Gemini Flash};
+\node[box, below=of vb] (vc) {Verifier C\\gpt-oss-20b};
+\node[box, right=10mm of vb] (agg) {Aggregator +\\calibrator};
+\node[box, below=of agg] (dec) {ACCEPT /\\ESCALATE};
+\node[draw, dashed, rounded corners, fit=(va)(vb)(vc), inner sep=2pt, label={[font=\tiny]left:Gap 1}] {};
+\draw[arr] (case) -- (prop); \draw[arr] (prop) -- (ext); \draw[arr] (ext) -- (chk);
+\draw[arr] (prop) -- (va); \draw[arr] (va) -- (agg); \draw[arr] (vb) -- (agg); \draw[arr] (vc) -- (agg);
+\draw[arr] (chk) -- node[right,font=\tiny]{Gap 3} (agg); \draw[arr] (agg) -- node[right,font=\tiny]{Gap 2} (dec);
+\draw[arr, dashed] (agg.north) |- node[pos=0.25,right,font=\tiny]{re-propose} (prop.east);
+\end{tikzpicture}
+\caption{VeriDx architecture. % WRITE: caption in your words
+}
+\label{fig:arch}
+\end{figure}
+
+% ------------------------------------------------------------------
+\section{Experimental Setup}
+% WRITE: dataset (MAC-302, macgithub), fixed split (60 dev / 242 test),
+% the fixed 20-case stratified evaluation subset and 15-case calibration
+% subset (data/splits/), first-visit stage, baselines B0 and B2, models and
+% decoding settings (configs/models.yaml, temperature 0, seeds 42-44,
+% reasoning_effort low), free-tier limits, and implementation details.
+
+% ------------------------------------------------------------------
+\section{Evaluation Methodology}
+% WRITE: scoring (Orphanet matcher, then the LLM judge on the base paper's
+% 5-point scale, zheng2023judge), top-1/top-5, ECE (guo2017calibration),
+% Brier, AURC (geifman2017selective), flip rates, Cohen's kappa
+% (cohen1960kappa), McNemar (mcnemar1947), bootstrap CIs (efron1979bootstrap),
+% Platt vs isotonic (niculescu2005predicting, zadrozny2002isotonic), the
+% judge audit, and how the base-paper comparison is made (reproduced B2 vs
+% published GPT-4 numbers taken from chen2025mac).
+
+% ------------------------------------------------------------------
+\section{Results}
+% WRITE: results organized by research gap; refer to every table.
+\input{generated/gap_resolution}
+\input{generated/e1_e3_main}
+\input{generated/e4_gapwise}
+\input{generated/fig_risk_coverage}
+
+% ------------------------------------------------------------------
+\section{Ablation and Comparative Analysis}
+% WRITE: contribution of each component (Table~\ref{tab:ablation}) and
+% the cost/latency trade-off (Table~\ref{tab:efficiency}, Fig.~\ref{fig:cost}).
+\input{generated/e5_ablation}
+\input{generated/e6_efficiency}
+\input{generated/fig_cost_accuracy}
+
+% ------------------------------------------------------------------
+\section{Failure Analysis}
+% WRITE: failure categories and their frequency
+% (results/eval/live/failure_analysis_veridx.md), two success and two
+% failure cases with their trajectories (logs/sample/), likely cause and fix
+% for each category.
+
+% ------------------------------------------------------------------
+\section{Limitations and Threats to Validity}
+% WRITE: small evaluation set (20 cases, first visit); free-tier models and
+% the forced change of verifier models (docs/devlog.md, 10 Nov); verifier C
+% shares the proposer's family; the judge is the same model as verifier A;
+% B2 is a re-implementation with round-robin speakers and length caps;
+% possible training-data leakage of published case reports.
+
+% ------------------------------------------------------------------
+\section{Conclusion}
+% WRITE: main findings per gap and future work.
+
+\bibliographystyle{IEEEtran}
+\bibliography{refs}
+
+\end{document}
