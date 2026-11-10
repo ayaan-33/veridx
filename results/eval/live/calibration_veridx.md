@@ -1,12 +1,12 @@
-# Calibration check: veridx (n = 20, 9 correct)
+# Calibration check: veridx (n = 14, 11 correct)
 
 Protocol: stratified 5-fold cross-validation x 20 repeats; 95% bootstrap CI over cases (1000 resamples).
 
 | Method | ECE [95% CI] | Brier [95% CI] | AURC | Spread of output at raw 0.5 (std) |
 |---|---|---|---|---|
-| raw | 0.388 [0.197, 0.573] | 0.347 [0.218, 0.477] | 0.420 | 0.000 |
-| isotonic | 0.305 [0.196, 0.508] | 0.277 [0.187, 0.391] | 0.531 | 0.146 |
-| platt | 0.188 [0.077, 0.410] | 0.282 [0.225, 0.374] | 0.630 | 0.228 |
+| raw | 0.108 [0.054, 0.297] | 0.118 [0.036, 0.211] | 0.046 | 0.000 |
+| isotonic | 0.165 [0.045, 0.326] | 0.105 [0.012, 0.252] | 0.054 | 0.200 |
+| platt | 0.151 [0.031, 0.296] | 0.088 [0.005, 0.211] | 0.046 | 0.140 |
 
 In-sample isotonic ECE (optimistic, for comparison): 0.000.
 Recommended calibrator: **platt**.

@@ -1,0 +1,49 @@
+{
+ "veridx|initial": {
+  "n": 15,
+  "n_errors": 1,
+  "top1_acc": 0.7857142857142857,
+  "top1_ci": [
+   0.5714285714285714,
+   1.0
+  ],
+  "top5_acc": 0.7857142857142857,
+  "possible_acc": 0.7857142857142857,
+  "n_scored": 14,
+  "mean_list_len": 5.285714285714286,
+  "tests_helpful_rate": 0.7142857142857143,
+  "judge_failed": 0,
+  "mean_tokens": 8076.357142857143,
+  "mean_calls": 6.142857142857143,
+  "mean_latency_s": 14.822857142857142,
+  "failure_rate": 0.06666666666666667,
+  "judge_failure_rate": 0.0,
+  "total_tokens_including_failures": 113069,
+  "total_calls_including_failures": 86,
+  "total_latency_s_including_failures": 250.87,
+  "mean_tool_calls": 11.466666666666667,
+  "cached_call_fraction": 0.5116279069767442,
+  "ece": 0.10758297258297259,
+  "brier": 0.11799057457693822,
+  "aurc": 0.04588387802673517,
+  "sel_acc_80": 0.9090909090909091,
+  "ece_ci": [
+   0.053948412698412676,
+   0.29728733766233756
+  ],
+  "brier_ci": [
+   0.03599522198900988,
+   0.2113773367331322
+  ],
+  "escalation_rate": 0.0,
+  "accepted_acc": 0.7857142857142857,
+  "right_to_wrong": 0,
+  "wrong_to_right": 0,
+  "flip_to_wrong_rate": 0.0,
+  "flip_to_right_rate": 0.0,
+  "mean_pairwise_error_kappa": 0.7666666666666666,
+  "n_expected": 15,
+  "n_missing": 0,
+  "complete": false
+ }
+}

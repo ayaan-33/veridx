@@ -1,26 +1,26 @@
 {
  "controls": {
-  "n_positive": 10,
-  "n_negative": 10,
+  "n_positive": 23,
+  "n_negative": 12,
   "n_failed": 0,
-  "positive_recall": 1.0,
+  "positive_recall": 0.9565217391304348,
   "negative_specificity": 1.0,
   "agreement": {
-   "n": 20,
-   "agreement": 1.0,
-   "kappa": 1.0,
-   "both_correct": 10,
-   "both_wrong": 10,
+   "n": 35,
+   "agreement": 0.9714285714285714,
+   "kappa": 0.9378330373001776,
+   "both_correct": 22,
+   "both_wrong": 12,
    "first_only_correct": 0,
-   "second_only_correct": 0
+   "second_only_correct": 1
   },
   "judge_models": [
-   "groq/openai/gpt-oss-120b"
+   "gemini/gemini-3.5-flash-lite"
   ]
  },
  "human": {
-  "n_items": 29,
-  "sheet": "results\\judge_audit\\live\\labels.csv",
+  "n_items": 47,
+  "sheet": "results/judge_audit/live/labels.csv",
   "judge_vs_label_ayaan": {
    "n": 0
   },

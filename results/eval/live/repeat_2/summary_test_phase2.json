@@ -1,0 +1,34 @@
+{
+ "b0_single|initial": {
+  "n": 20,
+  "n_errors": 0,
+  "top1_acc": 0.35,
+  "top1_ci": [
+   0.15,
+   0.55
+  ],
+  "top5_acc": 0.45,
+  "possible_acc": 0.45,
+  "n_scored": 20,
+  "mean_list_len": 5.5,
+  "tests_helpful_rate": 0.7,
+  "judge_failed": 0,
+  "mean_tokens": 1272.15,
+  "mean_calls": 1.0,
+  "mean_latency_s": 5.1185,
+  "failure_rate": 0.0,
+  "judge_failure_rate": 0.0,
+  "total_tokens_including_failures": 25443,
+  "total_calls_including_failures": 20,
+  "total_latency_s_including_failures": 102.37,
+  "mean_tool_calls": 0.0,
+  "cached_call_fraction": 0.5,
+  "right_to_wrong": 0,
+  "wrong_to_right": 0,
+  "flip_to_wrong_rate": 0.0,
+  "flip_to_right_rate": 0.0,
+  "n_expected": 20,
+  "n_missing": 0,
+  "complete": true
+ }
+}
