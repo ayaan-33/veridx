@@ -1,16 +1,18 @@
-\begin{table}[t]
+\begin{table*}[t]
 \centering
 \footnotesize
 \setlength{\tabcolsep}{3pt}
 \caption{Gap-resolution table (first visit, fixed 20-case test set)}
 \label{tab:gaps}
-\begin{tabular}{p{0.6cm}p{2.0cm}p{1.6cm}p{1.2cm}p{1.6cm}p{1.0cm}}
+\resizebox{\ifdim\width>\textwidth\textwidth\else\width\fi}{!}{%
+\begin{tabular}{p{1.0cm}p{4.2cm}p{3.6cm}p{3.0cm}p{4.6cm}p{1.6cm}}
 \toprule
 \textbf{Gap} & \textbf{Method / component} & \textbf{Metric} & \textbf{Base paper result} & \textbf{Our result} & \textbf{Addressed?} \\
 \midrule
-Gap 1 & Isolated parallel verifiers from three model families & Error $\kappa$ (vs. same-model); flip-to-wrong & Not reported (shared chat, one model) & $\kappa$ 0.80 vs --; flip 0.0\% vs -- & Not \\
-Gap 2 & Rule-based aggregator + dev-fitted Platt calibrator + accept / re-propose / escalate & ECE (calibrated vs raw); accepted-case accuracy & No confidence or abstention & ECE 0.25 vs 0.38; accepted 60.0\% vs all 42.9\% & Fully \\
-Gap 3 & Claim extractor + evidence checker (case search, Orphadata) & Planted-error F1; real-error detection vs false alarm & No claim-level check & F1 0.43 vs holistic 0.86; real 0.0\% vs 0.0\% & Not \\
+Gap 1 & Isolated parallel verifiers from three model families & Error $\kappa$ (vs. same-model); flip-to-wrong & Not reported (shared chat, one model) & $\kappa$ 0.88 vs --; flip 0.0\% vs -- & Not \\
+Gap 2 & Rule-based aggregator + dev-fitted Platt calibrator + accept / re-propose / escalate & ECE (calibrated vs raw); accepted-case accuracy & No confidence or abstention & ECE 0.44 vs 0.32; accepted 60.0\% vs all 66.7\% & Not \\
+Gap 3 & Claim extractor + evidence checker (case search, Orphadata) & Planted-error F1; real-error detection vs false alarm & No claim-level check & F1 0.57 vs holistic 0.80; real 40.0\% vs 25.0\% & Partially \\
 \bottomrule
 \end{tabular}
-\end{table}
+}
+\end{table*}

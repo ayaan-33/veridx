@@ -1,0 +1,23 @@
+\begin{table}[t]
+\centering
+\scriptsize
+\setlength{\tabcolsep}{2pt}
+\caption{Models per role (all free tiers), fallbacks, and run settings.}
+\label{tab:models}
+\begin{tabular}{@{}p{1.55cm}p{2.75cm}p{3.5cm}@{}}
+\toprule
+\textbf{Role} & \textbf{Primary model} & \textbf{Fallback(s)} \\
+\midrule
+Proposer & openai/gpt-oss-120b & -- \\
+Claim extractor & openai/gpt-oss-20b & openai/gpt-oss-safeguard-20b \\
+Evidence checker & openai/gpt-oss-20b & qwen/qwen3.8-27b \\
+Verifier A & qwen/qwen3.8-27b & -- \\
+Verifier B & gemini-3.5-flash-lite & gemini-3-flash-preview, gemini-flash-latest, gemini-3.8-flash \\
+Verifier C & openai/gpt-oss-20b & openai/gpt-oss-safeguard-20b \\
+Baselines B0/B2 & openai/gpt-oss-120b & -- \\
+Judge & gemini-3.5-flash-lite & -- \\
+\midrule
+\multicolumn{3}{p{7.9cm}}{Temperature 0 (same-model ablation 0.7); seeds 42--44 for trials; tool calls per turn: proposer 1, verifiers 0; re-proposal loops $\le 2$; acceptance threshold $\tau=0.6$; aggregator weights $w_v=0.6$, $w_c=0.3$, $w_p=0.4$; MAC: 4 doctors, $\le 13$ messages.} \\
+\bottomrule
+\end{tabular}
+\end{table}

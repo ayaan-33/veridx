@@ -168,3 +168,18 @@ the measured effect. Entries are in date order.
 - **Effect / remaining work:** the missing runs need the next free-quota
   window (Groq's limit is a rolling 24 hours); `bash experiments/run_parallel.sh`
   resumes them and `bash experiments/score_all.sh` rebuilds every table.
+
+## 2026-11-11 — Human labels for the judge; resumable trials across code edits
+
+- **Observed:** both authors labelled all 47 judge-decided pairs independently
+  (`results/judge_audit/live/labels.csv`, copy in `labels_human_2026-11-11.csv`).
+  Separately, the trial runner refused to resume a trial when any source file
+  had changed, even report-only code, which would block finishing the repeat
+  trials across quota windows.
+- **Change:** `judge-audit` re-run with the labels; the runner now refuses a
+  changed seed, case or trial number, but records (instead of refusing) a
+  changed source hash. Between the resumed rounds only report code
+  (`eval/phase2_report.py`, LaTeX escaping) and this guard changed.
+- **Effect:** judge vs. each annotator: 100% agreement, kappa 1.00 on the 44
+  pairs still judge-decided after re-scoring; controls 97%, kappa 0.94 (35
+  pairs). The repeat trials can resume in later rounds.

@@ -1,11 +1,11 @@
 \begin{figure}[t]
 \centering
 \begin{tikzpicture}
-\begin{axis}[width=\columnwidth,height=4.6cm,xlabel={Coverage},ylabel={Risk (\% wrong)},legend pos=north west,legend style={font=\scriptsize},ymin=0,ymax=100]
-\addplot+[mark=none,thick] coordinates {(0.143,0.0) (0.286,0.0) (0.429,0.0) (0.571,25.0) (0.714,40.0) (0.857,50.0) (1.000,57.1)}; \addlegendentry{calibrated}
-\addplot+[mark=none,thick] coordinates {(0.143,0.0) (0.286,0.0) (0.429,0.0) (0.571,25.0) (0.714,40.0) (0.857,50.0) (1.000,57.1)}; \addlegendentry{raw}
+\begin{axis}[width=\columnwidth,height=3.8cm,xlabel={Coverage},ylabel={Risk (\% wrong)},legend pos=north west,legend style={font=\scriptsize},ymin=0,ymax=100]
+\addplot+[mark=none,thick] coordinates {(0.083,0.0) (0.167,0.0) (0.250,0.0) (0.333,0.0) (0.417,20.0) (0.500,33.3) (0.583,28.6) (0.667,25.0) (0.750,33.3) (0.833,40.0) (0.917,36.4) (1.000,33.3)}; \addlegendentry{calibrated}
+\addplot+[mark=none,thick] coordinates {(0.083,0.0) (0.167,0.0) (0.250,0.0) (0.333,0.0) (0.417,20.0) (0.500,33.3) (0.583,28.6) (0.667,25.0) (0.750,33.3) (0.833,40.0) (0.917,36.4) (1.000,33.3)}; \addlegendentry{raw}
 \end{axis}
 \end{tikzpicture}
-\caption{Risk--coverage curve of VeriDx on the test set: answering the most confident cases first.}
+\caption{Risk--coverage curves on 12 scored cases. Raw and calibrated rankings coincide because the saved Platt map is strictly increasing.}
 \label{fig:riskcov}
 \end{figure}

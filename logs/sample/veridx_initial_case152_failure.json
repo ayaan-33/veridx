@@ -1,0 +1,1226 @@
+{
+ "system": "veridx",
+ "case_id": 152,
+ "stage": "initial",
+ "gold": "Wolf-Hirschhorn syndrome",
+ "initial_prediction": "Cerebro-facio-thoracic dysplasia",
+ "prediction": "Cerebro-facio-thoracic dysplasia",
+ "top5": [
+  "Cerebro-facio-thoracic dysplasia",
+  "Kleefstra syndrome",
+  "Coffin-Siris syndrome",
+  "Rubinstein-Taybi syndrome",
+  "Mowat-Wilson syndrome"
+ ],
+ "differential_raw": [
+  "Kleefstra syndrome",
+  "Coffin-Siris syndrome",
+  "Rubinstein-Taybi syndrome",
+  "Mowat-Wilson syndrome"
+ ],
+ "recommended_tests": [
+  "TMCO1 gene sequencing (NGS panel or exome)",
+  "Chromosomal microarray analysis",
+  "Brain MRI to assess structural anomalies",
+  "Serum alkaline phosphatase level (to rule out hyperphosphatasia)",
+  "Metabolic screening (amino acids, organic acids)"
+ ],
+ "confidence": 0.7939828505029424,
+ "decision": "ACCEPT",
+ "agent_predictions": {
+  "verifier_a": "Kleefstra syndrome",
+  "verifier_b": "Coffin-Siris syndrome",
+  "verifier_c": "Cerebro-facio-thoracic dysplasia"
+ },
+ "usage": {
+  "calls": 8,
+  "prompt_tokens": 8996,
+  "completion_tokens": 2934,
+  "total_tokens": 11930,
+  "latency_s": 2.47,
+  "cached_calls": 6,
+  "tool_calls": 12
+ },
+ "latency_s": 2.47,
+ "error": null,
+ "detail": {
+  "raw_score": 0.7177777777777777,
+  "loops": 0,
+  "claims": [
+   {
+    "claim_id": 0,
+    "text": "patient has severe postnatal growth retardation",
+    "kind": "finding"
+   },
+   {
+    "claim_id": 1,
+    "text": "patient has microcephaly",
+    "kind": "finding"
+   },
+   {
+    "claim_id": 2,
+    "text": "patient has high forehead",
+    "kind": "finding"
+   },
+   {
+    "claim_id": 3,
+    "text": "patient has hypertelorism",
+    "kind": "finding"
+   },
+   {
+    "claim_id": 4,
+    "text": "patient has low-set ears",
+    "kind": "finding"
+   },
+   {
+    "claim_id": 5,
+    "text": "patient has micro-retrognathia",
+    "kind": "finding"
+   },
+   {
+    "claim_id": 6,
+    "text": "patient has brachydactyly",
+    "kind": "finding"
+   },
+   {
+    "claim_id": 7,
+    "text": "patient has clinodactyly",
+    "kind": "finding"
+   },
+   {
+    "claim_id": 8,
+    "text": "patient has scoliosis",
+    "kind": "finding"
+   },
+   {
+    "claim_id": 9,
+    "text": "patient has toe syndactyly",
+    "kind": "finding"
+   },
+   {
+    "claim_id": 10,
+    "text": "patient has delayed tooth eruption",
+    "kind": "finding"
+   },
+   {
+    "claim_id": 11,
+    "text": "patient has enamel hypoplasia",
+    "kind": "finding"
+   }
+  ],
+  "claim_checks": [
+   {
+    "claim_id": 0,
+    "label": "SUPPORTED",
+    "evidence": "There is severe delay of postnatal development and microcephaly is present.",
+    "source": "case"
+   },
+   {
+    "claim_id": 1,
+    "label": "SUPPORTED",
+    "evidence": "There is severe delay of postnatal development and microcephaly is present.",
+    "source": "case"
+   },
+   {
+    "claim_id": 2,
+    "label": "SUPPORTED",
+    "evidence": "Facial features include high forehead, frontal bossing, high frontal hairline, hypertelorism, high arched eyebrows, a wide nasal bridge, short philtrum, micro-retrognathia, and low set ears.",
+    "source": "case"
+   },
+   {
+    "claim_id": 3,
+    "label": "SUPPORTED",
+    "evidence": "Facial features include high forehead, frontal bossing, high frontal hairline, hypertelorism, high arched eyebrows, a wide nasal bridge, short philtrum, micro-retrognathia, and low set ears.",
+    "source": "case"
+   },
+   {
+    "claim_id": 4,
+    "label": "SUPPORTED",
+    "evidence": "Facial features include high forehead, frontal bossing, high frontal hairline, hypertelorism, high arched eyebrows, a wide nasal bridge, short philtrum, micro-retrognathia, and low set ears.",
+    "source": "case"
+   },
+   {
+    "claim_id": 5,
+    "label": "SUPPORTED",
+    "evidence": "Facial features include high forehead, frontal bossing, high frontal hairline, hypertelorism, high arched eyebrows, a wide nasal bridge, short philtrum, micro-retrognathia, and low set ears.",
+    "source": "case"
+   },
+   {
+    "claim_id": 6,
+    "label": "SUPPORTED",
+    "evidence": "Skeletal anomalies include scoliosis, small hands and feet, brachydactyly, clinodactyly, and tapering fingers.",
+    "source": "case"
+   },
+   {
+    "claim_id": 7,
+    "label": "SUPPORTED",
+    "evidence": "Skeletal anomalies include scoliosis, small hands and feet, brachydactyly, clinodactyly, and tapering fingers.",
+    "source": "case"
+   },
+   {
+    "claim_id": 8,
+    "label": "SUPPORTED",
+    "evidence": "Skeletal anomalies include scoliosis, small hands and feet, brachydactyly, clinodactyly, and tapering fingers.",
+    "source": "case"
+   },
+   {
+    "claim_id": 9,
+    "label": "SUPPORTED",
+    "evidence": "There is slight cutaneous syndactyly between the second and third toe.",
+    "source": "case"
+   },
+   {
+    "claim_id": 10,
+    "label": "SUPPORTED",
+    "evidence": "Dental oral anomalies include downturned corners of the large mouth, a high-arched palate, delayed dental eruption, multiple caries, residual roots, enamel hypoplasia, and gingivitis.",
+    "source": "case"
+   },
+   {
+    "claim_id": 11,
+    "label": "SUPPORTED",
+    "evidence": "Dental oral anomalies include downturned corners of the large mouth, a high-arched palate, delayed dental eruption, multiple caries, residual roots, enamel hypoplasia, and gingivitis.",
+    "source": "case"
+   }
+  ],
+  "claim_history": [
+   {
+    "diagnosis": "Cerebro-facio-thoracic dysplasia",
+    "claims": [
+     {
+      "claim_id": 0,
+      "text": "patient has severe postnatal growth retardation",
+      "kind": "finding"
+     },
+     {
+      "claim_id": 1,
+      "text": "patient has microcephaly",
+      "kind": "finding"
+     },
+     {
+      "claim_id": 2,
+      "text": "patient has high forehead",
+      "kind": "finding"
+     },
+     {
+      "claim_id": 3,
+      "text": "patient has hypertelorism",
+      "kind": "finding"
+     },
+     {
+      "claim_id": 4,
+      "text": "patient has low-set ears",
+      "kind": "finding"
+     },
+     {
+      "claim_id": 5,
+      "text": "patient has micro-retrognathia",
+      "kind": "finding"
+     },
+     {
+      "claim_id": 6,
+      "text": "patient has brachydactyly",
+      "kind": "finding"
+     },
+     {
+      "claim_id": 7,
+      "text": "patient has clinodactyly",
+      "kind": "finding"
+     },
+     {
+      "claim_id": 8,
+      "text": "patient has scoliosis",
+      "kind": "finding"
+     },
+     {
+      "claim_id": 9,
+      "text": "patient has toe syndactyly",
+      "kind": "finding"
+     },
+     {
+      "claim_id": 10,
+      "text": "patient has delayed tooth eruption",
+      "kind": "finding"
+     },
+     {
+      "claim_id": 11,
+      "text": "patient has enamel hypoplasia",
+      "kind": "finding"
+     }
+    ],
+    "checks": [
+     {
+      "claim_id": 0,
+      "label": "SUPPORTED",
+      "evidence": "There is severe delay of postnatal development and microcephaly is present.",
+      "source": "case"
+     },
+     {
+      "claim_id": 1,
+      "label": "SUPPORTED",
+      "evidence": "There is severe delay of postnatal development and microcephaly is present.",
+      "source": "case"
+     },
+     {
+      "claim_id": 2,
+      "label": "SUPPORTED",
+      "evidence": "Facial features include high forehead, frontal bossing, high frontal hairline, hypertelorism, high arched eyebrows, a wide nasal bridge, short philtrum, micro-retrognathia, and low set ears.",
+      "source": "case"
+     },
+     {
+      "claim_id": 3,
+      "label": "SUPPORTED",
+      "evidence": "Facial features include high forehead, frontal bossing, high frontal hairline, hypertelorism, high arched eyebrows, a wide nasal bridge, short philtrum, micro-retrognathia, and low set ears.",
+      "source": "case"
+     },
+     {
+      "claim_id": 4,
+      "label": "SUPPORTED",
+      "evidence": "Facial features include high forehead, frontal bossing, high frontal hairline, hypertelorism, high arched eyebrows, a wide nasal bridge, short philtrum, micro-retrognathia, and low set ears.",
+      "source": "case"
+     },
+     {
+      "claim_id": 5,
+      "label": "SUPPORTED",
+      "evidence": "Facial features include high forehead, frontal bossing, high frontal hairline, hypertelorism, high arched eyebrows, a wide nasal bridge, short philtrum, micro-retrognathia, and low set ears.",
+      "source": "case"
+     },
+     {
+      "claim_id": 6,
+      "label": "SUPPORTED",
+      "evidence": "Skeletal anomalies include scoliosis, small hands and feet, brachydactyly, clinodactyly, and tapering fingers.",
+      "source": "case"
+     },
+     {
+      "claim_id": 7,
+      "label": "SUPPORTED",
+      "evidence": "Skeletal anomalies include scoliosis, small hands and feet, brachydactyly, clinodactyly, and tapering fingers.",
+      "source": "case"
+     },
+     {
+      "claim_id": 8,
+      "label": "SUPPORTED",
+      "evidence": "Skeletal anomalies include scoliosis, small hands and feet, brachydactyly, clinodactyly, and tapering fingers.",
+      "source": "case"
+     },
+     {
+      "claim_id": 9,
+      "label": "SUPPORTED",
+      "evidence": "There is slight cutaneous syndactyly between the second and third toe.",
+      "source": "case"
+     },
+     {
+      "claim_id": 10,
+      "label": "SUPPORTED",
+      "evidence": "Dental oral anomalies include downturned corners of the large mouth, a high-arched palate, delayed dental eruption, multiple caries, residual roots, enamel hypoplasia, and gingivitis.",
+      "source": "case"
+     },
+     {
+      "claim_id": 11,
+      "label": "SUPPORTED",
+      "evidence": "Dental oral anomalies include downturned corners of the large mouth, a high-arched palate, delayed dental eruption, multiple caries, residual roots, enamel hypoplasia, and gingivitis.",
+      "source": "case"
+     }
+    ]
+   }
+  ],
+  "proposer_model": "groq/openai/gpt-oss-120b",
+  "verdict_history": [
+   [
+    {
+     "verifier": "verifier_a",
+     "model": "groq/qwen/qwen3.8-27b",
+     "verdict": "REFUTE",
+     "confidence": 0.95,
+     "alternative_diagnosis": "Kleefstra syndrome",
+     "reason": "The patient lacks the severe thoracic anomalies (rib defects, scoliosis) and limb malformations (polydactyly, syndactyly) characteristic of Cerebro-facio-thoracic dysplasia. The phenotype of microcephaly, severe ID, hypotonia, and specific facial features aligns better with Kleefstra syndrome."
+    },
+    {
+     "verifier": "verifier_b",
+     "model": "gemini/gemini-3.5-flash-lite",
+     "verdict": "REFUTE",
+     "confidence": 0.85,
+     "alternative_diagnosis": "Coffin-Siris syndrome",
+     "reason": "The patient's clinical features including severe developmental delay, microcephaly, coarse facial dysmorphism, and particularly small hands and feet with hypoplastic distal phalanges (brachydactyly, single flexion crease) strongly point toward Coffin-Siris syndrome rather than cerebro-facio-thoracic dysplasia."
+    },
+    {
+     "verifier": "verifier_c",
+     "model": "groq/openai/gpt-oss-safeguard-20b",
+     "verdict": "SUPPORT",
+     "confidence": 0.73,
+     "alternative_diagnosis": null,
+     "reason": "Clinical features (microcephaly, severe ID, seizures, distinctive facies, short tubular bones, hand/foot anomalies, dental issues) align closely with cerebro‑facio‑thoracic dysplasia; other syndromes lack the combination of thoracic/skeletal findings."
+    }
+   ]
+  ],
+  "proposals": [
+   {
+    "most_likely_diagnosis": "Cerebro-facio-thoracic dysplasia",
+    "differential": [
+     "Kleefstra syndrome",
+     "Coffin-Siris syndrome",
+     "Rubinstein-Taybi syndrome",
+     "Mowat-Wilson syndrome"
+    ],
+    "recommended_tests": [
+     "TMCO1 gene sequencing (NGS panel or exome)",
+     "Chromosomal microarray analysis",
+     "Brain MRI to assess structural anomalies",
+     "Serum alkaline phosphatase level (to rule out hyperphosphatasia)",
+     "Metabolic screening (amino acids, organic acids)"
+    ],
+    "rationale": "The patient shows severe postnatal growth retardation and microcephaly typical of TMCO1 deficiency. Facial dysmorphism (high forehead, hypertelorism, low-set ears, micro-retrognathia) matches the characteristic pattern. Skeletal anomalies such as brachydactyly, clinodactyly, scoliosis, and toe syndactyly are hallmarks of cerebro-facio-thoracic dysplasia. Dental anomalies (delayed eruption, enamel hypoplasia, malocclusion) are frequently reported in this disorder. The presence of early seizures and profound intellectual disability aligns with the neurodevelopmental phenotype. Absence of organ system anomalies (e.g., Hirschsprung) makes other syndromes less likely."
+   }
+  ],
+  "tool_calls": [
+   {
+    "agent": "evidence_checker",
+    "tool": "case_search",
+    "args": {
+     "query": "patient has severe postnatal growth retardation",
+     "case_text": "Basic Information: The patient is a male who was first evaluated at 11 months of age, and then again at 4 years and 16 years. He was brought from an orphanage for consultation.\nClinical Presentation: The patient was initially referred for evaluation and testing for growth retardation and hypotonia at 11 months. At 4 years, he was assessed for development, walking defects, and absence of language. There is severe delay of postnatal development and microcephaly is present. Postnatal growth and development are far behind for his age. The patient achieved independent walking by 26 months of age and presented mild hypotonia during infancy. He pronounced his first word at the age of 4. At 16, his language is very poor, limited to only six simple words. He communicates with non-verbal gestures and vocalizations. He can assist with dressing and feeding himself but otherwise depends on his maternal assistant's support. The patient had an episode of unprovoked, generalized tonic-clonic seizures at 6 months, which were controlled with anticonvulsants (phenobarbital). EEGs at 4 years of age were normal, in both the awake and drowsy states, and no seizure activity was present. Cognitive abilities were deficient with a developmental quotient (IQ) of 21, with the major delay occurring in speech. He could not attend school due to lack of language but followed cognitive stimulation therapies.\nPhysical Examination: Facial features include high forehead, frontal bossing, high frontal hairline, hypertelorism, high arched eyebrows, a wide nasal bridge, short philtrum, micro-retrognathia, and low set ears. Skeletal anomalies include scoliosis, small hands and feet, brachydactyly, clinodactyly, and tapering fingers. There is slight cutaneous syndactyly between the second and third toe. The dermatoglyphic pattern shows absent thenar crease and a short hypoplastic mid-palmar crease. The fifth finger has a single flexion crease on its volar surface. Dental oral anomalies include downturned corners of the large mouth, a high-arched palate, delayed dental eruption, multiple caries, residual roots, enamel hypoplasia, and gingivitis. The right superior central incisor is insufficiently erupted and rotated mesially, both incisors have slight palatoversion, and there is transposition between the left lateral incisor and canine. The patient has an open bite and the median line is deviated to the right. Agenesis of third inferior molars is present. Clinical and ultrasound examinations of other organs and systems were normal.\nPast Medical History: No family history is available as the patient was brought from an orphanage. The patient had an episode of unprovoked, generalized tonic-clonic seizures at 6 months, which were controlled with anticonvulsants (phenobarbital).\nInitial Test Results: Growth parameters at 11 months: G=5700g, T=65cm PC=42cm (SD: −3.54 for waist, −4.4 for weight, −3.25 for cranial perimeter). At 4 years: G=12.3kg, T=91cm PC=47cm (SD: −2.68 for waist, −2.46 for weight, −2.27 for PC). At 16 years: G=47kg, T=148cm PC=51 (SD: −2.94 for waist, −1.54 for weight, −2.75 for PC). EEGs at 4 years of age were normal. X-ray examination of hands at 11 months and 16 years revealed the relative shortness of tubular bones, especially of distal and middle phalanges. The Simon–Binnet test determined a severe intellectual disability with a developmental quotient (IQ) of 21.",
+     "k": 3
+    },
+    "result": [
+     {
+      "sentence": "There is severe delay of postnatal development and microcephaly is present.",
+      "score": 6.321,
+      "section": "Clinical Presentation"
+     },
+     {
+      "sentence": "Postnatal growth and development are far behind for his age.",
+      "score": 5.914,
+      "section": "Clinical Presentation"
+     },
+     {
+      "sentence": "The patient was initially referred for evaluation and testing for growth retardation and hypotonia at 11 months.",
+      "score": 5.634,
+      "section": "Clinical Presentation"
+     }
+    ],
+    "executed": true,
+    "found": true
+   },
+   {
+    "agent": "evidence_checker",
+    "tool": "case_search",
+    "args": {
+     "query": "patient has microcephaly",
+     "case_text": "Basic Information: The patient is a male who was first evaluated at 11 months of age, and then again at 4 years and 16 years. He was brought from an orphanage for consultation.\nClinical Presentation: The patient was initially referred for evaluation and testing for growth retardation and hypotonia at 11 months. At 4 years, he was assessed for development, walking defects, and absence of language. There is severe delay of postnatal development and microcephaly is present. Postnatal growth and development are far behind for his age. The patient achieved independent walking by 26 months of age and presented mild hypotonia during infancy. He pronounced his first word at the age of 4. At 16, his language is very poor, limited to only six simple words. He communicates with non-verbal gestures and vocalizations. He can assist with dressing and feeding himself but otherwise depends on his maternal assistant's support. The patient had an episode of unprovoked, generalized tonic-clonic seizures at 6 months, which were controlled with anticonvulsants (phenobarbital). EEGs at 4 years of age were normal, in both the awake and drowsy states, and no seizure activity was present. Cognitive abilities were deficient with a developmental quotient (IQ) of 21, with the major delay occurring in speech. He could not attend school due to lack of language but followed cognitive stimulation therapies.\nPhysical Examination: Facial features include high forehead, frontal bossing, high frontal hairline, hypertelorism, high arched eyebrows, a wide nasal bridge, short philtrum, micro-retrognathia, and low set ears. Skeletal anomalies include scoliosis, small hands and feet, brachydactyly, clinodactyly, and tapering fingers. There is slight cutaneous syndactyly between the second and third toe. The dermatoglyphic pattern shows absent thenar crease and a short hypoplastic mid-palmar crease. The fifth finger has a single flexion crease on its volar surface. Dental oral anomalies include downturned corners of the large mouth, a high-arched palate, delayed dental eruption, multiple caries, residual roots, enamel hypoplasia, and gingivitis. The right superior central incisor is insufficiently erupted and rotated mesially, both incisors have slight palatoversion, and there is transposition between the left lateral incisor and canine. The patient has an open bite and the median line is deviated to the right. Agenesis of third inferior molars is present. Clinical and ultrasound examinations of other organs and systems were normal.\nPast Medical History: No family history is available as the patient was brought from an orphanage. The patient had an episode of unprovoked, generalized tonic-clonic seizures at 6 months, which were controlled with anticonvulsants (phenobarbital).\nInitial Test Results: Growth parameters at 11 months: G=5700g, T=65cm PC=42cm (SD: −3.54 for waist, −4.4 for weight, −3.25 for cranial perimeter). At 4 years: G=12.3kg, T=91cm PC=47cm (SD: −2.68 for waist, −2.46 for weight, −2.27 for PC). At 16 years: G=47kg, T=148cm PC=51 (SD: −2.94 for waist, −1.54 for weight, −2.75 for PC). EEGs at 4 years of age were normal. X-ray examination of hands at 11 months and 16 years revealed the relative shortness of tubular bones, especially of distal and middle phalanges. The Simon–Binnet test determined a severe intellectual disability with a developmental quotient (IQ) of 21.",
+     "k": 3
+    },
+    "result": [
+     {
+      "sentence": "There is severe delay of postnatal development and microcephaly is present.",
+      "score": 3.779,
+      "section": "Clinical Presentation"
+     }
+    ],
+    "executed": true,
+    "found": true
+   },
+   {
+    "agent": "evidence_checker",
+    "tool": "case_search",
+    "args": {
+     "query": "patient has high forehead",
+     "case_text": "Basic Information: The patient is a male who was first evaluated at 11 months of age, and then again at 4 years and 16 years. He was brought from an orphanage for consultation.\nClinical Presentation: The patient was initially referred for evaluation and testing for growth retardation and hypotonia at 11 months. At 4 years, he was assessed for development, walking defects, and absence of language. There is severe delay of postnatal development and microcephaly is present. Postnatal growth and development are far behind for his age. The patient achieved independent walking by 26 months of age and presented mild hypotonia during infancy. He pronounced his first word at the age of 4. At 16, his language is very poor, limited to only six simple words. He communicates with non-verbal gestures and vocalizations. He can assist with dressing and feeding himself but otherwise depends on his maternal assistant's support. The patient had an episode of unprovoked, generalized tonic-clonic seizures at 6 months, which were controlled with anticonvulsants (phenobarbital). EEGs at 4 years of age were normal, in both the awake and drowsy states, and no seizure activity was present. Cognitive abilities were deficient with a developmental quotient (IQ) of 21, with the major delay occurring in speech. He could not attend school due to lack of language but followed cognitive stimulation therapies.\nPhysical Examination: Facial features include high forehead, frontal bossing, high frontal hairline, hypertelorism, high arched eyebrows, a wide nasal bridge, short philtrum, micro-retrognathia, and low set ears. Skeletal anomalies include scoliosis, small hands and feet, brachydactyly, clinodactyly, and tapering fingers. There is slight cutaneous syndactyly between the second and third toe. The dermatoglyphic pattern shows absent thenar crease and a short hypoplastic mid-palmar crease. The fifth finger has a single flexion crease on its volar surface. Dental oral anomalies include downturned corners of the large mouth, a high-arched palate, delayed dental eruption, multiple caries, residual roots, enamel hypoplasia, and gingivitis. The right superior central incisor is insufficiently erupted and rotated mesially, both incisors have slight palatoversion, and there is transposition between the left lateral incisor and canine. The patient has an open bite and the median line is deviated to the right. Agenesis of third inferior molars is present. Clinical and ultrasound examinations of other organs and systems were normal.\nPast Medical History: No family history is available as the patient was brought from an orphanage. The patient had an episode of unprovoked, generalized tonic-clonic seizures at 6 months, which were controlled with anticonvulsants (phenobarbital).\nInitial Test Results: Growth parameters at 11 months: G=5700g, T=65cm PC=42cm (SD: −3.54 for waist, −4.4 for weight, −3.25 for cranial perimeter). At 4 years: G=12.3kg, T=91cm PC=47cm (SD: −2.68 for waist, −2.46 for weight, −2.27 for PC). At 16 years: G=47kg, T=148cm PC=51 (SD: −2.94 for waist, −1.54 for weight, −2.75 for PC). EEGs at 4 years of age were normal. X-ray examination of hands at 11 months and 16 years revealed the relative shortness of tubular bones, especially of distal and middle phalanges. The Simon–Binnet test determined a severe intellectual disability with a developmental quotient (IQ) of 21.",
+     "k": 3
+    },
+    "result": [
+     {
+      "sentence": "Facial features include high forehead, frontal bossing, high frontal hairline, hypertelorism, high arched eyebrows, a wide nasal bridge, short philtrum, micro-retrognathia, and low set ears.",
+      "score": 5.129,
+      "section": "Physical Examination"
+     },
+     {
+      "sentence": "Dental oral anomalies include downturned corners of the large mouth, a high-arched palate, delayed dental eruption, multiple caries, residual roots, enamel hypoplasia, and gingivitis.",
+      "score": 1.759,
+      "section": "Physical Examination"
+     }
+    ],
+    "executed": true,
+    "found": true
+   },
+   {
+    "agent": "evidence_checker",
+    "tool": "case_search",
+    "args": {
+     "query": "patient has hypertelorism",
+     "case_text": "Basic Information: The patient is a male who was first evaluated at 11 months of age, and then again at 4 years and 16 years. He was brought from an orphanage for consultation.\nClinical Presentation: The patient was initially referred for evaluation and testing for growth retardation and hypotonia at 11 months. At 4 years, he was assessed for development, walking defects, and absence of language. There is severe delay of postnatal development and microcephaly is present. Postnatal growth and development are far behind for his age. The patient achieved independent walking by 26 months of age and presented mild hypotonia during infancy. He pronounced his first word at the age of 4. At 16, his language is very poor, limited to only six simple words. He communicates with non-verbal gestures and vocalizations. He can assist with dressing and feeding himself but otherwise depends on his maternal assistant's support. The patient had an episode of unprovoked, generalized tonic-clonic seizures at 6 months, which were controlled with anticonvulsants (phenobarbital). EEGs at 4 years of age were normal, in both the awake and drowsy states, and no seizure activity was present. Cognitive abilities were deficient with a developmental quotient (IQ) of 21, with the major delay occurring in speech. He could not attend school due to lack of language but followed cognitive stimulation therapies.\nPhysical Examination: Facial features include high forehead, frontal bossing, high frontal hairline, hypertelorism, high arched eyebrows, a wide nasal bridge, short philtrum, micro-retrognathia, and low set ears. Skeletal anomalies include scoliosis, small hands and feet, brachydactyly, clinodactyly, and tapering fingers. There is slight cutaneous syndactyly between the second and third toe. The dermatoglyphic pattern shows absent thenar crease and a short hypoplastic mid-palmar crease. The fifth finger has a single flexion crease on its volar surface. Dental oral anomalies include downturned corners of the large mouth, a high-arched palate, delayed dental eruption, multiple caries, residual roots, enamel hypoplasia, and gingivitis. The right superior central incisor is insufficiently erupted and rotated mesially, both incisors have slight palatoversion, and there is transposition between the left lateral incisor and canine. The patient has an open bite and the median line is deviated to the right. Agenesis of third inferior molars is present. Clinical and ultrasound examinations of other organs and systems were normal.\nPast Medical History: No family history is available as the patient was brought from an orphanage. The patient had an episode of unprovoked, generalized tonic-clonic seizures at 6 months, which were controlled with anticonvulsants (phenobarbital).\nInitial Test Results: Growth parameters at 11 months: G=5700g, T=65cm PC=42cm (SD: −3.54 for waist, −4.4 for weight, −3.25 for cranial perimeter). At 4 years: G=12.3kg, T=91cm PC=47cm (SD: −2.68 for waist, −2.46 for weight, −2.27 for PC). At 16 years: G=47kg, T=148cm PC=51 (SD: −2.94 for waist, −1.54 for weight, −2.75 for PC). EEGs at 4 years of age were normal. X-ray examination of hands at 11 months and 16 years revealed the relative shortness of tubular bones, especially of distal and middle phalanges. The Simon–Binnet test determined a severe intellectual disability with a developmental quotient (IQ) of 21.",
+     "k": 3
+    },
+    "result": [
+     {
+      "sentence": "Facial features include high forehead, frontal bossing, high frontal hairline, hypertelorism, high arched eyebrows, a wide nasal bridge, short philtrum, micro-retrognathia, and low set ears.",
+      "score": 1.932,
+      "section": "Physical Examination"
+     }
+    ],
+    "executed": true,
+    "found": true
+   },
+   {
+    "agent": "evidence_checker",
+    "tool": "case_search",
+    "args": {
+     "query": "patient has low-set ears",
+     "case_text": "Basic Information: The patient is a male who was first evaluated at 11 months of age, and then again at 4 years and 16 years. He was brought from an orphanage for consultation.\nClinical Presentation: The patient was initially referred for evaluation and testing for growth retardation and hypotonia at 11 months. At 4 years, he was assessed for development, walking defects, and absence of language. There is severe delay of postnatal development and microcephaly is present. Postnatal growth and development are far behind for his age. The patient achieved independent walking by 26 months of age and presented mild hypotonia during infancy. He pronounced his first word at the age of 4. At 16, his language is very poor, limited to only six simple words. He communicates with non-verbal gestures and vocalizations. He can assist with dressing and feeding himself but otherwise depends on his maternal assistant's support. The patient had an episode of unprovoked, generalized tonic-clonic seizures at 6 months, which were controlled with anticonvulsants (phenobarbital). EEGs at 4 years of age were normal, in both the awake and drowsy states, and no seizure activity was present. Cognitive abilities were deficient with a developmental quotient (IQ) of 21, with the major delay occurring in speech. He could not attend school due to lack of language but followed cognitive stimulation therapies.\nPhysical Examination: Facial features include high forehead, frontal bossing, high frontal hairline, hypertelorism, high arched eyebrows, a wide nasal bridge, short philtrum, micro-retrognathia, and low set ears. Skeletal anomalies include scoliosis, small hands and feet, brachydactyly, clinodactyly, and tapering fingers. There is slight cutaneous syndactyly between the second and third toe. The dermatoglyphic pattern shows absent thenar crease and a short hypoplastic mid-palmar crease. The fifth finger has a single flexion crease on its volar surface. Dental oral anomalies include downturned corners of the large mouth, a high-arched palate, delayed dental eruption, multiple caries, residual roots, enamel hypoplasia, and gingivitis. The right superior central incisor is insufficiently erupted and rotated mesially, both incisors have slight palatoversion, and there is transposition between the left lateral incisor and canine. The patient has an open bite and the median line is deviated to the right. Agenesis of third inferior molars is present. Clinical and ultrasound examinations of other organs and systems were normal.\nPast Medical History: No family history is available as the patient was brought from an orphanage. The patient had an episode of unprovoked, generalized tonic-clonic seizures at 6 months, which were controlled with anticonvulsants (phenobarbital).\nInitial Test Results: Growth parameters at 11 months: G=5700g, T=65cm PC=42cm (SD: −3.54 for waist, −4.4 for weight, −3.25 for cranial perimeter). At 4 years: G=12.3kg, T=91cm PC=47cm (SD: −2.68 for waist, −2.46 for weight, −2.27 for PC). At 16 years: G=47kg, T=148cm PC=51 (SD: −2.94 for waist, −1.54 for weight, −2.75 for PC). EEGs at 4 years of age were normal. X-ray examination of hands at 11 months and 16 years revealed the relative shortness of tubular bones, especially of distal and middle phalanges. The Simon–Binnet test determined a severe intellectual disability with a developmental quotient (IQ) of 21.",
+     "k": 3
+    },
+    "result": [
+     {
+      "sentence": "Facial features include high forehead, frontal bossing, high frontal hairline, hypertelorism, high arched eyebrows, a wide nasal bridge, short philtrum, micro-retrognathia, and low set ears.",
+      "score": 5.795,
+      "section": "Physical Examination"
+     }
+    ],
+    "executed": true,
+    "found": true
+   },
+   {
+    "agent": "evidence_checker",
+    "tool": "case_search",
+    "args": {
+     "query": "patient has micro-retrognathia",
+     "case_text": "Basic Information: The patient is a male who was first evaluated at 11 months of age, and then again at 4 years and 16 years. He was brought from an orphanage for consultation.\nClinical Presentation: The patient was initially referred for evaluation and testing for growth retardation and hypotonia at 11 months. At 4 years, he was assessed for development, walking defects, and absence of language. There is severe delay of postnatal development and microcephaly is present. Postnatal growth and development are far behind for his age. The patient achieved independent walking by 26 months of age and presented mild hypotonia during infancy. He pronounced his first word at the age of 4. At 16, his language is very poor, limited to only six simple words. He communicates with non-verbal gestures and vocalizations. He can assist with dressing and feeding himself but otherwise depends on his maternal assistant's support. The patient had an episode of unprovoked, generalized tonic-clonic seizures at 6 months, which were controlled with anticonvulsants (phenobarbital). EEGs at 4 years of age were normal, in both the awake and drowsy states, and no seizure activity was present. Cognitive abilities were deficient with a developmental quotient (IQ) of 21, with the major delay occurring in speech. He could not attend school due to lack of language but followed cognitive stimulation therapies.\nPhysical Examination: Facial features include high forehead, frontal bossing, high frontal hairline, hypertelorism, high arched eyebrows, a wide nasal bridge, short philtrum, micro-retrognathia, and low set ears. Skeletal anomalies include scoliosis, small hands and feet, brachydactyly, clinodactyly, and tapering fingers. There is slight cutaneous syndactyly between the second and third toe. The dermatoglyphic pattern shows absent thenar crease and a short hypoplastic mid-palmar crease. The fifth finger has a single flexion crease on its volar surface. Dental oral anomalies include downturned corners of the large mouth, a high-arched palate, delayed dental eruption, multiple caries, residual roots, enamel hypoplasia, and gingivitis. The right superior central incisor is insufficiently erupted and rotated mesially, both incisors have slight palatoversion, and there is transposition between the left lateral incisor and canine. The patient has an open bite and the median line is deviated to the right. Agenesis of third inferior molars is present. Clinical and ultrasound examinations of other organs and systems were normal.\nPast Medical History: No family history is available as the patient was brought from an orphanage. The patient had an episode of unprovoked, generalized tonic-clonic seizures at 6 months, which were controlled with anticonvulsants (phenobarbital).\nInitial Test Results: Growth parameters at 11 months: G=5700g, T=65cm PC=42cm (SD: −3.54 for waist, −4.4 for weight, −3.25 for cranial perimeter). At 4 years: G=12.3kg, T=91cm PC=47cm (SD: −2.68 for waist, −2.46 for weight, −2.27 for PC). At 16 years: G=47kg, T=148cm PC=51 (SD: −2.94 for waist, −1.54 for weight, −2.75 for PC). EEGs at 4 years of age were normal. X-ray examination of hands at 11 months and 16 years revealed the relative shortness of tubular bones, especially of distal and middle phalanges. The Simon–Binnet test determined a severe intellectual disability with a developmental quotient (IQ) of 21.",
+     "k": 3
+    },
+    "result": [
+     {
+      "sentence": "Facial features include high forehead, frontal bossing, high frontal hairline, hypertelorism, high arched eyebrows, a wide nasal bridge, short philtrum, micro-retrognathia, and low set ears.",
+      "score": 3.863,
+      "section": "Physical Examination"
+     }
+    ],
+    "executed": true,
+    "found": true
+   },
+   {
+    "agent": "evidence_checker",
+    "tool": "case_search",
+    "args": {
+     "query": "patient has brachydactyly",
+     "case_text": "Basic Information: The patient is a male who was first evaluated at 11 months of age, and then again at 4 years and 16 years. He was brought from an orphanage for consultation.\nClinical Presentation: The patient was initially referred for evaluation and testing for growth retardation and hypotonia at 11 months. At 4 years, he was assessed for development, walking defects, and absence of language. There is severe delay of postnatal development and microcephaly is present. Postnatal growth and development are far behind for his age. The patient achieved independent walking by 26 months of age and presented mild hypotonia during infancy. He pronounced his first word at the age of 4. At 16, his language is very poor, limited to only six simple words. He communicates with non-verbal gestures and vocalizations. He can assist with dressing and feeding himself but otherwise depends on his maternal assistant's support. The patient had an episode of unprovoked, generalized tonic-clonic seizures at 6 months, which were controlled with anticonvulsants (phenobarbital). EEGs at 4 years of age were normal, in both the awake and drowsy states, and no seizure activity was present. Cognitive abilities were deficient with a developmental quotient (IQ) of 21, with the major delay occurring in speech. He could not attend school due to lack of language but followed cognitive stimulation therapies.\nPhysical Examination: Facial features include high forehead, frontal bossing, high frontal hairline, hypertelorism, high arched eyebrows, a wide nasal bridge, short philtrum, micro-retrognathia, and low set ears. Skeletal anomalies include scoliosis, small hands and feet, brachydactyly, clinodactyly, and tapering fingers. There is slight cutaneous syndactyly between the second and third toe. The dermatoglyphic pattern shows absent thenar crease and a short hypoplastic mid-palmar crease. The fifth finger has a single flexion crease on its volar surface. Dental oral anomalies include downturned corners of the large mouth, a high-arched palate, delayed dental eruption, multiple caries, residual roots, enamel hypoplasia, and gingivitis. The right superior central incisor is insufficiently erupted and rotated mesially, both incisors have slight palatoversion, and there is transposition between the left lateral incisor and canine. The patient has an open bite and the median line is deviated to the right. Agenesis of third inferior molars is present. Clinical and ultrasound examinations of other organs and systems were normal.\nPast Medical History: No family history is available as the patient was brought from an orphanage. The patient had an episode of unprovoked, generalized tonic-clonic seizures at 6 months, which were controlled with anticonvulsants (phenobarbital).\nInitial Test Results: Growth parameters at 11 months: G=5700g, T=65cm PC=42cm (SD: −3.54 for waist, −4.4 for weight, −3.25 for cranial perimeter). At 4 years: G=12.3kg, T=91cm PC=47cm (SD: −2.68 for waist, −2.46 for weight, −2.27 for PC). At 16 years: G=47kg, T=148cm PC=51 (SD: −2.94 for waist, −1.54 for weight, −2.75 for PC). EEGs at 4 years of age were normal. X-ray examination of hands at 11 months and 16 years revealed the relative shortness of tubular bones, especially of distal and middle phalanges. The Simon–Binnet test determined a severe intellectual disability with a developmental quotient (IQ) of 21.",
+     "k": 3
+    },
+    "result": [
+     {
+      "sentence": "Skeletal anomalies include scoliosis, small hands and feet, brachydactyly, clinodactyly, and tapering fingers.",
+      "score": 2.986,
+      "section": "Physical Examination"
+     }
+    ],
+    "executed": true,
+    "found": true
+   },
+   {
+    "agent": "evidence_checker",
+    "tool": "case_search",
+    "args": {
+     "query": "patient has clinodactyly",
+     "case_text": "Basic Information: The patient is a male who was first evaluated at 11 months of age, and then again at 4 years and 16 years. He was brought from an orphanage for consultation.\nClinical Presentation: The patient was initially referred for evaluation and testing for growth retardation and hypotonia at 11 months. At 4 years, he was assessed for development, walking defects, and absence of language. There is severe delay of postnatal development and microcephaly is present. Postnatal growth and development are far behind for his age. The patient achieved independent walking by 26 months of age and presented mild hypotonia during infancy. He pronounced his first word at the age of 4. At 16, his language is very poor, limited to only six simple words. He communicates with non-verbal gestures and vocalizations. He can assist with dressing and feeding himself but otherwise depends on his maternal assistant's support. The patient had an episode of unprovoked, generalized tonic-clonic seizures at 6 months, which were controlled with anticonvulsants (phenobarbital). EEGs at 4 years of age were normal, in both the awake and drowsy states, and no seizure activity was present. Cognitive abilities were deficient with a developmental quotient (IQ) of 21, with the major delay occurring in speech. He could not attend school due to lack of language but followed cognitive stimulation therapies.\nPhysical Examination: Facial features include high forehead, frontal bossing, high frontal hairline, hypertelorism, high arched eyebrows, a wide nasal bridge, short philtrum, micro-retrognathia, and low set ears. Skeletal anomalies include scoliosis, small hands and feet, brachydactyly, clinodactyly, and tapering fingers. There is slight cutaneous syndactyly between the second and third toe. The dermatoglyphic pattern shows absent thenar crease and a short hypoplastic mid-palmar crease. The fifth finger has a single flexion crease on its volar surface. Dental oral anomalies include downturned corners of the large mouth, a high-arched palate, delayed dental eruption, multiple caries, residual roots, enamel hypoplasia, and gingivitis. The right superior central incisor is insufficiently erupted and rotated mesially, both incisors have slight palatoversion, and there is transposition between the left lateral incisor and canine. The patient has an open bite and the median line is deviated to the right. Agenesis of third inferior molars is present. Clinical and ultrasound examinations of other organs and systems were normal.\nPast Medical History: No family history is available as the patient was brought from an orphanage. The patient had an episode of unprovoked, generalized tonic-clonic seizures at 6 months, which were controlled with anticonvulsants (phenobarbital).\nInitial Test Results: Growth parameters at 11 months: G=5700g, T=65cm PC=42cm (SD: −3.54 for waist, −4.4 for weight, −3.25 for cranial perimeter). At 4 years: G=12.3kg, T=91cm PC=47cm (SD: −2.68 for waist, −2.46 for weight, −2.27 for PC). At 16 years: G=47kg, T=148cm PC=51 (SD: −2.94 for waist, −1.54 for weight, −2.75 for PC). EEGs at 4 years of age were normal. X-ray examination of hands at 11 months and 16 years revealed the relative shortness of tubular bones, especially of distal and middle phalanges. The Simon–Binnet test determined a severe intellectual disability with a developmental quotient (IQ) of 21.",
+     "k": 3
+    },
+    "result": [
+     {
+      "sentence": "Skeletal anomalies include scoliosis, small hands and feet, brachydactyly, clinodactyly, and tapering fingers.",
+      "score": 2.986,
+      "section": "Physical Examination"
+     }
+    ],
+    "executed": true,
+    "found": true
+   },
+   {
+    "agent": "evidence_checker",
+    "tool": "case_search",
+    "args": {
+     "query": "patient has scoliosis",
+     "case_text": "Basic Information: The patient is a male who was first evaluated at 11 months of age, and then again at 4 years and 16 years. He was brought from an orphanage for consultation.\nClinical Presentation: The patient was initially referred for evaluation and testing for growth retardation and hypotonia at 11 months. At 4 years, he was assessed for development, walking defects, and absence of language. There is severe delay of postnatal development and microcephaly is present. Postnatal growth and development are far behind for his age. The patient achieved independent walking by 26 months of age and presented mild hypotonia during infancy. He pronounced his first word at the age of 4. At 16, his language is very poor, limited to only six simple words. He communicates with non-verbal gestures and vocalizations. He can assist with dressing and feeding himself but otherwise depends on his maternal assistant's support. The patient had an episode of unprovoked, generalized tonic-clonic seizures at 6 months, which were controlled with anticonvulsants (phenobarbital). EEGs at 4 years of age were normal, in both the awake and drowsy states, and no seizure activity was present. Cognitive abilities were deficient with a developmental quotient (IQ) of 21, with the major delay occurring in speech. He could not attend school due to lack of language but followed cognitive stimulation therapies.\nPhysical Examination: Facial features include high forehead, frontal bossing, high frontal hairline, hypertelorism, high arched eyebrows, a wide nasal bridge, short philtrum, micro-retrognathia, and low set ears. Skeletal anomalies include scoliosis, small hands and feet, brachydactyly, clinodactyly, and tapering fingers. There is slight cutaneous syndactyly between the second and third toe. The dermatoglyphic pattern shows absent thenar crease and a short hypoplastic mid-palmar crease. The fifth finger has a single flexion crease on its volar surface. Dental oral anomalies include downturned corners of the large mouth, a high-arched palate, delayed dental eruption, multiple caries, residual roots, enamel hypoplasia, and gingivitis. The right superior central incisor is insufficiently erupted and rotated mesially, both incisors have slight palatoversion, and there is transposition between the left lateral incisor and canine. The patient has an open bite and the median line is deviated to the right. Agenesis of third inferior molars is present. Clinical and ultrasound examinations of other organs and systems were normal.\nPast Medical History: No family history is available as the patient was brought from an orphanage. The patient had an episode of unprovoked, generalized tonic-clonic seizures at 6 months, which were controlled with anticonvulsants (phenobarbital).\nInitial Test Results: Growth parameters at 11 months: G=5700g, T=65cm PC=42cm (SD: −3.54 for waist, −4.4 for weight, −3.25 for cranial perimeter). At 4 years: G=12.3kg, T=91cm PC=47cm (SD: −2.68 for waist, −2.46 for weight, −2.27 for PC). At 16 years: G=47kg, T=148cm PC=51 (SD: −2.94 for waist, −1.54 for weight, −2.75 for PC). EEGs at 4 years of age were normal. X-ray examination of hands at 11 months and 16 years revealed the relative shortness of tubular bones, especially of distal and middle phalanges. The Simon–Binnet test determined a severe intellectual disability with a developmental quotient (IQ) of 21.",
+     "k": 3
+    },
+    "result": [
+     {
+      "sentence": "Skeletal anomalies include scoliosis, small hands and feet, brachydactyly, clinodactyly, and tapering fingers.",
+      "score": 2.986,
+      "section": "Physical Examination"
+     }
+    ],
+    "executed": true,
+    "found": true
+   },
+   {
+    "agent": "evidence_checker",
+    "tool": "case_search",
+    "args": {
+     "query": "patient has toe syndactyly",
+     "case_text": "Basic Information: The patient is a male who was first evaluated at 11 months of age, and then again at 4 years and 16 years. He was brought from an orphanage for consultation.\nClinical Presentation: The patient was initially referred for evaluation and testing for growth retardation and hypotonia at 11 months. At 4 years, he was assessed for development, walking defects, and absence of language. There is severe delay of postnatal development and microcephaly is present. Postnatal growth and development are far behind for his age. The patient achieved independent walking by 26 months of age and presented mild hypotonia during infancy. He pronounced his first word at the age of 4. At 16, his language is very poor, limited to only six simple words. He communicates with non-verbal gestures and vocalizations. He can assist with dressing and feeding himself but otherwise depends on his maternal assistant's support. The patient had an episode of unprovoked, generalized tonic-clonic seizures at 6 months, which were controlled with anticonvulsants (phenobarbital). EEGs at 4 years of age were normal, in both the awake and drowsy states, and no seizure activity was present. Cognitive abilities were deficient with a developmental quotient (IQ) of 21, with the major delay occurring in speech. He could not attend school due to lack of language but followed cognitive stimulation therapies.\nPhysical Examination: Facial features include high forehead, frontal bossing, high frontal hairline, hypertelorism, high arched eyebrows, a wide nasal bridge, short philtrum, micro-retrognathia, and low set ears. Skeletal anomalies include scoliosis, small hands and feet, brachydactyly, clinodactyly, and tapering fingers. There is slight cutaneous syndactyly between the second and third toe. The dermatoglyphic pattern shows absent thenar crease and a short hypoplastic mid-palmar crease. The fifth finger has a single flexion crease on its volar surface. Dental oral anomalies include downturned corners of the large mouth, a high-arched palate, delayed dental eruption, multiple caries, residual roots, enamel hypoplasia, and gingivitis. The right superior central incisor is insufficiently erupted and rotated mesially, both incisors have slight palatoversion, and there is transposition between the left lateral incisor and canine. The patient has an open bite and the median line is deviated to the right. Agenesis of third inferior molars is present. Clinical and ultrasound examinations of other organs and systems were normal.\nPast Medical History: No family history is available as the patient was brought from an orphanage. The patient had an episode of unprovoked, generalized tonic-clonic seizures at 6 months, which were controlled with anticonvulsants (phenobarbital).\nInitial Test Results: Growth parameters at 11 months: G=5700g, T=65cm PC=42cm (SD: −3.54 for waist, −4.4 for weight, −3.25 for cranial perimeter). At 4 years: G=12.3kg, T=91cm PC=47cm (SD: −2.68 for waist, −2.46 for weight, −2.27 for PC). At 16 years: G=47kg, T=148cm PC=51 (SD: −2.94 for waist, −1.54 for weight, −2.75 for PC). EEGs at 4 years of age were normal. X-ray examination of hands at 11 months and 16 years revealed the relative shortness of tubular bones, especially of distal and middle phalanges. The Simon–Binnet test determined a severe intellectual disability with a developmental quotient (IQ) of 21.",
+     "k": 3
+    },
+    "result": [
+     {
+      "sentence": "There is slight cutaneous syndactyly between the second and third toe.",
+      "score": 7.177,
+      "section": "Physical Examination"
+     }
+    ],
+    "executed": true,
+    "found": true
+   },
+   {
+    "agent": "evidence_checker",
+    "tool": "case_search",
+    "args": {
+     "query": "patient has delayed tooth eruption",
+     "case_text": "Basic Information: The patient is a male who was first evaluated at 11 months of age, and then again at 4 years and 16 years. He was brought from an orphanage for consultation.\nClinical Presentation: The patient was initially referred for evaluation and testing for growth retardation and hypotonia at 11 months. At 4 years, he was assessed for development, walking defects, and absence of language. There is severe delay of postnatal development and microcephaly is present. Postnatal growth and development are far behind for his age. The patient achieved independent walking by 26 months of age and presented mild hypotonia during infancy. He pronounced his first word at the age of 4. At 16, his language is very poor, limited to only six simple words. He communicates with non-verbal gestures and vocalizations. He can assist with dressing and feeding himself but otherwise depends on his maternal assistant's support. The patient had an episode of unprovoked, generalized tonic-clonic seizures at 6 months, which were controlled with anticonvulsants (phenobarbital). EEGs at 4 years of age were normal, in both the awake and drowsy states, and no seizure activity was present. Cognitive abilities were deficient with a developmental quotient (IQ) of 21, with the major delay occurring in speech. He could not attend school due to lack of language but followed cognitive stimulation therapies.\nPhysical Examination: Facial features include high forehead, frontal bossing, high frontal hairline, hypertelorism, high arched eyebrows, a wide nasal bridge, short philtrum, micro-retrognathia, and low set ears. Skeletal anomalies include scoliosis, small hands and feet, brachydactyly, clinodactyly, and tapering fingers. There is slight cutaneous syndactyly between the second and third toe. The dermatoglyphic pattern shows absent thenar crease and a short hypoplastic mid-palmar crease. The fifth finger has a single flexion crease on its volar surface. Dental oral anomalies include downturned corners of the large mouth, a high-arched palate, delayed dental eruption, multiple caries, residual roots, enamel hypoplasia, and gingivitis. The right superior central incisor is insufficiently erupted and rotated mesially, both incisors have slight palatoversion, and there is transposition between the left lateral incisor and canine. The patient has an open bite and the median line is deviated to the right. Agenesis of third inferior molars is present. Clinical and ultrasound examinations of other organs and systems were normal.\nPast Medical History: No family history is available as the patient was brought from an orphanage. The patient had an episode of unprovoked, generalized tonic-clonic seizures at 6 months, which were controlled with anticonvulsants (phenobarbital).\nInitial Test Results: Growth parameters at 11 months: G=5700g, T=65cm PC=42cm (SD: −3.54 for waist, −4.4 for weight, −3.25 for cranial perimeter). At 4 years: G=12.3kg, T=91cm PC=47cm (SD: −2.68 for waist, −2.46 for weight, −2.27 for PC). At 16 years: G=47kg, T=148cm PC=51 (SD: −2.94 for waist, −1.54 for weight, −2.75 for PC). EEGs at 4 years of age were normal. X-ray examination of hands at 11 months and 16 years revealed the relative shortness of tubular bones, especially of distal and middle phalanges. The Simon–Binnet test determined a severe intellectual disability with a developmental quotient (IQ) of 21.",
+     "k": 3
+    },
+    "result": [
+     {
+      "sentence": "Dental oral anomalies include downturned corners of the large mouth, a high-arched palate, delayed dental eruption, multiple caries, residual roots, enamel hypoplasia, and gingivitis.",
+      "score": 4.206,
+      "section": "Physical Examination"
+     }
+    ],
+    "executed": true,
+    "found": true
+   },
+   {
+    "agent": "evidence_checker",
+    "tool": "case_search",
+    "args": {
+     "query": "patient has enamel hypoplasia",
+     "case_text": "Basic Information: The patient is a male who was first evaluated at 11 months of age, and then again at 4 years and 16 years. He was brought from an orphanage for consultation.\nClinical Presentation: The patient was initially referred for evaluation and testing for growth retardation and hypotonia at 11 months. At 4 years, he was assessed for development, walking defects, and absence of language. There is severe delay of postnatal development and microcephaly is present. Postnatal growth and development are far behind for his age. The patient achieved independent walking by 26 months of age and presented mild hypotonia during infancy. He pronounced his first word at the age of 4. At 16, his language is very poor, limited to only six simple words. He communicates with non-verbal gestures and vocalizations. He can assist with dressing and feeding himself but otherwise depends on his maternal assistant's support. The patient had an episode of unprovoked, generalized tonic-clonic seizures at 6 months, which were controlled with anticonvulsants (phenobarbital). EEGs at 4 years of age were normal, in both the awake and drowsy states, and no seizure activity was present. Cognitive abilities were deficient with a developmental quotient (IQ) of 21, with the major delay occurring in speech. He could not attend school due to lack of language but followed cognitive stimulation therapies.\nPhysical Examination: Facial features include high forehead, frontal bossing, high frontal hairline, hypertelorism, high arched eyebrows, a wide nasal bridge, short philtrum, micro-retrognathia, and low set ears. Skeletal anomalies include scoliosis, small hands and feet, brachydactyly, clinodactyly, and tapering fingers. There is slight cutaneous syndactyly between the second and third toe. The dermatoglyphic pattern shows absent thenar crease and a short hypoplastic mid-palmar crease. The fifth finger has a single flexion crease on its volar surface. Dental oral anomalies include downturned corners of the large mouth, a high-arched palate, delayed dental eruption, multiple caries, residual roots, enamel hypoplasia, and gingivitis. The right superior central incisor is insufficiently erupted and rotated mesially, both incisors have slight palatoversion, and there is transposition between the left lateral incisor and canine. The patient has an open bite and the median line is deviated to the right. Agenesis of third inferior molars is present. Clinical and ultrasound examinations of other organs and systems were normal.\nPast Medical History: No family history is available as the patient was brought from an orphanage. The patient had an episode of unprovoked, generalized tonic-clonic seizures at 6 months, which were controlled with anticonvulsants (phenobarbital).\nInitial Test Results: Growth parameters at 11 months: G=5700g, T=65cm PC=42cm (SD: −3.54 for waist, −4.4 for weight, −3.25 for cranial perimeter). At 4 years: G=12.3kg, T=91cm PC=47cm (SD: −2.68 for waist, −2.46 for weight, −2.27 for PC). At 16 years: G=47kg, T=148cm PC=51 (SD: −2.94 for waist, −1.54 for weight, −2.75 for PC). EEGs at 4 years of age were normal. X-ray examination of hands at 11 months and 16 years revealed the relative shortness of tubular bones, especially of distal and middle phalanges. The Simon–Binnet test determined a severe intellectual disability with a developmental quotient (IQ) of 21.",
+     "k": 3
+    },
+    "result": [
+     {
+      "sentence": "Dental oral anomalies include downturned corners of the large mouth, a high-arched palate, delayed dental eruption, multiple caries, residual roots, enamel hypoplasia, and gingivitis.",
+      "score": 4.206,
+      "section": "Physical Examination"
+     }
+    ],
+    "executed": true,
+    "found": true
+   }
+  ],
+  "trace": [
+   {
+    "step": "propose",
+    "input": {
+     "case_id": 152,
+     "stage": "initial",
+     "case_text": "Basic Information: The patient is a male who was first evaluated at 11 months of age, and then again at 4 years and 16 years. He was brought from an orphanage for consultation.\nClinical Presentation: The patient was initially referred for evaluation and testing for growth retardation and hypotonia at 11 months. At 4 years, he was assessed for development, walking defects, and absence of language. There is severe delay of postnatal development and microcephaly is present. Postnatal growth and development are far behind for his age. The patient achieved independent walking by 26 months of age and presented mild hypotonia during infancy. He pronounced his first word at the age of 4. At 16, his language is very poor, limited to only six simple words. He communicates with non-verbal gestures and vocalizations. He can assist with dressing and feeding himself but otherwise depends on his maternal assistant's support. The patient had an episode of unprovoked, generalized tonic-clonic seizures at 6 months, which were controlled with anticonvulsants (phenobarbital). EEGs at 4 years of age were normal, in both the awake and drowsy states, and no seizure activity was present. Cognitive abilities were deficient with a developmental quotient (IQ) of 21, with the major delay occurring in speech. He could not attend school due to lack of language but followed cognitive stimulation therapies.\nPhysical Examination: Facial features include high forehead, frontal bossing, high frontal hairline, hypertelorism, high arched eyebrows, a wide nasal bridge, short philtrum, micro-retrognathia, and low set ears. Skeletal anomalies include scoliosis, small hands and feet, brachydactyly, clinodactyly, and tapering fingers. There is slight cutaneous syndactyly between the second and third toe. The dermatoglyphic pattern shows absent thenar crease and a short hypoplastic mid-palmar crease. The fifth finger has a single flexion crease on its volar surface. Dental oral anomalies include downturned corners of the large mouth, a high-arched palate, delayed dental eruption, multiple caries, residual roots, enamel hypoplasia, and gingivitis. The right superior central incisor is insufficiently erupted and rotated mesially, both incisors have slight palatoversion, and there is transposition between the left lateral incisor and canine. The patient has an open bite and the median line is deviated to the right. Agenesis of third inferior molars is present. Clinical and ultrasound examinations of other organs and systems were normal.\nPast Medical History: No family history is available as the patient was brought from an orphanage. The patient had an episode of unprovoked, generalized tonic-clonic seizures at 6 months, which were controlled with anticonvulsants (phenobarbital).\nInitial Test Results: Growth parameters at 11 months: G=5700g, T=65cm PC=42cm (SD: −3.54 for waist, −4.4 for weight, −3.25 for cranial perimeter). At 4 years: G=12.3kg, T=91cm PC=47cm (SD: −2.68 for waist, −2.46 for weight, −2.27 for PC). At 16 years: G=47kg, T=148cm PC=51 (SD: −2.94 for waist, −1.54 for weight, −2.75 for PC). EEGs at 4 years of age were normal. X-ray examination of hands at 11 months and 16 years revealed the relative shortness of tubular bones, especially of distal and middle phalanges. The Simon–Binnet test determined a severe intellectual disability with a developmental quotient (IQ) of 21."
+    },
+    "output": {
+     "most_likely_diagnosis": "Cerebro-facio-thoracic dysplasia",
+     "differential": [
+      "Kleefstra syndrome",
+      "Coffin-Siris syndrome",
+      "Rubinstein-Taybi syndrome",
+      "Mowat-Wilson syndrome"
+     ],
+     "recommended_tests": [
+      "TMCO1 gene sequencing (NGS panel or exome)",
+      "Chromosomal microarray analysis",
+      "Brain MRI to assess structural anomalies",
+      "Serum alkaline phosphatase level (to rule out hyperphosphatasia)",
+      "Metabolic screening (amino acids, organic acids)"
+     ],
+     "rationale": "The patient shows severe postnatal growth retardation and microcephaly typical of TMCO1 deficiency. Facial dysmorphism (high forehead, hypertelorism, low-set ears, micro-retrognathia) matches the characteristic pattern. Skeletal anomalies such as brachydactyly, clinodactyly, scoliosis, and toe syndactyly are hallmarks of cerebro-facio-thoracic dysplasia. Dental anomalies (delayed eruption, enamel hypoplasia, malocclusion) are frequently reported in this disorder. The presence of early seizures and profound intellectual disability aligns with the neurodevelopmental phenotype. Absence of organ system anomalies (e.g., Hirschsprung) makes other syndromes less likely."
+    },
+    "diagnosis": "Cerebro-facio-thoracic dysplasia"
+   },
+   {
+    "step": "check",
+    "input": {
+     "diagnosis": "Cerebro-facio-thoracic dysplasia",
+     "claims": [
+      {
+       "claim_id": 0,
+       "text": "patient has severe postnatal growth retardation",
+       "kind": "finding"
+      },
+      {
+       "claim_id": 1,
+       "text": "patient has microcephaly",
+       "kind": "finding"
+      },
+      {
+       "claim_id": 2,
+       "text": "patient has high forehead",
+       "kind": "finding"
+      },
+      {
+       "claim_id": 3,
+       "text": "patient has hypertelorism",
+       "kind": "finding"
+      },
+      {
+       "claim_id": 4,
+       "text": "patient has low-set ears",
+       "kind": "finding"
+      },
+      {
+       "claim_id": 5,
+       "text": "patient has micro-retrognathia",
+       "kind": "finding"
+      },
+      {
+       "claim_id": 6,
+       "text": "patient has brachydactyly",
+       "kind": "finding"
+      },
+      {
+       "claim_id": 7,
+       "text": "patient has clinodactyly",
+       "kind": "finding"
+      },
+      {
+       "claim_id": 8,
+       "text": "patient has scoliosis",
+       "kind": "finding"
+      },
+      {
+       "claim_id": 9,
+       "text": "patient has toe syndactyly",
+       "kind": "finding"
+      },
+      {
+       "claim_id": 10,
+       "text": "patient has delayed tooth eruption",
+       "kind": "finding"
+      },
+      {
+       "claim_id": 11,
+       "text": "patient has enamel hypoplasia",
+       "kind": "finding"
+      }
+     ]
+    },
+    "output": [
+     {
+      "claim_id": 0,
+      "label": "SUPPORTED",
+      "evidence": "There is severe delay of postnatal development and microcephaly is present.",
+      "source": "case"
+     },
+     {
+      "claim_id": 1,
+      "label": "SUPPORTED",
+      "evidence": "There is severe delay of postnatal development and microcephaly is present.",
+      "source": "case"
+     },
+     {
+      "claim_id": 2,
+      "label": "SUPPORTED",
+      "evidence": "Facial features include high forehead, frontal bossing, high frontal hairline, hypertelorism, high arched eyebrows, a wide nasal bridge, short philtrum, micro-retrognathia, and low set ears.",
+      "source": "case"
+     },
+     {
+      "claim_id": 3,
+      "label": "SUPPORTED",
+      "evidence": "Facial features include high forehead, frontal bossing, high frontal hairline, hypertelorism, high arched eyebrows, a wide nasal bridge, short philtrum, micro-retrognathia, and low set ears.",
+      "source": "case"
+     },
+     {
+      "claim_id": 4,
+      "label": "SUPPORTED",
+      "evidence": "Facial features include high forehead, frontal bossing, high frontal hairline, hypertelorism, high arched eyebrows, a wide nasal bridge, short philtrum, micro-retrognathia, and low set ears.",
+      "source": "case"
+     },
+     {
+      "claim_id": 5,
+      "label": "SUPPORTED",
+      "evidence": "Facial features include high forehead, frontal bossing, high frontal hairline, hypertelorism, high arched eyebrows, a wide nasal bridge, short philtrum, micro-retrognathia, and low set ears.",
+      "source": "case"
+     },
+     {
+      "claim_id": 6,
+      "label": "SUPPORTED",
+      "evidence": "Skeletal anomalies include scoliosis, small hands and feet, brachydactyly, clinodactyly, and tapering fingers.",
+      "source": "case"
+     },
+     {
+      "claim_id": 7,
+      "label": "SUPPORTED",
+      "evidence": "Skeletal anomalies include scoliosis, small hands and feet, brachydactyly, clinodactyly, and tapering fingers.",
+      "source": "case"
+     },
+     {
+      "claim_id": 8,
+      "label": "SUPPORTED",
+      "evidence": "Skeletal anomalies include scoliosis, small hands and feet, brachydactyly, clinodactyly, and tapering fingers.",
+      "source": "case"
+     },
+     {
+      "claim_id": 9,
+      "label": "SUPPORTED",
+      "evidence": "There is slight cutaneous syndactyly between the second and third toe.",
+      "source": "case"
+     },
+     {
+      "claim_id": 10,
+      "label": "SUPPORTED",
+      "evidence": "Dental oral anomalies include downturned corners of the large mouth, a high-arched palate, delayed dental eruption, multiple caries, residual roots, enamel hypoplasia, and gingivitis.",
+      "source": "case"
+     },
+     {
+      "claim_id": 11,
+      "label": "SUPPORTED",
+      "evidence": "Dental oral anomalies include downturned corners of the large mouth, a high-arched palate, delayed dental eruption, multiple caries, residual roots, enamel hypoplasia, and gingivitis.",
+      "source": "case"
+     }
+    ],
+    "n_claims": 12,
+    "contradicted": 0
+   },
+   {
+    "step": "verify",
+    "input": {
+     "case_id": 152,
+     "stage": "initial",
+     "diagnosis": "Cerebro-facio-thoracic dysplasia",
+     "differential": [
+      "Kleefstra syndrome",
+      "Coffin-Siris syndrome",
+      "Rubinstein-Taybi syndrome",
+      "Mowat-Wilson syndrome"
+     ],
+     "claim_summary": "12 claims: 12 supported, 0 contradicted, 0 not found in the record."
+    },
+    "output": {
+     "verdicts": [
+      {
+       "verifier": "verifier_a",
+       "model": "groq/qwen/qwen3.8-27b",
+       "verdict": "REFUTE",
+       "confidence": 0.95,
+       "alternative_diagnosis": "Kleefstra syndrome",
+       "reason": "The patient lacks the severe thoracic anomalies (rib defects, scoliosis) and limb malformations (polydactyly, syndactyly) characteristic of Cerebro-facio-thoracic dysplasia. The phenotype of microcephaly, severe ID, hypotonia, and specific facial features aligns better with Kleefstra syndrome."
+      },
+      {
+       "verifier": "verifier_b",
+       "model": "gemini/gemini-3.5-flash-lite",
+       "verdict": "REFUTE",
+       "confidence": 0.85,
+       "alternative_diagnosis": "Coffin-Siris syndrome",
+       "reason": "The patient's clinical features including severe developmental delay, microcephaly, coarse facial dysmorphism, and particularly small hands and feet with hypoplastic distal phalanges (brachydactyly, single flexion crease) strongly point toward Coffin-Siris syndrome rather than cerebro-facio-thoracic dysplasia."
+      },
+      {
+       "verifier": "verifier_c",
+       "model": "groq/openai/gpt-oss-safeguard-20b",
+       "verdict": "SUPPORT",
+       "confidence": 0.73,
+       "alternative_diagnosis": null,
+       "reason": "Clinical features (microcephaly, severe ID, seizures, distinctive facies, short tubular bones, hand/foot anomalies, dental issues) align closely with cerebro‑facio‑thoracic dysplasia; other syndromes lack the combination of thoracic/skeletal findings."
+      }
+     ],
+     "errors": []
+    },
+    "verdicts": [
+     "verifier_a:REFUTE:0.95",
+     "verifier_b:REFUTE:0.85",
+     "verifier_c:SUPPORT:0.73"
+    ]
+   },
+   {
+    "step": "decide",
+    "input": {
+     "raw_score": 0.7177777777777777,
+     "confidence": 0.7939828505029424,
+     "tau_accept": 0.6,
+     "loops": 0,
+     "max_loops": 2,
+     "verdicts": [
+      {
+       "verifier": "verifier_a",
+       "model": "groq/qwen/qwen3.8-27b",
+       "verdict": "REFUTE",
+       "confidence": 0.95,
+       "alternative_diagnosis": "Kleefstra syndrome",
+       "reason": "The patient lacks the severe thoracic anomalies (rib defects, scoliosis) and limb malformations (polydactyly, syndactyly) characteristic of Cerebro-facio-thoracic dysplasia. The phenotype of microcephaly, severe ID, hypotonia, and specific facial features aligns better with Kleefstra syndrome."
+      },
+      {
+       "verifier": "verifier_b",
+       "model": "gemini/gemini-3.5-flash-lite",
+       "verdict": "REFUTE",
+       "confidence": 0.85,
+       "alternative_diagnosis": "Coffin-Siris syndrome",
+       "reason": "The patient's clinical features including severe developmental delay, microcephaly, coarse facial dysmorphism, and particularly small hands and feet with hypoplastic distal phalanges (brachydactyly, single flexion crease) strongly point toward Coffin-Siris syndrome rather than cerebro-facio-thoracic dysplasia."
+      },
+      {
+       "verifier": "verifier_c",
+       "model": "groq/openai/gpt-oss-safeguard-20b",
+       "verdict": "SUPPORT",
+       "confidence": 0.73,
+       "alternative_diagnosis": null,
+       "reason": "Clinical features (microcephaly, severe ID, seizures, distinctive facies, short tubular bones, hand/foot anomalies, dental issues) align closely with cerebro‑facio‑thoracic dysplasia; other syndromes lack the combination of thoracic/skeletal findings."
+      }
+     ]
+    },
+    "output": "ACCEPT",
+    "raw": 0.718,
+    "confidence": 0.794,
+    "decision": "ACCEPT"
+   }
+  ],
+  "reproducibility": {
+   "source_sha256": "5822bad3ba4c2cf24179c89111d27a03287d3dee36adeafbd712fe25dc4d091a",
+   "files": {
+    "src/veridx/__init__.py": "7daaf80054a7e0baf63f0c3de9ab3f5f4d75d70880a1f4552098a139eba0b931",
+    "src/veridx/__main__.py": "83f0e9c1ba248c5591ef0a9323d46060cb8071a2e995e8229b2a61d96f29b020",
+    "src/veridx/agents/__init__.py": "db50114137817b00e1d72235fe13bf79fbd3489f3d747022da651b01a380b9bb",
+    "src/veridx/agents/aggregator.py": "db45b8331edcbef38e5a3d6dc2868ae751416965a43babe2f94c2c4b60a11048",
+    "src/veridx/agents/base.py": "7af642d0bfca8aac3d069145750e7c7fe3e829fd785cd2ad8ac5340157630915",
+    "src/veridx/agents/claims.py": "20417305023e5ad87c323e9c6ea52a09053f1b7960bf9a343ffc78000bc51e77",
+    "src/veridx/agents/prompts.py": "72408c6599057bf0a17b5195855d12f433b47e5382ff33a791e60ebf81b4e906",
+    "src/veridx/agents/proposer.py": "847633302ee5daa5941b7a7bfe2ca5ea963d1db300b2615ba4934972d953e91c",
+    "src/veridx/agents/verifier.py": "35bc59a2334f84ac0936b9b7b2cf59d4e93b1ff054656aa947fb9bff82fb1079",
+    "src/veridx/baselines/__init__.py": "76df2f416c824a07ec2dc6c8828e6ae8aed5278dd09ddf0a3b72d6a2588fbd35",
+    "src/veridx/baselines/mac.py": "b7f532109d08ea8c3be6b613c6ead28063936549874b3f15a8fe49a9ab4e3dee",
+    "src/veridx/baselines/single.py": "01905f9d55d2ae392554cb14f8a58d84e2fd1b6d99b770a733e672e00e02f4a6",
+    "src/veridx/config.py": "1bb1c642d541050c0ad99110989bafb51401d324e69cf1cc096ed2ebece538f7",
+    "src/veridx/data/__init__.py": "ef85ce38c696bce7ff6db62849cda4db9ee0ca0b9e9c35403971636b0a1b9c4d",
+    "src/veridx/data/loader.py": "973059ebf8aa903453404d4e3b64aeac8e4e0cae1aa06877de833bc0e9eec941",
+    "src/veridx/eval/__init__.py": "12dec891122cfc7d17d572249f48eb99006574ccb9365a23f7b360223f45c41b",
+    "src/veridx/eval/calibrate.py": "74f4f78911821508e1dae5970aad024ece07200696dab9afeaf37a32ab116243",
+    "src/veridx/eval/error_analysis.py": "70bc67f2b2ac191bbeba8436addbd077fc58b41fba4c54a64036aeb9a3fb5eb4",
+    "src/veridx/eval/failure_analysis.py": "78c5707995ca5db8c78979d3c81667f639484a8f528c264688f4ea357f7f92e5",
+    "src/veridx/eval/judge.py": "9f2eb5331ea9380844620ff55fb8a0abff7295aa78a7ee14f471abfae65a6352",
+    "src/veridx/eval/judge_audit.py": "7795c0b76be371af03f32a5796599c3f751a695d55a931c0aa6541e04bab716f",
+    "src/veridx/eval/mac_fidelity.py": "1eeb02e1b2d5828ae1c85b69bed67d2dbf8d7361eafbd255968bcadd8810f7e5",
+    "src/veridx/eval/metrics.py": "2854ae35af58bcc4cf850e1f2f403be88b68d73e1a61c8b0ca58311be4664585",
+    "src/veridx/eval/phase2_report.py": "bb6590b9d5d4ae4efa4cd6ea594ccbbd82fc2e4bcf2d7d6227b56b1378f13d9f",
+    "src/veridx/eval/planted.py": "644f06f0b26b08cca9c7445519f3daa58658d3e0d20a94351f27922f0dc10527",
+    "src/veridx/eval/repeated.py": "04f7270dcfa55a7f1636c0e35e14d3c91cb09cf8ae77c01c783be3a1128153ef",
+    "src/veridx/eval/report.py": "47d26b8032bb6119ef9e868706cd99559b96dc73a80a44e3ac38d0467116a5c8",
+    "src/veridx/jsonparse.py": "69828c5d9336436f18017fa50a9ba36536c76bfdaaaa3088248ad1f7bc20f06d",
+    "src/veridx/llm/__init__.py": "59c03db5762b52208a4e3baa7d709d8fdbb04a887cd728ed5573f4ff0d7a7243",
+    "src/veridx/llm/cache.py": "0b6809fda6db6139337ffe05dd7a02cd606a48710e5fa08c3cfa2a44cf6463db",
+    "src/veridx/llm/client.py": "eaced34b1f2a81eb9af9aa827b081eda5aa038055c1eea939f08499353b8be87",
+    "src/veridx/llm/mock.py": "08ced34cfebf8d28087126e2d11b6850e56928a8e9cfff1f28f3353c3d9e5728",
+    "src/veridx/pipeline/__init__.py": "a50316b22a8782e2a768be7cc7afc12bc32b8d76df01035ccbae198b2d22f029",
+    "src/veridx/pipeline/orchestrator.py": "7165f134c495eec59af6d9948c2a861afa4b30156d18cb5c8ac64e6bc88ac46b",
+    "src/veridx/pipeline/runner.py": "a3fe844769c559a7046387411e7d3c772a031ed31e3c4a0e12ad890c9017db9a",
+    "src/veridx/provenance.py": "22abed9362280450f1c835401fcbd821133b642a692ef0774e5fa8a632e15c89",
+    "src/veridx/schemas.py": "bbaa8e09f9c7c52e088702f01d84bf56059624e4b8021eab58fff760371c3307",
+    "src/veridx/tools/__init__.py": "648b92134f7ff4f7ae27f37d374e175c85a802be02cd6df313fd5ab039f849ff",
+    "src/veridx/tools/case_search.py": "98e7ef6bd3c9a4e59f307bb91eab9ba80bb1ed37f787ef8f6ce683be9fb329d7",
+    "src/veridx/tools/diagnosis_match.py": "6137838635fc4b8df2254ff7e196307c6cb08cdaff0d96c1248c4585f53a151d",
+    "src/veridx/tools/orphadata.py": "b5913033a71673b2215c06b6a0143d01f27af8596ac172ab44d94025f5ea6963",
+    "src/veridx/tools/text.py": "3c2ae5a32ceb80943d0e4e923b6e4ae11694e53f5ff741d151e0a5a06061ff00",
+    "configs/experiment.yaml": "234ef5fdbb56819d79b0c597cb06d151cedfe41b34cbfe2e894344c7dae86971",
+    "configs/models.yaml": "1ca9bb7050fabcd9beb63af823bafab1a55f93bde4b7a5b69a25f5ddaa41c9e7",
+    "data/splits/split_v1.json": "76e13f8674ec47ba8ade4ee34ece35c0e8d52e02255afce901f1ac081c8eacaa",
+    "data/raw/rare_disease_302.json": "d9f4acfb291f300b2f73e20c66578f9fc7774d0e37d7a563440f1ac48c005b2c",
+    "results/calibration/live/veridx_calibrator.json": "8d2e320c9eac651864757a4b0784899306bf6dcf2de012808e9c8ff0abc14955"
+   },
+   "git_commit": "5d9eebc4c1a2c84e62844b83de27f80a5f147bb3",
+   "python": "3.13.5",
+   "packages": {
+    "veridx": "0.1.0",
+    "openai": "3.33.0",
+    "pydantic": "2.14.1",
+    "numpy": "2.5.4",
+    "scikit-learn": "1.9.1",
+    "pyyaml": "6.0.3",
+    "requests": "2.34.2"
+   },
+   "mock": false,
+   "repeat": 0,
+   "requested_seed": null,
+   "seed_policy": "Sent only to providers explicitly configured with supports_seed; other providers are sampled independently, without a seed guarantee.",
+   "case_sha256": "7b1e3e7ce44c9739a82c6f336c3566a06c271969d60add9b2f9d01ff82b7c45c",
+   "stage": "initial",
+   "created_utc": "2026-11-10T19:29:29.978178+00:00"
+  },
+  "llm_calls": [
+   {
+    "role": "proposer",
+    "task": "propose",
+    "messages": [
+     {
+      "role": "system",
+      "content": "This is a research simulation on published, de-identified case reports. No real patient is involved.\nYou are a diagnostician working on difficult, often rare, diseases.\nRead the case and give your diagnosis. Focus only on diagnosis and diagnostic tests.\n\nYou may use one tool before answering:\n  orphadata_lookup(name) -> Orphanet entry for a disease: ORPHA code, synonyms, definition and typical phenotypes.\nTo call it, reply with ONLY: {\"action\": \"tool\", \"tool\": \"orphadata_lookup\", \"args\": {\"name\": \"<disease name>\"}}\nYou can call it at most 1 times. When you are ready, reply with the final JSON.\n\nFinal answer format (JSON only, no other text):\n{\"action\": \"final\",\n \"most_likely_diagnosis\": \"<one specific disease name>\",\n \"differential\": [\"<2nd most likely>\", \"<3rd>\", \"<4th>\", \"<5th>\"],\n \"recommended_tests\": [\"<test>\", \"...\"],\n \"rationale\": \"<4-8 short sentences. Each sentence states one concrete finding from the case or one fact about the disease and how it supports the diagnosis.>\"}\nUse specific disease names (as in Orphanet), not symptoms. Leave recommended_tests empty if the case already contains the full work-up."
+     },
+     {
+      "role": "user",
+      "content": "STAGE: first consultation (only initial information is available; also recommend tests)\n\nCASE:\nBasic Information: The patient is a male who was first evaluated at 11 months of age, and then again at 4 years and 16 years. He was brought from an orphanage for consultation.\nClinical Presentation: The patient was initially referred for evaluation and testing for growth retardation and hypotonia at 11 months. At 4 years, he was assessed for development, walking defects, and absence of language. There is severe delay of postnatal development and microcephaly is present. Postnatal growth and development are far behind for his age. The patient achieved independent walking by 26 months of age and presented mild hypotonia during infancy. He pronounced his first word at the age of 4. At 16, his language is very poor, limited to only six simple words. He communicates with non-verbal gestures and vocalizations. He can assist with dressing and feeding himself but otherwise depends on his maternal assistant's support. The patient had an episode of unprovoked, generalized tonic-clonic seizures at 6 months, which were controlled with anticonvulsants (phenobarbital). EEGs at 4 years of age were normal, in both the awake and drowsy states, and no seizure activity was present. Cognitive abilities were deficient with a developmental quotient (IQ) of 21, with the major delay occurring in speech. He could not attend school due to lack of language but followed cognitive stimulation therapies.\nPhysical Examination: Facial features include high forehead, frontal bossing, high frontal hairline, hypertelorism, high arched eyebrows, a wide nasal bridge, short philtrum, micro-retrognathia, and low set ears. Skeletal anomalies include scoliosis, small hands and feet, brachydactyly, clinodactyly, and tapering fingers. There is slight cutaneous syndactyly between the second and third toe. The dermatoglyphic pattern shows absent thenar crease and a short hypoplastic mid-palmar crease. The fifth finger has a single flexion crease on its volar surface. Dental oral anomalies include downturned corners of the large mouth, a high-arched palate, delayed dental eruption, multiple caries, residual roots, enamel hypoplasia, and gingivitis. The right superior central incisor is insufficiently erupted and rotated mesially, both incisors have slight palatoversion, and there is transposition between the left lateral incisor and canine. The patient has an open bite and the median line is deviated to the right. Agenesis of third inferior molars is present. Clinical and ultrasound examinations of other organs and systems were normal.\nPast Medical History: No family history is available as the patient was brought from an orphanage. The patient had an episode of unprovoked, generalized tonic-clonic seizures at 6 months, which were controlled with anticonvulsants (phenobarbital).\nInitial Test Results: Growth parameters at 11 months: G=5700g, T=65cm PC=42cm (SD: −3.54 for waist, −4.4 for weight, −3.25 for cranial perimeter). At 4 years: G=12.3kg, T=91cm PC=47cm (SD: −2.68 for waist, −2.46 for weight, −2.27 for PC). At 16 years: G=47kg, T=148cm PC=51 (SD: −2.94 for waist, −1.54 for weight, −2.75 for PC). EEGs at 4 years of age were normal. X-ray examination of hands at 11 months and 16 years revealed the relative shortness of tubular bones, especially of distal and middle phalanges. The Simon–Binnet test determined a severe intellectual disability with a developmental quotient (IQ) of 21.\n\nGive your answer as JSON."
+     }
+    ],
+    "temperature": 0.0,
+    "max_tokens": 2000,
+    "sample_tag": "",
+    "repeat": 0,
+    "requested_seed": null,
+    "provider_seed_sent": false,
+    "response": {
+     "text": "",
+     "role": "proposer",
+     "provider": "groq",
+     "model": "openai/gpt-oss-120b",
+     "prompt_tokens": 1159,
+     "completion_tokens": 272,
+     "latency_s": 0.0,
+     "cached": true
+    }
+   },
+   {
+    "role": "proposer",
+    "task": "propose",
+    "messages": [
+     {
+      "role": "system",
+      "content": "This is a research simulation on published, de-identified case reports. No real patient is involved.\nYou are a diagnostician working on difficult, often rare, diseases.\nRead the case and give your diagnosis. Focus only on diagnosis and diagnostic tests.\n\nYou may use one tool before answering:\n  orphadata_lookup(name) -> Orphanet entry for a disease: ORPHA code, synonyms, definition and typical phenotypes.\nTo call it, reply with ONLY: {\"action\": \"tool\", \"tool\": \"orphadata_lookup\", \"args\": {\"name\": \"<disease name>\"}}\nYou can call it at most 1 times. When you are ready, reply with the final JSON.\n\nFinal answer format (JSON only, no other text):\n{\"action\": \"final\",\n \"most_likely_diagnosis\": \"<one specific disease name>\",\n \"differential\": [\"<2nd most likely>\", \"<3rd>\", \"<4th>\", \"<5th>\"],\n \"recommended_tests\": [\"<test>\", \"...\"],\n \"rationale\": \"<4-8 short sentences. Each sentence states one concrete finding from the case or one fact about the disease and how it supports the diagnosis.>\"}\nUse specific disease names (as in Orphanet), not symptoms. Leave recommended_tests empty if the case already contains the full work-up."
+     },
+     {
+      "role": "user",
+      "content": "STAGE: first consultation (only initial information is available; also recommend tests)\n\nCASE:\nBasic Information: The patient is a male who was first evaluated at 11 months of age, and then again at 4 years and 16 years. He was brought from an orphanage for consultation.\nClinical Presentation: The patient was initially referred for evaluation and testing for growth retardation and hypotonia at 11 months. At 4 years, he was assessed for development, walking defects, and absence of language. There is severe delay of postnatal development and microcephaly is present. Postnatal growth and development are far behind for his age. The patient achieved independent walking by 26 months of age and presented mild hypotonia during infancy. He pronounced his first word at the age of 4. At 16, his language is very poor, limited to only six simple words. He communicates with non-verbal gestures and vocalizations. He can assist with dressing and feeding himself but otherwise depends on his maternal assistant's support. The patient had an episode of unprovoked, generalized tonic-clonic seizures at 6 months, which were controlled with anticonvulsants (phenobarbital). EEGs at 4 years of age were normal, in both the awake and drowsy states, and no seizure activity was present. Cognitive abilities were deficient with a developmental quotient (IQ) of 21, with the major delay occurring in speech. He could not attend school due to lack of language but followed cognitive stimulation therapies.\nPhysical Examination: Facial features include high forehead, frontal bossing, high frontal hairline, hypertelorism, high arched eyebrows, a wide nasal bridge, short philtrum, micro-retrognathia, and low set ears. Skeletal anomalies include scoliosis, small hands and feet, brachydactyly, clinodactyly, and tapering fingers. There is slight cutaneous syndactyly between the second and third toe. The dermatoglyphic pattern shows absent thenar crease and a short hypoplastic mid-palmar crease. The fifth finger has a single flexion crease on its volar surface. Dental oral anomalies include downturned corners of the large mouth, a high-arched palate, delayed dental eruption, multiple caries, residual roots, enamel hypoplasia, and gingivitis. The right superior central incisor is insufficiently erupted and rotated mesially, both incisors have slight palatoversion, and there is transposition between the left lateral incisor and canine. The patient has an open bite and the median line is deviated to the right. Agenesis of third inferior molars is present. Clinical and ultrasound examinations of other organs and systems were normal.\nPast Medical History: No family history is available as the patient was brought from an orphanage. The patient had an episode of unprovoked, generalized tonic-clonic seizures at 6 months, which were controlled with anticonvulsants (phenobarbital).\nInitial Test Results: Growth parameters at 11 months: G=5700g, T=65cm PC=42cm (SD: −3.54 for waist, −4.4 for weight, −3.25 for cranial perimeter). At 4 years: G=12.3kg, T=91cm PC=47cm (SD: −2.68 for waist, −2.46 for weight, −2.27 for PC). At 16 years: G=47kg, T=148cm PC=51 (SD: −2.94 for waist, −1.54 for weight, −2.75 for PC). EEGs at 4 years of age were normal. X-ray examination of hands at 11 months and 16 years revealed the relative shortness of tubular bones, especially of distal and middle phalanges. The Simon–Binnet test determined a severe intellectual disability with a developmental quotient (IQ) of 21.\n\nGive your answer as JSON."
+     },
+     {
+      "role": "assistant",
+      "content": "(empty)"
+     },
+     {
+      "role": "user",
+      "content": "Your previous reply could not be used: empty model output\nReply again with ONLY the JSON object in the required format."
+     }
+    ],
+    "temperature": 0.0,
+    "max_tokens": 2000,
+    "sample_tag": "",
+    "repeat": 0,
+    "requested_seed": null,
+    "provider_seed_sent": false,
+    "response": {
+     "text": "",
+     "role": "proposer",
+     "provider": "groq",
+     "model": "openai/gpt-oss-120b",
+     "prompt_tokens": 1195,
+     "completion_tokens": 325,
+     "latency_s": 0.0,
+     "cached": true
+    }
+   },
+   {
+    "role": "proposer",
+    "task": "propose",
+    "messages": [
+     {
+      "role": "system",
+      "content": "This is a research simulation on published, de-identified case reports. No real patient is involved.\nYou are a diagnostician working on difficult, often rare, diseases.\nRead the case and give your diagnosis. Focus only on diagnosis and diagnostic tests.\n\nYou may use one tool before answering:\n  orphadata_lookup(name) -> Orphanet entry for a disease: ORPHA code, synonyms, definition and typical phenotypes.\nTo call it, reply with ONLY: {\"action\": \"tool\", \"tool\": \"orphadata_lookup\", \"args\": {\"name\": \"<disease name>\"}}\nYou can call it at most 1 times. When you are ready, reply with the final JSON.\n\nFinal answer format (JSON only, no other text):\n{\"action\": \"final\",\n \"most_likely_diagnosis\": \"<one specific disease name>\",\n \"differential\": [\"<2nd most likely>\", \"<3rd>\", \"<4th>\", \"<5th>\"],\n \"recommended_tests\": [\"<test>\", \"...\"],\n \"rationale\": \"<4-8 short sentences. Each sentence states one concrete finding from the case or one fact about the disease and how it supports the diagnosis.>\"}\nUse specific disease names (as in Orphanet), not symptoms. Leave recommended_tests empty if the case already contains the full work-up."
+     },
+     {
+      "role": "user",
+      "content": "STAGE: first consultation (only initial information is available; also recommend tests)\n\nCASE:\nBasic Information: The patient is a male who was first evaluated at 11 months of age, and then again at 4 years and 16 years. He was brought from an orphanage for consultation.\nClinical Presentation: The patient was initially referred for evaluation and testing for growth retardation and hypotonia at 11 months. At 4 years, he was assessed for development, walking defects, and absence of language. There is severe delay of postnatal development and microcephaly is present. Postnatal growth and development are far behind for his age. The patient achieved independent walking by 26 months of age and presented mild hypotonia during infancy. He pronounced his first word at the age of 4. At 16, his language is very poor, limited to only six simple words. He communicates with non-verbal gestures and vocalizations. He can assist with dressing and feeding himself but otherwise depends on his maternal assistant's support. The patient had an episode of unprovoked, generalized tonic-clonic seizures at 6 months, which were controlled with anticonvulsants (phenobarbital). EEGs at 4 years of age were normal, in both the awake and drowsy states, and no seizure activity was present. Cognitive abilities were deficient with a developmental quotient (IQ) of 21, with the major delay occurring in speech. He could not attend school due to lack of language but followed cognitive stimulation therapies.\nPhysical Examination: Facial features include high forehead, frontal bossing, high frontal hairline, hypertelorism, high arched eyebrows, a wide nasal bridge, short philtrum, micro-retrognathia, and low set ears. Skeletal anomalies include scoliosis, small hands and feet, brachydactyly, clinodactyly, and tapering fingers. There is slight cutaneous syndactyly between the second and third toe. The dermatoglyphic pattern shows absent thenar crease and a short hypoplastic mid-palmar crease. The fifth finger has a single flexion crease on its volar surface. Dental oral anomalies include downturned corners of the large mouth, a high-arched palate, delayed dental eruption, multiple caries, residual roots, enamel hypoplasia, and gingivitis. The right superior central incisor is insufficiently erupted and rotated mesially, both incisors have slight palatoversion, and there is transposition between the left lateral incisor and canine. The patient has an open bite and the median line is deviated to the right. Agenesis of third inferior molars is present. Clinical and ultrasound examinations of other organs and systems were normal.\nPast Medical History: No family history is available as the patient was brought from an orphanage. The patient had an episode of unprovoked, generalized tonic-clonic seizures at 6 months, which were controlled with anticonvulsants (phenobarbital).\nInitial Test Results: Growth parameters at 11 months: G=5700g, T=65cm PC=42cm (SD: −3.54 for waist, −4.4 for weight, −3.25 for cranial perimeter). At 4 years: G=12.3kg, T=91cm PC=47cm (SD: −2.68 for waist, −2.46 for weight, −2.27 for PC). At 16 years: G=47kg, T=148cm PC=51 (SD: −2.94 for waist, −1.54 for weight, −2.75 for PC). EEGs at 4 years of age were normal. X-ray examination of hands at 11 months and 16 years revealed the relative shortness of tubular bones, especially of distal and middle phalanges. The Simon–Binnet test determined a severe intellectual disability with a developmental quotient (IQ) of 21.\n\nGive your answer as JSON."
+     },
+     {
+      "role": "assistant",
+      "content": "(empty)"
+     },
+     {
+      "role": "user",
+      "content": "Your previous reply could not be used: empty model output\nReply again with ONLY the JSON object in the required format."
+     },
+     {
+      "role": "assistant",
+      "content": "(empty)"
+     },
+     {
+      "role": "user",
+      "content": "Your previous reply could not be used: empty model output\nReply again with ONLY the JSON object in the required format."
+     }
+    ],
+    "temperature": 0.0,
+    "max_tokens": 2000,
+    "sample_tag": "",
+    "repeat": 0,
+    "requested_seed": null,
+    "provider_seed_sent": false,
+    "response": {
+     "text": "{\n  \"action\": \"final\",\n  \"most_likely_diagnosis\": \"Cerebro-facio-thoracic dysplasia\",\n  \"differential\": [\n    \"Kleefstra syndrome\",\n    \"Coffin-Siris syndrome\",\n    \"Rubinstein-Taybi syndrome\",\n    \"Mowat-Wilson syndrome\"\n  ],\n  \"recommended_tests\": [\n    \"TMCO1 gene sequencing (NGS panel or exome)\",\n    \"Chromosomal microarray analysis\",\n    \"Brain MRI to assess structural anomalies\",\n    \"Serum alkaline phosphatase level (to rule out hyperphosphatasia)\",\n    \"Metabolic screening (amino acids, organic acids)\"\n  ],\n  \"rationale\": \"The patient shows severe postnatal growth retardation and microcephaly typical of TMCO1 deficiency. Facial dysmorphism (high forehead, hypertelorism, low-set ears, micro-retrognathia) matches the characteristic pattern. Skeletal anomalies such as brachydactyly, clinodactyly, scoliosis, and toe syndactyly are hallmarks of cerebro-facio-thoracic dysplasia. Dental anomalies (delayed eruption, enamel hypoplasia, malocclusion) are frequently reported in this disorder. The presence of early seizures and profound intellectual disability aligns with the neurodevelopmental phenotype. Absence of organ system anomalies (e.g., Hirschsprung) makes other syndromes less likely.\"\n}",
+     "role": "proposer",
+     "provider": "groq",
+     "model": "openai/gpt-oss-120b",
+     "prompt_tokens": 1231,
+     "completion_tokens": 747,
+     "latency_s": 0.0,
+     "cached": true
+    }
+   },
+   {
+    "role": "claim_extractor",
+    "task": "extract_claims",
+    "messages": [
+     {
+      "role": "system",
+      "content": "You split a diagnostic rationale into atomic factual claims.\nEach claim must be one short, checkable statement (one fact, no \"and\").\nLabel each claim with a kind:\n  finding           - a symptom or sign the patient has (e.g. \"patient has bilateral cataracts\")\n  test_result       - a lab, imaging, genetic or biopsy result\n  history           - age, sex, family or past history, exposures\n  disease_knowledge - a general fact about a disease (e.g. \"Fabry disease causes angiokeratomas\")\n  inference         - a reasoning step linking findings to a diagnosis\nReturn at most 12 claims, most important first. JSON only:\n{\"claims\": [{\"text\": \"...\", \"kind\": \"finding\"}, ...]}"
+     },
+     {
+      "role": "user",
+      "content": "PROPOSED DIAGNOSIS: Cerebro-facio-thoracic dysplasia\n\nRATIONALE:\nThe patient shows severe postnatal growth retardation and microcephaly typical of TMCO1 deficiency. Facial dysmorphism (high forehead, hypertelorism, low-set ears, micro-retrognathia) matches the characteristic pattern. Skeletal anomalies such as brachydactyly, clinodactyly, scoliosis, and toe syndactyly are hallmarks of cerebro-facio-thoracic dysplasia. Dental anomalies (delayed eruption, enamel hypoplasia, malocclusion) are frequently reported in this disorder. The presence of early seizures and profound intellectual disability aligns with the neurodevelopmental phenotype. Absence of organ system anomalies (e.g., Hirschsprung) makes other syndromes less likely."
+     }
+    ],
+    "temperature": 0.0,
+    "max_tokens": 1500,
+    "sample_tag": "",
+    "repeat": 0,
+    "requested_seed": null,
+    "provider_seed_sent": false,
+    "response": {
+     "text": "{\"claims\":[{\"text\":\"patient has severe postnatal growth retardation\",\"kind\":\"finding\"},{\"text\":\"patient has microcephaly\",\"kind\":\"finding\"},{\"text\":\"patient has high forehead\",\"kind\":\"finding\"},{\"text\":\"patient has hypertelorism\",\"kind\":\"finding\"},{\"text\":\"patient has low-set ears\",\"kind\":\"finding\"},{\"text\":\"patient has micro-retrognathia\",\"kind\":\"finding\"},{\"text\":\"patient has brachydactyly\",\"kind\":\"finding\"},{\"text\":\"patient has clinodactyly\",\"kind\":\"finding\"},{\"text\":\"patient has scoliosis\",\"kind\":\"finding\"},{\"text\":\"patient has toe syndactyly\",\"kind\":\"finding\"},{\"text\":\"patient has delayed tooth eruption\",\"kind\":\"finding\"},{\"text\":\"patient has enamel hypoplasia\",\"kind\":\"finding\"},{\"text\":\"patient has malocclusion\",\"kind\":\"finding\"},{\"text\":\"patient has early seizures\",\"kind\":\"finding\"},{\"text\":\"patient has profound intellectual disability\",\"kind\":\"finding\"},{\"text\":\"TMCO1 deficiency causes severe postnatal growth retardation and microcephaly\",\"kind\":\"disease_knowledge\"},{\"text\":\"TMCO1 deficiency causes facial dysmorphism including high forehead, hypertelorism, low-set ears, and micro-retrognathia\",\"kind\":\"disease_knowledge\"},{\"text\":\"TMCO1 deficiency causes skeletal anomalies such as brachydactyly, clinodactyly, scoliosis, and toe syndactyly\",\"kind\":\"disease_knowledge\"},{\"text\":\"TMCO1 deficiency causes dental anomalies including delayed eruption, enamel hypoplasia, and malocclusion\",\"kind\":\"disease_knowledge\"},{\"text\":\"TMCO1 deficiency causes early seizures and profound intellectual disability\",\"kind\":\"disease_knowledge\"},{\"text\":\"absence of Hirschsprung disease makes other syndromes less likely\",\"kind\":\"inference\"}]}",
+     "role": "claim_extractor",
+     "provider": "groq",
+     "model": "openai/gpt-oss-20b",
+     "prompt_tokens": 397,
+     "completion_tokens": 383,
+     "latency_s": 1.1573601251002401,
+     "cached": false
+    }
+   },
+   {
+    "role": "evidence_checker",
+    "task": "check_claims",
+    "provider": "groq",
+    "model": "openai/gpt-oss-20b",
+    "temperature": 0.0,
+    "max_tokens": 2500,
+    "messages": [
+     {
+      "role": "system",
+      "content": "You check claims against evidence. For every claim you get:\n  - case_evidence: the sentences from the patient record that best match the claim\n  - reference: Orphanet phenotypes of the proposed disease (for disease_knowledge claims)\nLabel each claim:\n  SUPPORTED     - the evidence states it (allow paraphrase and synonyms)\n  CONTRADICTED  - the evidence states something incompatible (wrong value, opposite side, wrong sex/age, absent finding)\n  NOT_FOUND     - the evidence does not mention it\nInference claims are SUPPORTED only if every finding they rely on is in the evidence.\nDo not use outside knowledge about the patient. JSON only:\n{\"checks\": [{\"claim_id\": 0, \"label\": \"SUPPORTED\", \"evidence\": \"<quote, max 25 words>\", \"source\": \"case\"}, ...]}\nsource is \"case\", \"orphadata\" or \"none\"."
+     },
+     {
+      "role": "user",
+      "content": "Check these claims.\n```json\n{\n \"proposed_diagnosis\": \"Cerebro-facio-thoracic dysplasia\",\n \"claims\": [\n  {\n   \"claim_id\": 0,\n   \"kind\": \"finding\",\n   \"text\": \"patient has severe postnatal growth retardation\",\n   \"case_evidence\": [\n    \"There is severe delay of postnatal development and microcephaly is present.\",\n    \"Postnatal growth and development are far behind for his age.\",\n    \"The patient was initially referred for evaluation and testing for growth retardation and hypotonia at 11 months.\"\n   ]\n  },\n  {\n   \"claim_id\": 1,\n   \"kind\": \"finding\",\n   \"text\": \"patient has microcephaly\",\n   \"case_evidence\": [\n    \"There is severe delay of postnatal development and microcephaly is present.\"\n   ]\n  },\n  {\n   \"claim_id\": 2,\n   \"kind\": \"finding\",\n   \"text\": \"patient has high forehead\",\n   \"case_evidence\": [\n    \"Facial features include high forehead, frontal bossing, high frontal hairline, hypertelorism, high arched eyebrows, a wide nasal bridge, short philtrum, micro-retrognathia, and low set ears.\",\n    \"Dental oral anomalies include downturned corners of the large mouth, a high-arched palate, delayed dental eruption, multiple caries, residual roots, enamel hypoplasia, and gingivitis.\"\n   ]\n  },\n  {\n   \"claim_id\": 3,\n   \"kind\": \"finding\",\n   \"text\": \"patient has hypertelorism\",\n   \"case_evidence\": [\n    \"Facial features include high forehead, frontal bossing, high frontal hairline, hypertelorism, high arched eyebrows, a wide nasal bridge, short philtrum, micro-retrognathia, and low set ears.\"\n   ]\n  },\n  {\n   \"claim_id\": 4,\n   \"kind\": \"finding\",\n   \"text\": \"patient has low-set ears\",\n   \"case_evidence\": [\n    \"Facial features include high forehead, frontal bossing, high frontal hairline, hypertelorism, high arched eyebrows, a wide nasal bridge, short philtrum, micro-retrognathia, and low set ears.\"\n   ]\n  },\n  {\n   \"claim_id\": 5,\n   \"kind\": \"finding\",\n   \"text\": \"patient has micro-retrognathia\",\n   \"case_evidence\": [\n    \"Facial features include high forehead, frontal bossing, high frontal hairline, hypertelorism, high arched eyebrows, a wide nasal bridge, short philtrum, micro-retrognathia, and low set ears.\"\n   ]\n  },\n  {\n   \"claim_id\": 6,\n   \"kind\": \"finding\",\n   \"text\": \"patient has brachydactyly\",\n   \"case_evidence\": [\n    \"Skeletal anomalies include scoliosis, small hands and feet, brachydactyly, clinodactyly, and tapering fingers.\"\n   ]\n  },\n  {\n   \"claim_id\": 7,\n   \"kind\": \"finding\",\n   \"text\": \"patient has clinodactyly\",\n   \"case_evidence\": [\n    \"Skeletal anomalies include scoliosis, small hands and feet, brachydactyly, clinodactyly, and tapering fingers.\"\n   ]\n  },\n  {\n   \"claim_id\": 8,\n   \"kind\": \"finding\",\n   \"text\": \"patient has scoliosis\",\n   \"case_evidence\": [\n    \"Skeletal anomalies include scoliosis, small hands and feet, brachydactyly, clinodactyly, and tapering fingers.\"\n   ]\n  },\n  {\n   \"claim_id\": 9,\n   \"kind\": \"finding\",\n   \"text\": \"patient has toe syndactyly\",\n   \"case_evidence\": [\n    \"There is slight cutaneous syndactyly between the second and third toe.\"\n   ]\n  },\n  {\n   \"claim_id\": 10,\n   \"kind\": \"finding\",\n   \"text\": \"patient has delayed tooth eruption\",\n   \"case_evidence\": [\n    \"Dental oral anomalies include downturned corners of the large mouth, a high-arched palate, delayed dental eruption, multiple caries, residual roots, enamel hypoplasia, and gingivitis.\"\n   ]\n  },\n  {\n   \"claim_id\": 11,\n   \"kind\": \"finding\",\n   \"text\": \"patient has enamel hypoplasia\",\n   \"case_evidence\": [\n    \"Dental oral anomalies include downturned corners of the large mouth, a high-arched palate, delayed dental eruption, multiple caries, residual roots, enamel hypoplasia, and gingivitis.\"\n   ]\n  }\n ]\n}\n```"
+     }
+    ],
+    "error": "rate/quota limit: Error code: 429 - {'error': {'message': 'Rate limit reached for model `openai/gpt-oss-20b` in organization `org_01m6kt5f3gem8b1vqq937tr5fy` service tier `on_demand` on tokens per day (TPD): Limit 200000, Used 199183, Requested 1274. Please try again in 3m17.424s. Need more tokens? Upgrade to Dev Tier today at https://console.groq.com/settings/billing', 'type': 'tokens', 'code': 'rate_limit_exceeded'}}",
+    "repeat": 0,
+    "requested_seed": null
+   },
+   {
+    "role": "evidence_checker",
+    "task": "check_claims",
+    "messages": [
+     {
+      "role": "system",
+      "content": "You check claims against evidence. For every claim you get:\n  - case_evidence: the sentences from the patient record that best match the claim\n  - reference: Orphanet phenotypes of the proposed disease (for disease_knowledge claims)\nLabel each claim:\n  SUPPORTED     - the evidence states it (allow paraphrase and synonyms)\n  CONTRADICTED  - the evidence states something incompatible (wrong value, opposite side, wrong sex/age, absent finding)\n  NOT_FOUND     - the evidence does not mention it\nInference claims are SUPPORTED only if every finding they rely on is in the evidence.\nDo not use outside knowledge about the patient. JSON only:\n{\"checks\": [{\"claim_id\": 0, \"label\": \"SUPPORTED\", \"evidence\": \"<quote, max 25 words>\", \"source\": \"case\"}, ...]}\nsource is \"case\", \"orphadata\" or \"none\"."
+     },
+     {
+      "role": "user",
+      "content": "Check these claims.\n```json\n{\n \"proposed_diagnosis\": \"Cerebro-facio-thoracic dysplasia\",\n \"claims\": [\n  {\n   \"claim_id\": 0,\n   \"kind\": \"finding\",\n   \"text\": \"patient has severe postnatal growth retardation\",\n   \"case_evidence\": [\n    \"There is severe delay of postnatal development and microcephaly is present.\",\n    \"Postnatal growth and development are far behind for his age.\",\n    \"The patient was initially referred for evaluation and testing for growth retardation and hypotonia at 11 months.\"\n   ]\n  },\n  {\n   \"claim_id\": 1,\n   \"kind\": \"finding\",\n   \"text\": \"patient has microcephaly\",\n   \"case_evidence\": [\n    \"There is severe delay of postnatal development and microcephaly is present.\"\n   ]\n  },\n  {\n   \"claim_id\": 2,\n   \"kind\": \"finding\",\n   \"text\": \"patient has high forehead\",\n   \"case_evidence\": [\n    \"Facial features include high forehead, frontal bossing, high frontal hairline, hypertelorism, high arched eyebrows, a wide nasal bridge, short philtrum, micro-retrognathia, and low set ears.\",\n    \"Dental oral anomalies include downturned corners of the large mouth, a high-arched palate, delayed dental eruption, multiple caries, residual roots, enamel hypoplasia, and gingivitis.\"\n   ]\n  },\n  {\n   \"claim_id\": 3,\n   \"kind\": \"finding\",\n   \"text\": \"patient has hypertelorism\",\n   \"case_evidence\": [\n    \"Facial features include high forehead, frontal bossing, high frontal hairline, hypertelorism, high arched eyebrows, a wide nasal bridge, short philtrum, micro-retrognathia, and low set ears.\"\n   ]\n  },\n  {\n   \"claim_id\": 4,\n   \"kind\": \"finding\",\n   \"text\": \"patient has low-set ears\",\n   \"case_evidence\": [\n    \"Facial features include high forehead, frontal bossing, high frontal hairline, hypertelorism, high arched eyebrows, a wide nasal bridge, short philtrum, micro-retrognathia, and low set ears.\"\n   ]\n  },\n  {\n   \"claim_id\": 5,\n   \"kind\": \"finding\",\n   \"text\": \"patient has micro-retrognathia\",\n   \"case_evidence\": [\n    \"Facial features include high forehead, frontal bossing, high frontal hairline, hypertelorism, high arched eyebrows, a wide nasal bridge, short philtrum, micro-retrognathia, and low set ears.\"\n   ]\n  },\n  {\n   \"claim_id\": 6,\n   \"kind\": \"finding\",\n   \"text\": \"patient has brachydactyly\",\n   \"case_evidence\": [\n    \"Skeletal anomalies include scoliosis, small hands and feet, brachydactyly, clinodactyly, and tapering fingers.\"\n   ]\n  },\n  {\n   \"claim_id\": 7,\n   \"kind\": \"finding\",\n   \"text\": \"patient has clinodactyly\",\n   \"case_evidence\": [\n    \"Skeletal anomalies include scoliosis, small hands and feet, brachydactyly, clinodactyly, and tapering fingers.\"\n   ]\n  },\n  {\n   \"claim_id\": 8,\n   \"kind\": \"finding\",\n   \"text\": \"patient has scoliosis\",\n   \"case_evidence\": [\n    \"Skeletal anomalies include scoliosis, small hands and feet, brachydactyly, clinodactyly, and tapering fingers.\"\n   ]\n  },\n  {\n   \"claim_id\": 9,\n   \"kind\": \"finding\",\n   \"text\": \"patient has toe syndactyly\",\n   \"case_evidence\": [\n    \"There is slight cutaneous syndactyly between the second and third toe.\"\n   ]\n  },\n  {\n   \"claim_id\": 10,\n   \"kind\": \"finding\",\n   \"text\": \"patient has delayed tooth eruption\",\n   \"case_evidence\": [\n    \"Dental oral anomalies include downturned corners of the large mouth, a high-arched palate, delayed dental eruption, multiple caries, residual roots, enamel hypoplasia, and gingivitis.\"\n   ]\n  },\n  {\n   \"claim_id\": 11,\n   \"kind\": \"finding\",\n   \"text\": \"patient has enamel hypoplasia\",\n   \"case_evidence\": [\n    \"Dental oral anomalies include downturned corners of the large mouth, a high-arched palate, delayed dental eruption, multiple caries, residual roots, enamel hypoplasia, and gingivitis.\"\n   ]\n  }\n ]\n}\n```"
+     }
+    ],
+    "temperature": 0.0,
+    "max_tokens": 2500,
+    "sample_tag": "",
+    "repeat": 0,
+    "requested_seed": null,
+    "provider_seed_sent": false,
+    "response": {
+     "text": "```json\n{\"checks\": [{\"claim_id\": 0, \"label\": \"SUPPORTED\", \"evidence\": \"There is severe delay of postnatal development and microcephaly is present.\", \"source\": \"case\"}, {\"claim_id\": 1, \"label\": \"SUPPORTED\", \"evidence\": \"There is severe delay of postnatal development and microcephaly is present.\", \"source\": \"case\"}, {\"claim_id\": 2, \"label\": \"SUPPORTED\", \"evidence\": \"Facial features include high forehead, frontal bossing, high frontal hairline, hypertelorism, high arched eyebrows, a wide nasal bridge, short philtrum, micro-retrognathia, and low set ears.\", \"source\": \"case\"}, {\"claim_id\": 3, \"label\": \"SUPPORTED\", \"evidence\": \"Facial features include high forehead, frontal bossing, high frontal hairline, hypertelorism, high arched eyebrows, a wide nasal bridge, short philtrum, micro-retrognathia, and low set ears.\", \"source\": \"case\"}, {\"claim_id\": 4, \"label\": \"SUPPORTED\", \"evidence\": \"Facial features include high forehead, frontal bossing, high frontal hairline, hypertelorism, high arched eyebrows, a wide nasal bridge, short philtrum, micro-retrognathia, and low set ears.\", \"source\": \"case\"}, {\"claim_id\": 5, \"label\": \"SUPPORTED\", \"evidence\": \"Facial features include high forehead, frontal bossing, high frontal hairline, hypertelorism, high arched eyebrows, a wide nasal bridge, short philtrum, micro-retrognathia, and low set ears.\", \"source\": \"case\"}, {\"claim_id\": 6, \"label\": \"SUPPORTED\", \"evidence\": \"Skeletal anomalies include scoliosis, small hands and feet, brachydactyly, clinodactyly, and tapering fingers.\", \"source\": \"case\"}, {\"claim_id\": 7, \"label\": \"SUPPORTED\", \"evidence\": \"Skeletal anomalies include scoliosis, small hands and feet, brachydactyly, clinodactyly, and tapering fingers.\", \"source\": \"case\"}, {\"claim_id\": 8, \"label\": \"SUPPORTED\", \"evidence\": \"Skeletal anomalies include scoliosis, small hands and feet, brachydactyly, clinodactyly, and tapering fingers.\", \"source\": \"case\"}, {\"claim_id\": 9, \"label\": \"SUPPORTED\", \"evidence\": \"There is slight cutaneous syndactyly between the second and third toe.\", \"source\": \"case\"}, {\"claim_id\": 10, \"label\": \"SUPPORTED\", \"evidence\": \"Dental oral anomalies include downturned corners of the large mouth, a high-arched palate, delayed dental eruption, multiple caries, residual roots, enamel hypoplasia, and gingivitis.\", \"source\": \"case\"}, {\"claim_id\": 11, \"label\": \"SUPPORTED\", \"evidence\": \"Dental oral anomalies include downturned corners of the large mouth, a high-arched palate, delayed dental eruption, multiple caries, residual roots, enamel hypoplasia, and gingivitis.\", \"source\": \"case\"}]}\n```",
+     "role": "evidence_checker",
+     "provider": "groq",
+     "model": "qwen/qwen3.8-27b",
+     "prompt_tokens": 1348,
+     "completion_tokens": 716,
+     "latency_s": 0.0,
+     "cached": true
+    }
+   },
+   {
+    "role": "verifier_a",
+    "task": "verify",
+    "messages": [
+     {
+      "role": "system",
+      "content": "This is a research simulation on published, de-identified case reports. No real patient is involved.\nYou are an independent reviewer of a proposed diagnosis. You work alone: you have not seen any\nother reviewer's opinion and nobody will see yours before you answer.\nDecide whether the PROPOSED DIAGNOSIS is the single best explanation of this case.\nBe critical: look for key findings it does not explain and for a better alternative.\n\nYou may use one tool before answering:\n  orphadata_lookup(name) -> Orphanet entry for a disease: ORPHA code, synonyms, definition and typical phenotypes.\nTo call it, reply with ONLY: {\"action\": \"tool\", \"tool\": \"orphadata_lookup\", \"args\": {\"name\": \"<disease name>\"}}\nYou can call it at most 0 times. When you are ready, reply with the final JSON.\n\nFinal answer format (JSON only):\n{\"action\": \"final\",\n \"verdict\": \"SUPPORT\" | \"REFUTE\" | \"UNSURE\",\n \"confidence\": <probability from 0 to 1 that the proposed diagnosis is correct>,\n \"alternative_diagnosis\": \"<your best alternative if you REFUTE, else null>\",\n \"reason\": \"<one or two short sentences, at most 40 words>\"}\nReply with exactly one JSON object and nothing else."
+     },
+     {
+      "role": "user",
+      "content": "CASE:\nBasic Information: The patient is a male who was first evaluated at 11 months of age, and then again at 4 years and 16 years. He was brought from an orphanage for consultation.\nClinical Presentation: The patient was initially referred for evaluation and testing for growth retardation and hypotonia at 11 months. At 4 years, he was assessed for development, walking defects, and absence of language. There is severe delay of postnatal development and microcephaly is present. Postnatal growth and development are far behind for his age. The patient achieved independent walking by 26 months of age and presented mild hypotonia during infancy. He pronounced his first word at the age of 4. At 16, his language is very poor, limited to only six simple words. He communicates with non-verbal gestures and vocalizations. He can assist with dressing and feeding himself but otherwise depends on his maternal assistant's support. The patient had an episode of unprovoked, generalized tonic-clonic seizures at 6 months, which were controlled with anticonvulsants (phenobarbital). EEGs at 4 years of age were normal, in both the awake and drowsy states, and no seizure activity was present. Cognitive abilities were deficient with a developmental quotient (IQ) of 21, with the major delay occurring in speech. He could not attend school due to lack of language but followed cognitive stimulation therapies.\nPhysical Examination: Facial features include high forehead, frontal bossing, high frontal hairline, hypertelorism, high arched eyebrows, a wide nasal bridge, short philtrum, micro-retrognathia, and low set ears. Skeletal anomalies include scoliosis, small hands and feet, brachydactyly, clinodactyly, and tapering fingers. There is slight cutaneous syndactyly between the second and third toe. The dermatoglyphic pattern shows absent thenar crease and a short hypoplastic mid-palmar crease. The fifth finger has a single flexion crease on its volar surface. Dental oral anomalies include downturned corners of the large mouth, a high-arched palate, delayed dental eruption, multiple caries, residual roots, enamel hypoplasia, and gingivitis. The right superior central incisor is insufficiently erupted and rotated mesially, both incisors have slight palatoversion, and there is transposition between the left lateral incisor and canine. The patient has an open bite and the median line is deviated to the right. Agenesis of third inferior molars is present. Clinical and ultrasound examinations of other organs and systems were normal.\nPast Medical History: No family history is available as the patient was brought from an orphanage. The patient had an episode of unprovoked, generalized tonic-clonic seizures at 6 months, which were controlled with anticonvulsants (phenobarbital).\nInitial Test Results: Growth parameters at 11 months: G=5700g, T=65cm PC=42cm (SD: −3.54 for waist, −4.4 for weight, −3.25 for cranial perimeter). At 4 years: G=12.3kg, T=91cm PC=47cm (SD: −2.68 for waist, −2.46 for weight, −2.27 for PC). At 16 years: G=47kg, T=148cm PC=51 (SD: −2.94 for waist, −1.54 for weight, −2.75 for PC). EEGs at 4 years of age were normal. X-ray examination of hands at 11 months and 16 years revealed the relative shortness of tubular bones, especially of distal and middle phalanges. The Simon–Binnet test determined a severe intellectual disability with a developmental quotient (IQ) of 21.\n\nPROPOSED DIAGNOSIS: Cerebro-facio-thoracic dysplasia\nPROPOSED DIFFERENTIAL: Kleefstra syndrome; Coffin-Siris syndrome; Rubinstein-Taybi syndrome; Mowat-Wilson syndrome\n\nCLAIM CHECK SUMMARY (automatic check of the proposer's reasoning against the record):\n12 claims: 12 supported, 0 contradicted, 0 not found in the record.\n\nGive your verdict as JSON."
+     }
+    ],
+    "temperature": 0.0,
+    "max_tokens": 512,
+    "sample_tag": "",
+    "repeat": 0,
+    "requested_seed": null,
+    "provider_seed_sent": false,
+    "response": {
+     "text": "{\"action\": \"final\", \"verdict\": \"REFUTE\", \"confidence\": 0.95, \"alternative_diagnosis\": \"Kleefstra syndrome\", \"reason\": \"The patient lacks the severe thoracic anomalies (rib defects, scoliosis) and limb malformations (polydactyly, syndactyly) characteristic of Cerebro-facio-thoracic dysplasia. The phenotype of microcephaly, severe ID, hypotonia, and specific facial features aligns better with Kleefstra syndrome.\"}",
+     "role": "verifier_a",
+     "provider": "groq",
+     "model": "qwen/qwen3.8-27b",
+     "prompt_tokens": 1243,
+     "completion_tokens": 114,
+     "latency_s": 0.0,
+     "cached": true
+    }
+   },
+   {
+    "role": "verifier_b",
+    "task": "verify",
+    "messages": [
+     {
+      "role": "system",
+      "content": "This is a research simulation on published, de-identified case reports. No real patient is involved.\nYou are an independent reviewer of a proposed diagnosis. You work alone: you have not seen any\nother reviewer's opinion and nobody will see yours before you answer.\nDecide whether the PROPOSED DIAGNOSIS is the single best explanation of this case.\nBe critical: look for key findings it does not explain and for a better alternative.\n\nYou may use one tool before answering:\n  orphadata_lookup(name) -> Orphanet entry for a disease: ORPHA code, synonyms, definition and typical phenotypes.\nTo call it, reply with ONLY: {\"action\": \"tool\", \"tool\": \"orphadata_lookup\", \"args\": {\"name\": \"<disease name>\"}}\nYou can call it at most 0 times. When you are ready, reply with the final JSON.\n\nFinal answer format (JSON only):\n{\"action\": \"final\",\n \"verdict\": \"SUPPORT\" | \"REFUTE\" | \"UNSURE\",\n \"confidence\": <probability from 0 to 1 that the proposed diagnosis is correct>,\n \"alternative_diagnosis\": \"<your best alternative if you REFUTE, else null>\",\n \"reason\": \"<one or two short sentences, at most 40 words>\"}\nReply with exactly one JSON object and nothing else."
+     },
+     {
+      "role": "user",
+      "content": "CASE:\nBasic Information: The patient is a male who was first evaluated at 11 months of age, and then again at 4 years and 16 years. He was brought from an orphanage for consultation.\nClinical Presentation: The patient was initially referred for evaluation and testing for growth retardation and hypotonia at 11 months. At 4 years, he was assessed for development, walking defects, and absence of language. There is severe delay of postnatal development and microcephaly is present. Postnatal growth and development are far behind for his age. The patient achieved independent walking by 26 months of age and presented mild hypotonia during infancy. He pronounced his first word at the age of 4. At 16, his language is very poor, limited to only six simple words. He communicates with non-verbal gestures and vocalizations. He can assist with dressing and feeding himself but otherwise depends on his maternal assistant's support. The patient had an episode of unprovoked, generalized tonic-clonic seizures at 6 months, which were controlled with anticonvulsants (phenobarbital). EEGs at 4 years of age were normal, in both the awake and drowsy states, and no seizure activity was present. Cognitive abilities were deficient with a developmental quotient (IQ) of 21, with the major delay occurring in speech. He could not attend school due to lack of language but followed cognitive stimulation therapies.\nPhysical Examination: Facial features include high forehead, frontal bossing, high frontal hairline, hypertelorism, high arched eyebrows, a wide nasal bridge, short philtrum, micro-retrognathia, and low set ears. Skeletal anomalies include scoliosis, small hands and feet, brachydactyly, clinodactyly, and tapering fingers. There is slight cutaneous syndactyly between the second and third toe. The dermatoglyphic pattern shows absent thenar crease and a short hypoplastic mid-palmar crease. The fifth finger has a single flexion crease on its volar surface. Dental oral anomalies include downturned corners of the large mouth, a high-arched palate, delayed dental eruption, multiple caries, residual roots, enamel hypoplasia, and gingivitis. The right superior central incisor is insufficiently erupted and rotated mesially, both incisors have slight palatoversion, and there is transposition between the left lateral incisor and canine. The patient has an open bite and the median line is deviated to the right. Agenesis of third inferior molars is present. Clinical and ultrasound examinations of other organs and systems were normal.\nPast Medical History: No family history is available as the patient was brought from an orphanage. The patient had an episode of unprovoked, generalized tonic-clonic seizures at 6 months, which were controlled with anticonvulsants (phenobarbital).\nInitial Test Results: Growth parameters at 11 months: G=5700g, T=65cm PC=42cm (SD: −3.54 for waist, −4.4 for weight, −3.25 for cranial perimeter). At 4 years: G=12.3kg, T=91cm PC=47cm (SD: −2.68 for waist, −2.46 for weight, −2.27 for PC). At 16 years: G=47kg, T=148cm PC=51 (SD: −2.94 for waist, −1.54 for weight, −2.75 for PC). EEGs at 4 years of age were normal. X-ray examination of hands at 11 months and 16 years revealed the relative shortness of tubular bones, especially of distal and middle phalanges. The Simon–Binnet test determined a severe intellectual disability with a developmental quotient (IQ) of 21.\n\nPROPOSED DIAGNOSIS: Cerebro-facio-thoracic dysplasia\nPROPOSED DIFFERENTIAL: Kleefstra syndrome; Coffin-Siris syndrome; Rubinstein-Taybi syndrome; Mowat-Wilson syndrome\n\nCLAIM CHECK SUMMARY (automatic check of the proposer's reasoning against the record):\n12 claims: 12 supported, 0 contradicted, 0 not found in the record.\n\nGive your verdict as JSON."
+     }
+    ],
+    "temperature": 0.0,
+    "max_tokens": 512,
+    "sample_tag": "",
+    "repeat": 0,
+    "requested_seed": null,
+    "provider_seed_sent": false,
+    "response": {
+     "text": "```json\n{\"action\": \"final\",\n \"verdict\": \"REFUTE\",\n \"confidence\": 0.85,\n \"alternative_diagnosis\": \"Coffin-Siris syndrome\",\n \"reason\": \"The patient's clinical features including severe developmental delay, microcephaly, coarse facial dysmorphism, and particularly small hands and feet with hypoplastic distal phalanges (brachydactyly, single flexion crease) strongly point toward Coffin-Siris syndrome rather than cerebro-facio-thoracic dysplasia.\"}\n```",
+     "role": "verifier_b",
+     "provider": "gemini",
+     "model": "gemini-3.5-flash-lite",
+     "prompt_tokens": 1188,
+     "completion_tokens": 115,
+     "latency_s": 0.0,
+     "cached": true
+    }
+   },
+   {
+    "role": "verifier_c",
+    "task": "verify",
+    "messages": [
+     {
+      "role": "system",
+      "content": "This is a research simulation on published, de-identified case reports. No real patient is involved.\nYou are an independent reviewer of a proposed diagnosis. You work alone: you have not seen any\nother reviewer's opinion and nobody will see yours before you answer.\nDecide whether the PROPOSED DIAGNOSIS is the single best explanation of this case.\nBe critical: look for key findings it does not explain and for a better alternative.\n\nYou may use one tool before answering:\n  orphadata_lookup(name) -> Orphanet entry for a disease: ORPHA code, synonyms, definition and typical phenotypes.\nTo call it, reply with ONLY: {\"action\": \"tool\", \"tool\": \"orphadata_lookup\", \"args\": {\"name\": \"<disease name>\"}}\nYou can call it at most 0 times. When you are ready, reply with the final JSON.\n\nFinal answer format (JSON only):\n{\"action\": \"final\",\n \"verdict\": \"SUPPORT\" | \"REFUTE\" | \"UNSURE\",\n \"confidence\": <probability from 0 to 1 that the proposed diagnosis is correct>,\n \"alternative_diagnosis\": \"<your best alternative if you REFUTE, else null>\",\n \"reason\": \"<one or two short sentences, at most 40 words>\"}\nReply with exactly one JSON object and nothing else."
+     },
+     {
+      "role": "user",
+      "content": "CASE:\nBasic Information: The patient is a male who was first evaluated at 11 months of age, and then again at 4 years and 16 years. He was brought from an orphanage for consultation.\nClinical Presentation: The patient was initially referred for evaluation and testing for growth retardation and hypotonia at 11 months. At 4 years, he was assessed for development, walking defects, and absence of language. There is severe delay of postnatal development and microcephaly is present. Postnatal growth and development are far behind for his age. The patient achieved independent walking by 26 months of age and presented mild hypotonia during infancy. He pronounced his first word at the age of 4. At 16, his language is very poor, limited to only six simple words. He communicates with non-verbal gestures and vocalizations. He can assist with dressing and feeding himself but otherwise depends on his maternal assistant's support. The patient had an episode of unprovoked, generalized tonic-clonic seizures at 6 months, which were controlled with anticonvulsants (phenobarbital). EEGs at 4 years of age were normal, in both the awake and drowsy states, and no seizure activity was present. Cognitive abilities were deficient with a developmental quotient (IQ) of 21, with the major delay occurring in speech. He could not attend school due to lack of language but followed cognitive stimulation therapies.\nPhysical Examination: Facial features include high forehead, frontal bossing, high frontal hairline, hypertelorism, high arched eyebrows, a wide nasal bridge, short philtrum, micro-retrognathia, and low set ears. Skeletal anomalies include scoliosis, small hands and feet, brachydactyly, clinodactyly, and tapering fingers. There is slight cutaneous syndactyly between the second and third toe. The dermatoglyphic pattern shows absent thenar crease and a short hypoplastic mid-palmar crease. The fifth finger has a single flexion crease on its volar surface. Dental oral anomalies include downturned corners of the large mouth, a high-arched palate, delayed dental eruption, multiple caries, residual roots, enamel hypoplasia, and gingivitis. The right superior central incisor is insufficiently erupted and rotated mesially, both incisors have slight palatoversion, and there is transposition between the left lateral incisor and canine. The patient has an open bite and the median line is deviated to the right. Agenesis of third inferior molars is present. Clinical and ultrasound examinations of other organs and systems were normal.\nPast Medical History: No family history is available as the patient was brought from an orphanage. The patient had an episode of unprovoked, generalized tonic-clonic seizures at 6 months, which were controlled with anticonvulsants (phenobarbital).\nInitial Test Results: Growth parameters at 11 months: G=5700g, T=65cm PC=42cm (SD: −3.54 for waist, −4.4 for weight, −3.25 for cranial perimeter). At 4 years: G=12.3kg, T=91cm PC=47cm (SD: −2.68 for waist, −2.46 for weight, −2.27 for PC). At 16 years: G=47kg, T=148cm PC=51 (SD: −2.94 for waist, −1.54 for weight, −2.75 for PC). EEGs at 4 years of age were normal. X-ray examination of hands at 11 months and 16 years revealed the relative shortness of tubular bones, especially of distal and middle phalanges. The Simon–Binnet test determined a severe intellectual disability with a developmental quotient (IQ) of 21.\n\nPROPOSED DIAGNOSIS: Cerebro-facio-thoracic dysplasia\nPROPOSED DIFFERENTIAL: Kleefstra syndrome; Coffin-Siris syndrome; Rubinstein-Taybi syndrome; Mowat-Wilson syndrome\n\nCLAIM CHECK SUMMARY (automatic check of the proposer's reasoning against the record):\n12 claims: 12 supported, 0 contradicted, 0 not found in the record.\n\nGive your verdict as JSON."
+     }
+    ],
+    "temperature": 0.0,
+    "max_tokens": 512,
+    "sample_tag": "",
+    "repeat": 0,
+    "requested_seed": null,
+    "provider_seed_sent": false,
+    "response": {
+     "text": "{\"action\":\"final\",\"verdict\":\"SUPPORT\",\"confidence\":0.73,\"alternative_diagnosis\":null,\"reason\":\"Clinical features (microcephaly, severe ID, seizures, distinctive facies, short tubular bones, hand/foot anomalies, dental issues) align closely with cerebro‑facio‑thoracic dysplasia; other syndromes lack the combination of thoracic/skeletal findings.\"}",
+     "role": "verifier_c",
+     "provider": "groq",
+     "model": "openai/gpt-oss-safeguard-20b",
+     "prompt_tokens": 1235,
+     "completion_tokens": 262,
+     "latency_s": 0.4167573330923915,
+     "cached": false
+    }
+   }
+  ]
+ }
+}

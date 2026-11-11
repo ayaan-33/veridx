@@ -1,0 +1,10 @@
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}
+\begin{axis}[xbar,width=0.85\columnwidth,height=3.4cm,xmin=0,xlabel={Cases},symbolic y coords={Judge failure,Wrong accepted,Incomplete run},ytick=data,y tick label style={font=\scriptsize},nodes near coords,nodes near coords style={font=\tiny},bar width=6pt]
+\addplot coordinates {(5,Judge failure) (4,Wrong accepted) (3,Incomplete run)};
+\end{axis}
+\end{tikzpicture}
+\caption{Failure categories of VeriDx on the evaluation set.}
+\label{fig:failures}
+\end{figure}

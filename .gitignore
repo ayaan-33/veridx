@@ -57,3 +57,12 @@ run_logs/
 # OS metadata
 Thumbs.db
 Desktop.ini
+
+# LaTeX build files and local copies
+paper/*.aux
+paper/*.bbl
+paper/*.blg
+paper/*.out
+paper/main.pdf
+paper.zip
+paper/*_as_compiled_*

@@ -135,33 +135,99 @@
         }
       }
     },
+    "b2_mac|initial": {
+      "n_trials": 1,
+      "complete": false,
+      "metrics": {
+        "cached_call_fraction": {
+          "n": 1,
+          "mean": 0.0,
+          "std": null
+        },
+        "failure_rate": {
+          "n": 1,
+          "mean": 1.0,
+          "std": null
+        },
+        "judge_failed": {
+          "n": 1,
+          "mean": 0,
+          "std": null
+        },
+        "judge_failure_rate": {
+          "n": 1,
+          "mean": 0.0,
+          "std": null
+        },
+        "mean_calls": {
+          "n": 1,
+          "mean": 0.0,
+          "std": null
+        },
+        "mean_latency_s": {
+          "n": 1,
+          "mean": 0.0,
+          "std": null
+        },
+        "mean_tokens": {
+          "n": 1,
+          "mean": 0.0,
+          "std": null
+        },
+        "mean_tool_calls": {
+          "n": 1,
+          "mean": 0.0,
+          "std": null
+        },
+        "n": {
+          "n": 1,
+          "mean": 20,
+          "std": null
+        },
+        "n_errors": {
+          "n": 1,
+          "mean": 20,
+          "std": null
+        },
+        "n_expected": {
+          "n": 1,
+          "mean": 20,
+          "std": null
+        },
+        "n_missing": {
+          "n": 1,
+          "mean": 0,
+          "std": null
+        },
+        "n_scored": {
+          "n": 1,
+          "mean": 0,
+          "std": null
+        },
+        "total_calls_including_failures": {
+          "n": 1,
+          "mean": 0,
+          "std": null
+        },
+        "total_latency_s_including_failures": {
+          "n": 1,
+          "mean": 0.28,
+          "std": null
+        },
+        "total_tokens_including_failures": {
+          "n": 1,
+          "mean": 0,
+          "std": null
+        }
+      }
+    },
     "veridx_1v|initial": {
       "n_trials": 1,
       "complete": false,
       "metrics": {
-        "accepted_acc": {
-          "n": 1,
-          "mean": 0.5,
-          "std": null
-        },
-        "aurc": {
-          "n": 1,
-          "mean": 0.4791666666666667,
-          "std": null
-        },
-        "brier": {
-          "n": 1,
-          "mean": 0.2478847506677987,
-          "std": null
-        },
         "cached_call_fraction": {
           "n": 1,
-          "mean": 0.3088235294117647,
-          "std": null
-        },
-        "ece": {
-          "n": 1,
-          "mean": 0.24897675721026602,
+          "mean": 0.2692307692307692,
           "std": null
         },
         "escalation_rate": {
@@ -174,24 +240,14 @@
           "mean": 0.75,
           "std": null
         },
-        "flip_to_right_rate": {
-          "n": 1,
-          "mean": 0.0,
-          "std": null
-        },
-        "flip_to_wrong_rate": {
-          "n": 1,
-          "mean": 0.0,
-          "std": null
-        },
         "judge_failed": {
           "n": 1,
-          "mean": 1,
+          "mean": 5,
           "std": null
         },
         "judge_failure_rate": {
           "n": 1,
-          "mean": 0.05,
+          "mean": 0.25,
           "std": null
         },
         "mean_calls": {
@@ -241,57 +297,22 @@
         },
         "n_scored": {
           "n": 1,
-          "mean": 4,
-          "std": null
-        },
-        "possible_acc": {
-          "n": 1,
-          "mean": 0.4,
-          "std": null
-        },
-        "right_to_wrong": {
-          "n": 1,
           "mean": 0,
-          "std": null
-        },
-        "sel_acc_80": {
-          "n": 1,
-          "mean": 0.3333333333333333,
-          "std": null
-        },
-        "tests_helpful_rate": {
-          "n": 1,
-          "mean": 0.6,
-          "std": null
-        },
-        "top1_acc": {
-          "n": 1,
-          "mean": 0.25,
-          "std": null
-        },
-        "top5_acc": {
-          "n": 1,
-          "mean": 0.4,
           "std": null
         },
         "total_calls_including_failures": {
           "n": 1,
-          "mean": 68,
+          "mean": 78,
           "std": null
         },
         "total_latency_s_including_failures": {
           "n": 1,
-          "mean": 363.02000000000004,
+          "mean": 66.6,
           "std": null
         },
         "total_tokens_including_failures": {
           "n": 1,
-          "mean": 83575,
-          "std": null
-        },
-        "wrong_to_right": {
-          "n": 1,
-          "mean": 0,
+          "mean": 94126,
           "std": null
         }
       }
@@ -302,42 +323,37 @@
       "metrics": {
         "accepted_acc": {
           "n": 1,
-          "mean": 0.42857142857142855,
+          "mean": 1.0,
           "std": null
         },
         "aurc": {
           "n": 1,
-          "mean": 0.29330357142857144,
+          "mean": 0.0,
           "std": null
         },
         "brier": {
           "n": 1,
-          "mean": 0.2819284333231302,
+          "mean": 0.07653795531068258,
           "std": null
         },
         "cached_call_fraction": {
           "n": 1,
-          "mean": 0.7126436781609196,
+          "mean": 0.9701492537313433,
           "std": null
         },
         "ece": {
           "n": 1,
-          "mean": 0.41583333333333333,
+          "mean": 0.25464646464646457,
           "std": null
         },
         "escalation_rate": {
           "n": 1,
-          "mean": 0.1111111111111111,
+          "mean": 0.05263157894736842,
           "std": null
         },
         "failure_rate": {
           "n": 1,
-          "mean": 0.4,
-          "std": null
-        },
-        "flip_to_right_rate": {
-          "n": 1,
-          "mean": 0.0,
+          "mean": 0.05,
           "std": null
         },
         "flip_to_wrong_rate": {
@@ -347,52 +363,47 @@
         },
         "judge_failed": {
           "n": 1,
-          "mean": 1,
+          "mean": 13,
           "std": null
         },
         "judge_failure_rate": {
           "n": 1,
-          "mean": 0.06666666666666667,
+          "mean": 0.65,
           "std": null
         },
         "mean_calls": {
           "n": 1,
-          "mean": 6.888888888888889,
+          "mean": 6.894736842105263,
           "std": null
         },
         "mean_latency_s": {
           "n": 1,
-          "mean": 1.452222222222222,
+          "mean": 1.053157894736842,
           "std": null
         },
         "mean_list_len": {
           "n": 1,
-          "mean": 5.111111111111111,
-          "std": null
-        },
-        "mean_pairwise_error_kappa": {
-          "n": 1,
-          "mean": 0.8095238095238096,
+          "mean": 5.105263157894737,
           "std": null
         },
         "mean_tokens": {
           "n": 1,
-          "mean": 7620.444444444444,
+          "mean": 8831.842105263158,
           "std": null
         },
         "mean_tool_calls": {
           "n": 1,
-          "mean": 7.666666666666667,
+          "mean": 12.45,
           "std": null
         },
         "n": {
           "n": 1,
-          "mean": 15,
+          "mean": 20,
           "std": null
         },
         "n_errors": {
           "n": 1,
-          "mean": 6,
+          "mean": 1,
           "std": null
         },
         "n_expected": {
@@ -402,17 +413,17 @@
         },
         "n_missing": {
           "n": 1,
-          "mean": 5,
+          "mean": 0,
           "std": null
         },
         "n_scored": {
           "n": 1,
-          "mean": 8,
+          "mean": 6,
           "std": null
         },
         "possible_acc": {
           "n": 1,
-          "mean": 0.4444444444444444,
+          "mean": 1.0,
           "std": null
         },
         "right_to_wrong": {
@@ -422,37 +433,32 @@
         },
         "sel_acc_80": {
           "n": 1,
-          "mean": 0.5,
-          "std": null
-        },
-        "tests_helpful_rate": {
-          "n": 1,
-          "mean": 0.5555555555555556,
+          "mean": 1.0,
           "std": null
         },
         "top1_acc": {
           "n": 1,
-          "mean": 0.375,
+          "mean": 1.0,
           "std": null
         },
         "top5_acc": {
           "n": 1,
-          "mean": 0.4444444444444444,
+          "mean": 1.0,
           "std": null
         },
         "total_calls_including_failures": {
           "n": 1,
-          "mean": 87,
+          "mean": 134,
           "std": null
         },
         "total_latency_s_including_failures": {
           "n": 1,
-          "mean": 333.97,
+          "mean": 20.04,
           "std": null
         },
         "total_tokens_including_failures": {
           "n": 1,
-          "mean": 102838,
+          "mean": 171802,
           "std": null
         },
         "wrong_to_right": {
@@ -473,22 +479,22 @@
         },
         "aurc": {
           "n": 1,
-          "mean": 0.3888888888888889,
+          "mean": 0.0,
           "std": null
         },
         "brier": {
           "n": 1,
-          "mean": 0.005663144445937318,
+          "mean": 0.0033309904794183564,
           "std": null
         },
         "cached_call_fraction": {
           "n": 1,
-          "mean": 0.4666666666666667,
+          "mean": 0.5,
           "std": null
         },
         "ece": {
           "n": 1,
-          "mean": 0.052610168754612156,
+          "mean": 0.04397895612569014,
           "std": null
         },
         "escalation_rate": {
@@ -498,12 +504,7 @@
         },
         "failure_rate": {
           "n": 1,
-          "mean": 0.5,
-          "std": null
-        },
-        "flip_to_right_rate": {
-          "n": 1,
-          "mean": 0.0,
+          "mean": 0.6,
           "std": null
         },
         "flip_to_wrong_rate": {
@@ -513,37 +514,32 @@
         },
         "judge_failed": {
           "n": 1,
-          "mean": 1,
+          "mean": 5,
           "std": null
         },
         "judge_failure_rate": {
           "n": 1,
-          "mean": 0.125,
+          "mean": 0.25,
           "std": null
         },
         "mean_calls": {
           "n": 1,
-          "mean": 4.5,
+          "mean": 5.25,
           "std": null
         },
         "mean_latency_s": {
           "n": 1,
-          "mean": 32.9825,
+          "mean": 25.9575,
           "std": null
         },
         "mean_list_len": {
           "n": 1,
-          "mean": 5.0,
-          "std": null
-        },
-        "mean_pairwise_error_kappa": {
-          "n": 1,
-          "mean": 1.0,
+          "mean": 5.125,
           "std": null
         },
         "mean_tokens": {
           "n": 1,
-          "mean": 4218.25,
+          "mean": 5088.75,
           "std": null
         },
         "mean_tool_calls": {
@@ -553,12 +549,12 @@
         },
         "n": {
           "n": 1,
-          "mean": 8,
+          "mean": 20,
           "std": null
         },
         "n_errors": {
           "n": 1,
-          "mean": 4,
+          "mean": 12,
           "std": null
         },
         "n_expected": {
@@ -568,7 +564,7 @@
         },
         "n_missing": {
           "n": 1,
-          "mean": 12,
+          "mean": 0,
           "std": null
         },
         "n_scored": {
@@ -578,7 +574,7 @@
         },
         "possible_acc": {
           "n": 1,
-          "mean": 0.5,
+          "mean": 1.0,
           "std": null
         },
         "right_to_wrong": {
@@ -588,37 +584,32 @@
         },
         "sel_acc_80": {
           "n": 1,
-          "mean": 0.5,
-          "std": null
-        },
-        "tests_helpful_rate": {
-          "n": 1,
-          "mean": 0.5,
+          "mean": 1.0,
           "std": null
         },
         "top1_acc": {
           "n": 1,
-          "mean": 0.3333333333333333,
+          "mean": 1.0,
           "std": null
         },
         "top5_acc": {
           "n": 1,
-          "mean": 0.5,
+          "mean": 1.0,
           "std": null
         },
         "total_calls_including_failures": {
           "n": 1,
-          "mean": 30,
+          "mean": 68,
           "std": null
         },
         "total_latency_s_including_failures": {
           "n": 1,
-          "mean": 292.67,
+          "mean": 373.27,
           "std": null
         },
         "total_tokens_including_failures": {
           "n": 1,
-          "mean": 28685,
+          "mean": 80085,
           "std": null
         },
         "wrong_to_right": {
@@ -634,42 +625,37 @@
       "metrics": {
         "accepted_acc": {
           "n": 1,
-          "mean": 0.75,
+          "mean": 1.0,
           "std": null
         },
         "aurc": {
           "n": 1,
-          "mean": 0.29330357142857144,
+          "mean": 0.0,
           "std": null
         },
         "brier": {
           "n": 1,
-          "mean": 0.10392096718303608,
+          "mean": 0.1993188643826479,
           "std": null
         },
         "cached_call_fraction": {
           "n": 1,
-          "mean": 0.6746987951807228,
+          "mean": 0.9672131147540983,
           "std": null
         },
         "ece": {
           "n": 1,
-          "mean": 0.11821647923962147,
+          "mean": 0.21381045825672426,
           "std": null
         },
         "escalation_rate": {
           "n": 1,
-          "mean": 0.4444444444444444,
+          "mean": 0.3684210526315789,
           "std": null
         },
         "failure_rate": {
           "n": 1,
-          "mean": 0.47058823529411764,
-          "std": null
-        },
-        "flip_to_right_rate": {
-          "n": 1,
-          "mean": 0.0,
+          "mean": 0.05,
           "std": null
         },
         "flip_to_wrong_rate": {
@@ -679,52 +665,47 @@
         },
         "judge_failed": {
           "n": 1,
-          "mean": 1,
+          "mean": 14,
           "std": null
         },
         "judge_failure_rate": {
           "n": 1,
-          "mean": 0.058823529411764705,
+          "mean": 0.7,
           "std": null
         },
         "mean_calls": {
           "n": 1,
-          "mean": 6.222222222222222,
+          "mean": 6.2631578947368425,
           "std": null
         },
         "mean_latency_s": {
           "n": 1,
-          "mean": 1.3766666666666665,
+          "mean": 2.436842105263158,
           "std": null
         },
         "mean_list_len": {
           "n": 1,
-          "mean": 5.111111111111111,
-          "std": null
-        },
-        "mean_pairwise_error_kappa": {
-          "n": 1,
-          "mean": 0.8095238095238096,
+          "mean": 5.105263157894737,
           "std": null
         },
         "mean_tokens": {
           "n": 1,
-          "mean": 6894.333333333333,
+          "mean": 7954.9473684210525,
           "std": null
         },
         "mean_tool_calls": {
           "n": 1,
-          "mean": 6.117647058823529,
+          "mean": 11.25,
           "std": null
         },
         "n": {
           "n": 1,
-          "mean": 17,
+          "mean": 20,
           "std": null
         },
         "n_errors": {
           "n": 1,
-          "mean": 8,
+          "mean": 1,
           "std": null
         },
         "n_expected": {
@@ -734,17 +715,17 @@
         },
         "n_missing": {
           "n": 1,
-          "mean": 3,
+          "mean": 0,
           "std": null
         },
         "n_scored": {
           "n": 1,
-          "mean": 8,
+          "mean": 5,
           "std": null
         },
         "possible_acc": {
           "n": 1,
-          "mean": 0.4444444444444444,
+          "mean": 1.0,
           "std": null
         },
         "right_to_wrong": {
@@ -754,37 +735,32 @@
         },
         "sel_acc_80": {
           "n": 1,
-          "mean": 0.5,
-          "std": null
-        },
-        "tests_helpful_rate": {
-          "n": 1,
-          "mean": 0.5555555555555556,
+          "mean": 1.0,
           "std": null
         },
         "top1_acc": {
           "n": 1,
-          "mean": 0.375,
+          "mean": 1.0,
           "std": null
         },
         "top5_acc": {
           "n": 1,
-          "mean": 0.4444444444444444,
+          "mean": 1.0,
           "std": null
         },
         "total_calls_including_failures": {
           "n": 1,
-          "mean": 83,
+          "mean": 122,
           "std": null
         },
         "total_latency_s_including_failures": {
           "n": 1,
-          "mean": 340.87,
+          "mean": 46.3,
           "std": null
         },
         "total_tokens_including_failures": {
           "n": 1,
-          "mean": 99469,
+          "mean": 155141,
           "std": null
         },
         "wrong_to_right": {
@@ -798,24 +774,9 @@
       "n_trials": 1,
       "complete": false,
       "metrics": {
-        "aurc": {
-          "n": 1,
-          "mean": 1.0,
-          "std": null
-        },
-        "brier": {
-          "n": 1,
-          "mean": 0.11893675574296247,
-          "std": null
-        },
         "cached_call_fraction": {
           "n": 1,
-          "mean": 0.1111111111111111,
-          "std": null
-        },
-        "ece": {
-          "n": 1,
-          "mean": 0.3448720860594004,
+          "mean": 0.09722222222222222,
           "std": null
         },
         "escalation_rate": {
@@ -828,19 +789,14 @@
           "mean": 0.9,
           "std": null
         },
-        "flip_to_right_rate": {
-          "n": 1,
-          "mean": 0.0,
-          "std": null
-        },
         "judge_failed": {
           "n": 1,
-          "mean": 1,
+          "mean": 2,
           "std": null
         },
         "judge_failure_rate": {
           "n": 1,
-          "mean": 0.05,
+          "mean": 0.1,
           "std": null
         },
         "mean_calls": {
@@ -890,63 +846,28 @@
         },
         "n_scored": {
           "n": 1,
-          "mean": 1,
-          "std": null
-        },
-        "possible_acc": {
-          "n": 1,
-          "mean": 0.5,
-          "std": null
-        },
-        "right_to_wrong": {
-          "n": 1,
           "mean": 0,
-          "std": null
-        },
-        "sel_acc_80": {
-          "n": 1,
-          "mean": 0.0,
-          "std": null
-        },
-        "tests_helpful_rate": {
-          "n": 1,
-          "mean": 0.5,
-          "std": null
-        },
-        "top1_acc": {
-          "n": 1,
-          "mean": 0.0,
-          "std": null
-        },
-        "top5_acc": {
-          "n": 1,
-          "mean": 0.5,
           "std": null
         },
         "total_calls_including_failures": {
           "n": 1,
-          "mean": 63,
+          "mean": 72,
           "std": null
         },
         "total_latency_s_including_failures": {
           "n": 1,
-          "mean": 79.77,
+          "mean": 92.47,
           "std": null
         },
         "total_tokens_including_failures": {
           "n": 1,
-          "mean": 69423,
-          "std": null
-        },
-        "wrong_to_right": {
-          "n": 1,
-          "mean": 0,
+          "mean": 82173,
           "std": null
         }
       }
     },
     "veridx|initial": {
-      "n_trials": 1,
+      "n_trials": 3,
       "complete": false,
       "metrics": {
         "accepted_acc": {
@@ -956,37 +877,37 @@
         },
         "aurc": {
           "n": 1,
-          "mean": 0.24591836734693875,
+          "mean": 0.2082792207792208,
           "std": null
         },
         "brier": {
           "n": 1,
-          "mean": 0.2345830559017797,
+          "mean": 0.409484706108653,
           "std": null
         },
         "cached_call_fraction": {
-          "n": 1,
-          "mean": 0.20535714285714285,
-          "std": null
+          "n": 3,
+          "mean": 0.1111111111111111,
+          "std": 0.19245008972987523
         },
         "ece": {
           "n": 1,
-          "mean": 0.2520183885772324,
+          "mean": 0.4402722052784226,
           "std": null
         },
         "escalation_rate": {
           "n": 1,
-          "mean": 0.25,
+          "mean": 0.23529411764705882,
           "std": null
         },
         "failure_rate": {
-          "n": 1,
-          "mean": 0.6,
-          "std": null
+          "n": 3,
+          "mean": 0.7166666666666667,
+          "std": 0.4907477288111819
         },
         "flip_to_right_rate": {
           "n": 1,
-          "mean": 0.0,
+          "mean": 0.2,
           "std": null
         },
         "flip_to_wrong_rate": {
@@ -995,73 +916,73 @@
           "std": null
         },
         "judge_failed": {
-          "n": 1,
-          "mean": 1,
-          "std": null
+          "n": 3,
+          "mean": 1.6666666666666667,
+          "std": 2.8867513459481287
         },
         "judge_failure_rate": {
-          "n": 1,
-          "mean": 0.05,
-          "std": null
+          "n": 3,
+          "mean": 0.08333333333333333,
+          "std": 0.14433756729740643
         },
         "mean_calls": {
-          "n": 1,
-          "mean": 7.0,
-          "std": null
+          "n": 3,
+          "mean": 2.5490196078431375,
+          "std": 4.415031470273609
         },
         "mean_latency_s": {
-          "n": 1,
-          "mean": 59.60999999999999,
-          "std": null
+          "n": 3,
+          "mean": 16.88921568627451,
+          "std": 29.252979668616717
         },
         "mean_list_len": {
           "n": 1,
-          "mean": 5.125,
+          "mean": 5.0588235294117645,
           "std": null
         },
         "mean_pairwise_error_kappa": {
           "n": 1,
-          "mean": 0.7971014492753623,
+          "mean": 0.8757062146892656,
           "std": null
         },
         "mean_tokens": {
-          "n": 1,
-          "mean": 7777.625,
-          "std": null
+          "n": 3,
+          "mean": 3380.5882352941176,
+          "std": 5855.350582999023
         },
         "mean_tool_calls": {
-          "n": 1,
-          "mean": 5.15,
-          "std": null
+          "n": 3,
+          "mean": 4.133333333333334,
+          "std": 7.15914333795136
         },
         "n": {
-          "n": 1,
+          "n": 3,
           "mean": 20,
-          "std": null
+          "std": 0.0
         },
         "n_errors": {
-          "n": 1,
-          "mean": 12,
-          "std": null
+          "n": 3,
+          "mean": 14.333333333333334,
+          "std": 9.814954576223638
         },
         "n_expected": {
-          "n": 1,
+          "n": 3,
           "mean": 20,
-          "std": null
+          "std": 0.0
         },
         "n_missing": {
-          "n": 1,
+          "n": 3,
           "mean": 0,
-          "std": null
+          "std": 0.0
         },
         "n_scored": {
-          "n": 1,
-          "mean": 7,
-          "std": null
+          "n": 3,
+          "mean": 4,
+          "std": 6.928203230275509
         },
         "possible_acc": {
           "n": 1,
-          "mean": 0.5,
+          "mean": 0.6923076923076923,
           "std": null
         },
         "right_to_wrong": {
@@ -1071,42 +992,42 @@
         },
         "sel_acc_80": {
           "n": 1,
-          "mean": 0.5,
+          "mean": 0.6,
           "std": null
         },
         "tests_helpful_rate": {
           "n": 1,
-          "mean": 0.625,
+          "mean": 0.8888888888888888,
           "std": null
         },
         "top1_acc": {
           "n": 1,
-          "mean": 0.42857142857142855,
+          "mean": 0.6666666666666666,
           "std": null
         },
         "top5_acc": {
           "n": 1,
-          "mean": 0.5,
+          "mean": 0.6923076923076923,
           "std": null
         },
         "total_calls_including_failures": {
-          "n": 1,
-          "mean": 112,
-          "std": null
+          "n": 3,
+          "mean": 56.666666666666664,
+          "std": 86.03100216394863
         },
         "total_latency_s_including_failures": {
-          "n": 1,
-          "mean": 1947.6100000000001,
-          "std": null
+          "n": 3,
+          "mean": 313.44666666666666,
+          "std": 534.2366378612884
         },
         "total_tokens_including_failures": {
-          "n": 1,
-          "mean": 138160,
-          "std": null
+          "n": 3,
+          "mean": 71513.66666666667,
+          "std": 112752.1479898868
         },
         "wrong_to_right": {
           "n": 1,
-          "mean": 0,
+          "mean": 1,
           "std": null
         }
       }

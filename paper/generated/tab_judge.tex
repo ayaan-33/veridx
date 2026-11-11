@@ -1,0 +1,19 @@
+\begin{table}[t]
+\centering
+\footnotesize
+\caption{Reliability of the LLM judge (gemini/gemini-3.5-flash-lite).}
+\label{tab:judge}
+\begin{tabular}{lccc}
+\toprule
+\textbf{Comparison} & \textbf{Agreement} & \textbf{$\kappa$} & \textbf{n} \\
+\midrule
+Positive controls (should score 5) & 94\% & -- & 16 \\
+Negative controls (should not score 5) & -- & -- & 0 \\
+All controls & 94\% & 0.00 & 16 \\
+Judge vs. annotator 1 & 100\% & 1.00 & 39 \\
+Judge vs. annotator 2 & 100\% & 1.00 & 39 \\
+Annotator 1 vs. annotator 2 & 100\% & 1.00 & 39 \\
+Judge vs. consensus & 100\% & 1.00 & 39 \\
+\bottomrule
+\end{tabular}
+\end{table}

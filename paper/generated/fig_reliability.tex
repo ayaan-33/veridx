@@ -1,0 +1,12 @@
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}
+\begin{axis}[width=0.72\columnwidth,height=3.8cm,xmin=0,xmax=1,ymin=0,ymax=1,xlabel={Predicted confidence (bin centre)},ylabel={Observed accuracy},legend style={font=\scriptsize,at={(1.03,1)},anchor=north west}]
+\addplot[dashed,gray,domain=0:1] {x}; \addlegendentry{perfect}
+\addplot+[blue,mark=*] coordinates {(0.05,1.000) (0.25,1.000) (0.75,0.000) (0.95,0.667)}; \addlegendentry{calibrated}
+\addplot+[red,mark=*] coordinates {(0.65,1.000) (0.75,0.333) (0.85,1.000)}; \addlegendentry{raw}
+\end{axis}
+\end{tikzpicture}
+\caption{Reliability diagram of VeriDx confidence on the evaluation set (10 bins).}
+\label{fig:reliability}
+\end{figure}

@@ -30,5 +30,33 @@
   "n_expected": 20,
   "n_missing": 0,
   "complete": true
+ },
+ "veridx|initial": {
+  "n": 20,
+  "n_errors": 20,
+  "top1_acc": NaN,
+  "top1_ci": [
+   NaN,
+   NaN
+  ],
+  "top5_acc": NaN,
+  "possible_acc": NaN,
+  "n_scored": 0,
+  "mean_list_len": NaN,
+  "tests_helpful_rate": NaN,
+  "judge_failed": 0,
+  "mean_tokens": 0.0,
+  "mean_calls": 0.0,
+  "mean_latency_s": 0.0,
+  "failure_rate": 1.0,
+  "judge_failure_rate": 0.0,
+  "total_tokens_including_failures": 6065,
+  "total_calls_including_failures": 6,
+  "total_latency_s_including_failures": 5.0,
+  "mean_tool_calls": 0.0,
+  "cached_call_fraction": 0.0,
+  "n_expected": 20,
+  "n_missing": 0,
+  "complete": false
  }
 }

@@ -1,0 +1,10 @@
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}
+\begin{axis}[ybar,width=\columnwidth,height=4.6cm,ymin=0,ymax=100,ylabel={Top-1 (\%)},symbolic x coords={Full,No calib.,No claims,No loop},xtick=data,x tick label style={rotate=25,anchor=east,font=\scriptsize},nodes near coords,nodes near coords style={font=\tiny},bar width=10pt]
+\addplot coordinates {(Full,66.7) (No calib.,100.0) (No claims,100.0) (No loop,100.0)};
+\end{axis}
+\end{tikzpicture}
+\caption{Ablation: top-1 accuracy when one component is removed (trial 0; see Table~\ref{tab:ablation} for n).}
+\label{fig:ablation}
+\end{figure}

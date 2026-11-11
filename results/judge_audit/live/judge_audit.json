@@ -1,16 +1,16 @@
 {
  "controls": {
-  "n_positive": 23,
-  "n_negative": 12,
-  "n_failed": 0,
-  "positive_recall": 0.9565217391304348,
-  "negative_specificity": 1.0,
+  "n_positive": 16,
+  "n_negative": 0,
+  "n_failed": 23,
+  "positive_recall": 0.9375,
+  "negative_specificity": NaN,
   "agreement": {
-   "n": 35,
-   "agreement": 0.9714285714285714,
-   "kappa": 0.9378330373001776,
-   "both_correct": 22,
-   "both_wrong": 12,
+   "n": 16,
+   "agreement": 0.9375,
+   "kappa": 0.0,
+   "both_correct": 15,
+   "both_wrong": 0,
    "first_only_correct": 0,
    "second_only_correct": 1
   },
@@ -19,19 +19,43 @@
   ]
  },
  "human": {
-  "n_items": 47,
+  "n_items": 42,
   "sheet": "results/judge_audit/live/labels.csv",
   "judge_vs_label_ayaan": {
-   "n": 0
+   "n": 39,
+   "agreement": 1.0,
+   "kappa": 1.0,
+   "both_correct": 9,
+   "both_wrong": 30,
+   "first_only_correct": 0,
+   "second_only_correct": 0
   },
   "judge_vs_label_gri": {
-   "n": 0
+   "n": 39,
+   "agreement": 1.0,
+   "kappa": 1.0,
+   "both_correct": 9,
+   "both_wrong": 30,
+   "first_only_correct": 0,
+   "second_only_correct": 0
   },
   "annotator_vs_annotator": {
-   "n": 0
+   "n": 39,
+   "agreement": 1.0,
+   "kappa": 1.0,
+   "both_correct": 9,
+   "both_wrong": 30,
+   "first_only_correct": 0,
+   "second_only_correct": 0
   },
   "judge_vs_consensus": {
-   "n": 0
+   "n": 39,
+   "agreement": 1.0,
+   "kappa": 1.0,
+   "both_correct": 9,
+   "both_wrong": 30,
+   "first_only_correct": 0,
+   "second_only_correct": 0
   }
  }
 }

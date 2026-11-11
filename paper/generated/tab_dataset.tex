@@ -1,0 +1,18 @@
+\begin{table*}[t]
+\centering
+\footnotesize
+\setlength{\tabcolsep}{3pt}
+\caption{Dataset and fixed splits (MAC rare-disease set). Words = mean words per case text.}
+\label{tab:dataset}
+\begin{tabular}{lccccl}
+\toprule
+\textbf{Set} & \textbf{Cases} & \textbf{Categories} & \textbf{Words (first)} & \textbf{Words (follow-up)} & \textbf{Use} \\
+\midrule
+All cases & 302 & 33 & 333 & 425 & -- \\
+Dev split & 60 & 33 & 358 & 447 & prompt design, calibration \\
+Test split & 242 & 33 & 326 & 420 & held out \\
+Calibration subset & 15 & 15 & 380 & 469 & Platt fitting only \\
+Evaluation subset & 20 & 20 & 326 & 448 & E1--E6 (never tuned on) \\
+\bottomrule
+\end{tabular}
+\end{table*}

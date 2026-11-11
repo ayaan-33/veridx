@@ -1,0 +1,1175 @@
+{
+ "system": "veridx",
+ "case_id": 170,
+ "stage": "initial",
+ "gold": "Coronary arterial fistula",
+ "initial_prediction": "Coronary artery fistula",
+ "prediction": "Coronary artery fistula",
+ "top5": [
+  "Coronary artery fistula",
+  "Hypertrophic obstructive cardiomyopathy (post‑myectomy residual obstruction)",
+  "Orthostatic hypotension (autonomic dysfunction)",
+  "Non‑sustained ventricular tachycardia",
+  "Post‑myectomy syndrome"
+ ],
+ "differential_raw": [
+  "Hypertrophic obstructive cardiomyopathy (post‑myectomy residual obstruction)",
+  "Orthostatic hypotension (autonomic dysfunction)",
+  "Non‑sustained ventricular tachycardia",
+  "Post‑myectomy syndrome"
+ ],
+ "recommended_tests": [
+  "Cardiac magnetic resonance imaging with flow quantification",
+  "Invasive hemodynamic assessment with fistula occlusion test",
+  "Repeat exercise stress echocardiography with simultaneous blood pressure monitoring",
+  "Holter monitoring for arrhythmia burden"
+ ],
+ "confidence": 0.9984243617262338,
+ "decision": "ACCEPT",
+ "agent_predictions": {
+  "verifier_a": "Coronary artery fistula",
+  "verifier_b": "Coronary artery fistula",
+  "verifier_c": "Coronary artery fistula"
+ },
+ "usage": {
+  "calls": 6,
+  "prompt_tokens": 6959,
+  "completion_tokens": 1712,
+  "total_tokens": 8671,
+  "latency_s": 40.8,
+  "cached_calls": 1,
+  "tool_calls": 12
+ },
+ "latency_s": 40.8,
+ "error": null,
+ "detail": {
+  "raw_score": 0.8060606060606061,
+  "loops": 0,
+  "claims": [
+   {
+    "claim_id": 0,
+    "text": "The patient has a large calibre first septal perforator artery communicating directly with the LV cavity",
+    "kind": "finding"
+   },
+   {
+    "claim_id": 1,
+    "text": "The fistula was identified on CT coronary angiography",
+    "kind": "test_result"
+   },
+   {
+    "claim_id": 2,
+    "text": "The fistula was confirmed by invasive coronary angiography",
+    "kind": "test_result"
+   },
+   {
+    "claim_id": 3,
+    "text": "The patient has persistent LVOT obstruction after myectomy",
+    "kind": "finding"
+   },
+   {
+    "claim_id": 4,
+    "text": "The patient has a murmur due to LVOT obstruction",
+    "kind": "finding"
+   },
+   {
+    "claim_id": 5,
+    "text": "Orthostatic presyncope correlates with low standing blood pressure",
+    "kind": "finding"
+   },
+   {
+    "claim_id": 6,
+    "text": "Orthostatic presyncope improves with fludrocortisone",
+    "kind": "finding"
+   },
+   {
+    "claim_id": 7,
+    "text": "Adenosine perfusion showed no steal phenomenon",
+    "kind": "test_result"
+   },
+   {
+    "claim_id": 8,
+    "text": "Non‑sustained ventricular tachycardia is incidental and not linked to symptoms",
+    "kind": "finding"
+   },
+   {
+    "claim_id": 9,
+    "text": "CMR can quantify shunt volume and guide management",
+    "kind": "disease_knowledge"
+   },
+   {
+    "claim_id": 10,
+    "text": "Invasive testing can assess hemodynamic impact and feasibility of percutaneous closure",
+    "kind": "disease_knowledge"
+   }
+  ],
+  "claim_checks": [
+   {
+    "claim_id": 0,
+    "label": "SUPPORTED",
+    "evidence": "Computed tomography coronary angiography (CTCA) demonstrated a large calibre first septal perforating artery extending to the endocardial border of the LVOT, with probable communication with the LV cavity",
+    "source": "case"
+   },
+   {
+    "claim_id": 1,
+    "label": "SUPPORTED",
+    "evidence": "Computed tomography coronary angiography (CTCA) demonstrated a large calibre first septal perforating artery extending to the endocardial border of the LVOT, with probable communication with the LV cavity",
+    "source": "case"
+   },
+   {
+    "claim_id": 2,
+    "label": "SUPPORTED",
+    "evidence": "Invasive angiography confirmed a fistula between an unroofed first septal perforator and the LV cavity",
+    "source": "case"
+   },
+   {
+    "claim_id": 3,
+    "label": "CONTRADICTED",
+    "evidence": "Surgical myectomy reduced septal thickness and decreased the resting peak LVOT pressure gradient",
+    "source": "case"
+   },
+   {
+    "claim_id": 4,
+    "label": "NOT_FOUND",
+    "evidence": "There was a loud systolic murmur heard at the left sternal edge, radiating to the carotid arteries, with no significant augmentation with dynamic manoeuvres and no clinical signs of heart failure",
+    "source": "case"
+   },
+   {
+    "claim_id": 5,
+    "label": "SUPPORTED",
+    "evidence": "Heart rate was 63 b.p.m. and blood pressure 106/70 mmHg, with evidence of orthostatic hypotension (standing blood pressure 86/57 mmHg)",
+    "source": "case"
+   },
+   {
+    "claim_id": 6,
+    "label": "SUPPORTED",
+    "evidence": "Given the lack of symptom-rhythm correlation between ventricular tachycardia and presyncope, fludrocortisone was initiated for recurrent presyncope due to orthostatic hypotension, resulting in symptomatic improvement",
+    "source": "case"
+   },
+   {
+    "claim_id": 7,
+    "label": "SUPPORTED",
+    "evidence": "Adenosine myocardial perfusion scan demonstrated septal post-surgical wall motion changes and an ejection fraction (EF) of 59%, with no evidence of myocardial ischaemia to suggest a steal phenomenon",
+    "source": "case"
+   },
+   {
+    "claim_id": 8,
+    "label": "SUPPORTED",
+    "evidence": "Inpatient telemetry demonstrated incidental runs of asymptomatic non-sustained ventricular tachycardia",
+    "source": "case"
+   },
+   {
+    "claim_id": 9,
+    "label": "NOT_FOUND",
+    "evidence": "Left and right ventricular volumes and ejection fraction (EF 55%) were normal",
+    "source": "case"
+   },
+   {
+    "claim_id": 10,
+    "label": "SUPPORTED",
+    "evidence": "Invasive angiography confirmed a fistula between an unroofed first septal perforator and the LV cavity",
+    "source": "case"
+   }
+  ],
+  "claim_history": [
+   {
+    "diagnosis": "Coronary artery fistula",
+    "claims": [
+     {
+      "claim_id": 0,
+      "text": "The patient has a large calibre first septal perforator artery communicating directly with the LV cavity",
+      "kind": "finding"
+     },
+     {
+      "claim_id": 1,
+      "text": "The fistula was identified on CT coronary angiography",
+      "kind": "test_result"
+     },
+     {
+      "claim_id": 2,
+      "text": "The fistula was confirmed by invasive coronary angiography",
+      "kind": "test_result"
+     },
+     {
+      "claim_id": 3,
+      "text": "The patient has persistent LVOT obstruction after myectomy",
+      "kind": "finding"
+     },
+     {
+      "claim_id": 4,
+      "text": "The patient has a murmur due to LVOT obstruction",
+      "kind": "finding"
+     },
+     {
+      "claim_id": 5,
+      "text": "Orthostatic presyncope correlates with low standing blood pressure",
+      "kind": "finding"
+     },
+     {
+      "claim_id": 6,
+      "text": "Orthostatic presyncope improves with fludrocortisone",
+      "kind": "finding"
+     },
+     {
+      "claim_id": 7,
+      "text": "Adenosine perfusion showed no steal phenomenon",
+      "kind": "test_result"
+     },
+     {
+      "claim_id": 8,
+      "text": "Non‑sustained ventricular tachycardia is incidental and not linked to symptoms",
+      "kind": "finding"
+     },
+     {
+      "claim_id": 9,
+      "text": "CMR can quantify shunt volume and guide management",
+      "kind": "disease_knowledge"
+     },
+     {
+      "claim_id": 10,
+      "text": "Invasive testing can assess hemodynamic impact and feasibility of percutaneous closure",
+      "kind": "disease_knowledge"
+     }
+    ],
+    "checks": [
+     {
+      "claim_id": 0,
+      "label": "SUPPORTED",
+      "evidence": "Computed tomography coronary angiography (CTCA) demonstrated a large calibre first septal perforating artery extending to the endocardial border of the LVOT, with probable communication with the LV cavity",
+      "source": "case"
+     },
+     {
+      "claim_id": 1,
+      "label": "SUPPORTED",
+      "evidence": "Computed tomography coronary angiography (CTCA) demonstrated a large calibre first septal perforating artery extending to the endocardial border of the LVOT, with probable communication with the LV cavity",
+      "source": "case"
+     },
+     {
+      "claim_id": 2,
+      "label": "SUPPORTED",
+      "evidence": "Invasive angiography confirmed a fistula between an unroofed first septal perforator and the LV cavity",
+      "source": "case"
+     },
+     {
+      "claim_id": 3,
+      "label": "CONTRADICTED",
+      "evidence": "Surgical myectomy reduced septal thickness and decreased the resting peak LVOT pressure gradient",
+      "source": "case"
+     },
+     {
+      "claim_id": 4,
+      "label": "NOT_FOUND",
+      "evidence": "There was a loud systolic murmur heard at the left sternal edge, radiating to the carotid arteries, with no significant augmentation with dynamic manoeuvres and no clinical signs of heart failure",
+      "source": "case"
+     },
+     {
+      "claim_id": 5,
+      "label": "SUPPORTED",
+      "evidence": "Heart rate was 63 b.p.m. and blood pressure 106/70 mmHg, with evidence of orthostatic hypotension (standing blood pressure 86/57 mmHg)",
+      "source": "case"
+     },
+     {
+      "claim_id": 6,
+      "label": "SUPPORTED",
+      "evidence": "Given the lack of symptom-rhythm correlation between ventricular tachycardia and presyncope, fludrocortisone was initiated for recurrent presyncope due to orthostatic hypotension, resulting in symptomatic improvement",
+      "source": "case"
+     },
+     {
+      "claim_id": 7,
+      "label": "SUPPORTED",
+      "evidence": "Adenosine myocardial perfusion scan demonstrated septal post-surgical wall motion changes and an ejection fraction (EF) of 59%, with no evidence of myocardial ischaemia to suggest a steal phenomenon",
+      "source": "case"
+     },
+     {
+      "claim_id": 8,
+      "label": "SUPPORTED",
+      "evidence": "Inpatient telemetry demonstrated incidental runs of asymptomatic non-sustained ventricular tachycardia",
+      "source": "case"
+     },
+     {
+      "claim_id": 9,
+      "label": "NOT_FOUND",
+      "evidence": "Left and right ventricular volumes and ejection fraction (EF 55%) were normal",
+      "source": "case"
+     },
+     {
+      "claim_id": 10,
+      "label": "SUPPORTED",
+      "evidence": "Invasive angiography confirmed a fistula between an unroofed first septal perforator and the LV cavity",
+      "source": "case"
+     }
+    ]
+   }
+  ],
+  "proposer_model": "groq/openai/gpt-oss-120b",
+  "verdict_history": [
+   [
+    {
+     "verifier": "verifier_a",
+     "model": "groq/qwen/qwen3.8-27b",
+     "verdict": "SUPPORT",
+     "confidence": 0.95,
+     "alternative_diagnosis": null,
+     "reason": "Invasive angiography explicitly confirmed a fistula between an unroofed first septal perforator and the LV cavity. This anatomical finding is the specific diagnosis for the coronary anomaly identified."
+    },
+    {
+     "verifier": "verifier_b",
+     "model": "gemini/gemini-3.5-flash-lite",
+     "verdict": "SUPPORT",
+     "confidence": 0.95,
+     "alternative_diagnosis": null,
+     "reason": "Invasive angiography and CTCA confirmed a coronary-cameral fistula between an unroofed first septal perforating artery and the left ventricular cavity following septal myectomy."
+    },
+    {
+     "verifier": "verifier_c",
+     "model": "groq/openai/gpt-oss-safeguard-20b",
+     "verdict": "SUPPORT",
+     "confidence": 0.8,
+     "alternative_diagnosis": null,
+     "reason": "Imaging confirms a fistula between a septal perforator and the LV, matching the described shunt and explaining the abnormal flow; other findings do not negate this diagnosis."
+    }
+   ]
+  ],
+  "proposals": [
+   {
+    "most_likely_diagnosis": "Coronary artery fistula",
+    "differential": [
+     "Hypertrophic obstructive cardiomyopathy (post‑myectomy residual obstruction)",
+     "Orthostatic hypotension (autonomic dysfunction)",
+     "Non‑sustained ventricular tachycardia",
+     "Post‑myectomy syndrome"
+    ],
+    "recommended_tests": [
+     "Cardiac magnetic resonance imaging with flow quantification",
+     "Invasive hemodynamic assessment with fistula occlusion test",
+     "Repeat exercise stress echocardiography with simultaneous blood pressure monitoring",
+     "Holter monitoring for arrhythmia burden"
+    ],
+    "rationale": "The patient has a large calibre first septal perforator artery communicating directly with the LV cavity, consistent with a coronary artery fistula. The fistula was identified on CTCA and confirmed by invasive angiography. Persistent LVOT obstruction after myectomy explains the murmur but does not account for the new shunt. Orthostatic presyncope correlates with low standing blood pressure and improves with fludrocortisone, suggesting volume‑related symptoms rather than ischemia. Adenosine perfusion showed no steal phenomenon, supporting that the fistula is not causing ischemia. Non‑sustained VT is incidental and not linked to symptoms. Imaging (CMR) can quantify shunt volume and guide management, while invasive testing can assess hemodynamic impact and feasibility of percutaneous closure."
+   }
+  ],
+  "tool_calls": [
+   {
+    "agent": "evidence_checker",
+    "tool": "orphadata_lookup",
+    "args": {
+     "name": "Coronary artery fistula"
+    },
+    "result": {
+     "found": false
+    },
+    "executed": true,
+    "found": false
+   },
+   {
+    "agent": "evidence_checker",
+    "tool": "case_search",
+    "args": {
+     "query": "The patient has a large calibre first septal perforator artery communicating directly with the LV cavity",
+     "case_text": "Basic Information: 57-year-old male renal transplant recipient.\nClinical Presentation: The patient was admitted for evaluation of recurrent presyncope. Despite appropriate resting bradycardia, pre-myectomy resting echocardiogram demonstrated severe dynamic left ventricular outflow tract (LVOT) obstruction and significant mitral valve systolic anterior motion resulting in moderate-to-severe mitral regurgitation. One year earlier, the patient had undergone surgical myectomy for hypertrophic obstructive cardiomyopathy (HOCM) with persistent class II–III dyspnoea, and presyncope on medical therapy. Surgical myectomy reduced septal thickness and decreased the resting peak LVOT pressure gradient. Six months after surgery, the patient reported progressive exertional dyspnoea and orthostatic presyncope. A new left bundle branch block was noted. Given the known residual post-surgical LVOT gradient and occasional postural hypotension, repeat resting and stress echocardiography was arranged. Exercise stress echocardiogram did not induce ischaemia, arrhythmia, or a significant LVOT gradient, but an apparent shunt across the ventricular septum was noted. Computed tomography coronary angiography (CTCA) demonstrated a large calibre first septal perforating artery extending to the endocardial border of the LVOT, with probable communication with the LV cavity, and a ventricular septal defect was excluded. Invasive angiography confirmed a fistula between an unroofed first septal perforator and the LV cavity. Adenosine myocardial perfusion scan demonstrated septal post-surgical wall motion changes and an ejection fraction (EF) of 59%, with no evidence of myocardial ischaemia to suggest a steal phenomenon. Inpatient telemetry demonstrated incidental runs of asymptomatic non-sustained ventricular tachycardia. Given the lack of symptom-rhythm correlation between ventricular tachycardia and presyncope, fludrocortisone was initiated for recurrent presyncope due to orthostatic hypotension, resulting in symptomatic improvement.\nPhysical Examination: Heart rate was 63 b.p.m. and blood pressure 106/70 mmHg, with evidence of orthostatic hypotension (standing blood pressure 86/57 mmHg). There was a loud systolic murmur heard at the left sternal edge, radiating to the carotid arteries, with no significant augmentation with dynamic manoeuvres and no clinical signs of heart failure.\nPast Medical History: History of surgical myectomy for HOCM, renal transplant for end-stage renal failure secondary to reflux nephropathy, hypertension, and dyslipidaemia.\nInitial Test Results: Pre-myectomy resting echocardiogram demonstrated severe dynamic left ventricular outflow tract (LVOT) obstruction (85 mmHg at rest and 140 mmHg on Valsalva) associated with increased septal thickness (18 mm) and significant mitral valve systolic anterior motion resulting in moderate-to-severe mitral regurgitation. Left and right ventricular volumes and ejection fraction (EF 55%) were normal. Pre-myectomy exercise stress echocardiography was electrically and symptomatically negative for inducible ischaemia, but showed evidence of severe dynamic intracavity obstruction post-exercise and moderate-severe dynamic mitral regurgitation. Coronary angiography revealed a right-dominant coronary system with type II left anterior descending artery and non-obstructive coronary artery disease. Post-surgical resting echocardiography demonstrated a significant reduction in LVOT gradient (now 5 mmHg).",
+     "k": 3
+    },
+    "result": [
+     {
+      "sentence": "Computed tomography coronary angiography (CTCA) demonstrated a large calibre first septal perforating artery extending to the endocardial border of the LVOT, with probable communication with the LV cavity, and a ventricular septal defect was excluded.",
+      "score": 13.433,
+      "section": "Clinical Presentation"
+     },
+     {
+      "sentence": "Invasive angiography confirmed a fistula between an unroofed first septal perforator and the LV cavity.",
+      "score": 12.482,
+      "section": "Clinical Presentation"
+     },
+     {
+      "sentence": "Coronary angiography revealed a right-dominant coronary system with type II left anterior descending artery and non-obstructive coronary artery disease.",
+      "score": 3.005,
+      "section": "Initial Test Results"
+     }
+    ],
+    "executed": true,
+    "found": true
+   },
+   {
+    "agent": "evidence_checker",
+    "tool": "case_search",
+    "args": {
+     "query": "The fistula was identified on CT coronary angiography",
+     "case_text": "Basic Information: 57-year-old male renal transplant recipient.\nClinical Presentation: The patient was admitted for evaluation of recurrent presyncope. Despite appropriate resting bradycardia, pre-myectomy resting echocardiogram demonstrated severe dynamic left ventricular outflow tract (LVOT) obstruction and significant mitral valve systolic anterior motion resulting in moderate-to-severe mitral regurgitation. One year earlier, the patient had undergone surgical myectomy for hypertrophic obstructive cardiomyopathy (HOCM) with persistent class II–III dyspnoea, and presyncope on medical therapy. Surgical myectomy reduced septal thickness and decreased the resting peak LVOT pressure gradient. Six months after surgery, the patient reported progressive exertional dyspnoea and orthostatic presyncope. A new left bundle branch block was noted. Given the known residual post-surgical LVOT gradient and occasional postural hypotension, repeat resting and stress echocardiography was arranged. Exercise stress echocardiogram did not induce ischaemia, arrhythmia, or a significant LVOT gradient, but an apparent shunt across the ventricular septum was noted. Computed tomography coronary angiography (CTCA) demonstrated a large calibre first septal perforating artery extending to the endocardial border of the LVOT, with probable communication with the LV cavity, and a ventricular septal defect was excluded. Invasive angiography confirmed a fistula between an unroofed first septal perforator and the LV cavity. Adenosine myocardial perfusion scan demonstrated septal post-surgical wall motion changes and an ejection fraction (EF) of 59%, with no evidence of myocardial ischaemia to suggest a steal phenomenon. Inpatient telemetry demonstrated incidental runs of asymptomatic non-sustained ventricular tachycardia. Given the lack of symptom-rhythm correlation between ventricular tachycardia and presyncope, fludrocortisone was initiated for recurrent presyncope due to orthostatic hypotension, resulting in symptomatic improvement.\nPhysical Examination: Heart rate was 63 b.p.m. and blood pressure 106/70 mmHg, with evidence of orthostatic hypotension (standing blood pressure 86/57 mmHg). There was a loud systolic murmur heard at the left sternal edge, radiating to the carotid arteries, with no significant augmentation with dynamic manoeuvres and no clinical signs of heart failure.\nPast Medical History: History of surgical myectomy for HOCM, renal transplant for end-stage renal failure secondary to reflux nephropathy, hypertension, and dyslipidaemia.\nInitial Test Results: Pre-myectomy resting echocardiogram demonstrated severe dynamic left ventricular outflow tract (LVOT) obstruction (85 mmHg at rest and 140 mmHg on Valsalva) associated with increased septal thickness (18 mm) and significant mitral valve systolic anterior motion resulting in moderate-to-severe mitral regurgitation. Left and right ventricular volumes and ejection fraction (EF 55%) were normal. Pre-myectomy exercise stress echocardiography was electrically and symptomatically negative for inducible ischaemia, but showed evidence of severe dynamic intracavity obstruction post-exercise and moderate-severe dynamic mitral regurgitation. Coronary angiography revealed a right-dominant coronary system with type II left anterior descending artery and non-obstructive coronary artery disease. Post-surgical resting echocardiography demonstrated a significant reduction in LVOT gradient (now 5 mmHg).",
+     "k": 3
+    },
+    "result": [
+     {
+      "sentence": "Invasive angiography confirmed a fistula between an unroofed first septal perforator and the LV cavity.",
+      "score": 5.322,
+      "section": "Clinical Presentation"
+     },
+     {
+      "sentence": "Coronary angiography revealed a right-dominant coronary system with type II left anterior descending artery and non-obstructive coronary artery disease.",
+      "score": 5.291,
+      "section": "Initial Test Results"
+     },
+     {
+      "sentence": "Computed tomography coronary angiography (CTCA) demonstrated a large calibre first septal perforating artery extending to the endocardial border of the LVOT, with probable communication with the LV cavity, and a ventricular septal defect was excluded.",
+      "score": 3.345,
+      "section": "Clinical Presentation"
+     }
+    ],
+    "executed": true,
+    "found": true
+   },
+   {
+    "agent": "evidence_checker",
+    "tool": "case_search",
+    "args": {
+     "query": "The fistula was confirmed by invasive coronary angiography",
+     "case_text": "Basic Information: 57-year-old male renal transplant recipient.\nClinical Presentation: The patient was admitted for evaluation of recurrent presyncope. Despite appropriate resting bradycardia, pre-myectomy resting echocardiogram demonstrated severe dynamic left ventricular outflow tract (LVOT) obstruction and significant mitral valve systolic anterior motion resulting in moderate-to-severe mitral regurgitation. One year earlier, the patient had undergone surgical myectomy for hypertrophic obstructive cardiomyopathy (HOCM) with persistent class II–III dyspnoea, and presyncope on medical therapy. Surgical myectomy reduced septal thickness and decreased the resting peak LVOT pressure gradient. Six months after surgery, the patient reported progressive exertional dyspnoea and orthostatic presyncope. A new left bundle branch block was noted. Given the known residual post-surgical LVOT gradient and occasional postural hypotension, repeat resting and stress echocardiography was arranged. Exercise stress echocardiogram did not induce ischaemia, arrhythmia, or a significant LVOT gradient, but an apparent shunt across the ventricular septum was noted. Computed tomography coronary angiography (CTCA) demonstrated a large calibre first septal perforating artery extending to the endocardial border of the LVOT, with probable communication with the LV cavity, and a ventricular septal defect was excluded. Invasive angiography confirmed a fistula between an unroofed first septal perforator and the LV cavity. Adenosine myocardial perfusion scan demonstrated septal post-surgical wall motion changes and an ejection fraction (EF) of 59%, with no evidence of myocardial ischaemia to suggest a steal phenomenon. Inpatient telemetry demonstrated incidental runs of asymptomatic non-sustained ventricular tachycardia. Given the lack of symptom-rhythm correlation between ventricular tachycardia and presyncope, fludrocortisone was initiated for recurrent presyncope due to orthostatic hypotension, resulting in symptomatic improvement.\nPhysical Examination: Heart rate was 63 b.p.m. and blood pressure 106/70 mmHg, with evidence of orthostatic hypotension (standing blood pressure 86/57 mmHg). There was a loud systolic murmur heard at the left sternal edge, radiating to the carotid arteries, with no significant augmentation with dynamic manoeuvres and no clinical signs of heart failure.\nPast Medical History: History of surgical myectomy for HOCM, renal transplant for end-stage renal failure secondary to reflux nephropathy, hypertension, and dyslipidaemia.\nInitial Test Results: Pre-myectomy resting echocardiogram demonstrated severe dynamic left ventricular outflow tract (LVOT) obstruction (85 mmHg at rest and 140 mmHg on Valsalva) associated with increased septal thickness (18 mm) and significant mitral valve systolic anterior motion resulting in moderate-to-severe mitral regurgitation. Left and right ventricular volumes and ejection fraction (EF 55%) were normal. Pre-myectomy exercise stress echocardiography was electrically and symptomatically negative for inducible ischaemia, but showed evidence of severe dynamic intracavity obstruction post-exercise and moderate-severe dynamic mitral regurgitation. Coronary angiography revealed a right-dominant coronary system with type II left anterior descending artery and non-obstructive coronary artery disease. Post-surgical resting echocardiography demonstrated a significant reduction in LVOT gradient (now 5 mmHg).",
+     "k": 3
+    },
+    "result": [
+     {
+      "sentence": "Invasive angiography confirmed a fistula between an unroofed first septal perforator and the LV cavity.",
+      "score": 11.622,
+      "section": "Clinical Presentation"
+     },
+     {
+      "sentence": "Coronary angiography revealed a right-dominant coronary system with type II left anterior descending artery and non-obstructive coronary artery disease.",
+      "score": 5.291,
+      "section": "Initial Test Results"
+     },
+     {
+      "sentence": "Computed tomography coronary angiography (CTCA) demonstrated a large calibre first septal perforating artery extending to the endocardial border of the LVOT, with probable communication with the LV cavity, and a ventricular septal defect was excluded.",
+      "score": 3.345,
+      "section": "Clinical Presentation"
+     }
+    ],
+    "executed": true,
+    "found": true
+   },
+   {
+    "agent": "evidence_checker",
+    "tool": "case_search",
+    "args": {
+     "query": "The patient has persistent LVOT obstruction after myectomy",
+     "case_text": "Basic Information: 57-year-old male renal transplant recipient.\nClinical Presentation: The patient was admitted for evaluation of recurrent presyncope. Despite appropriate resting bradycardia, pre-myectomy resting echocardiogram demonstrated severe dynamic left ventricular outflow tract (LVOT) obstruction and significant mitral valve systolic anterior motion resulting in moderate-to-severe mitral regurgitation. One year earlier, the patient had undergone surgical myectomy for hypertrophic obstructive cardiomyopathy (HOCM) with persistent class II–III dyspnoea, and presyncope on medical therapy. Surgical myectomy reduced septal thickness and decreased the resting peak LVOT pressure gradient. Six months after surgery, the patient reported progressive exertional dyspnoea and orthostatic presyncope. A new left bundle branch block was noted. Given the known residual post-surgical LVOT gradient and occasional postural hypotension, repeat resting and stress echocardiography was arranged. Exercise stress echocardiogram did not induce ischaemia, arrhythmia, or a significant LVOT gradient, but an apparent shunt across the ventricular septum was noted. Computed tomography coronary angiography (CTCA) demonstrated a large calibre first septal perforating artery extending to the endocardial border of the LVOT, with probable communication with the LV cavity, and a ventricular septal defect was excluded. Invasive angiography confirmed a fistula between an unroofed first septal perforator and the LV cavity. Adenosine myocardial perfusion scan demonstrated septal post-surgical wall motion changes and an ejection fraction (EF) of 59%, with no evidence of myocardial ischaemia to suggest a steal phenomenon. Inpatient telemetry demonstrated incidental runs of asymptomatic non-sustained ventricular tachycardia. Given the lack of symptom-rhythm correlation between ventricular tachycardia and presyncope, fludrocortisone was initiated for recurrent presyncope due to orthostatic hypotension, resulting in symptomatic improvement.\nPhysical Examination: Heart rate was 63 b.p.m. and blood pressure 106/70 mmHg, with evidence of orthostatic hypotension (standing blood pressure 86/57 mmHg). There was a loud systolic murmur heard at the left sternal edge, radiating to the carotid arteries, with no significant augmentation with dynamic manoeuvres and no clinical signs of heart failure.\nPast Medical History: History of surgical myectomy for HOCM, renal transplant for end-stage renal failure secondary to reflux nephropathy, hypertension, and dyslipidaemia.\nInitial Test Results: Pre-myectomy resting echocardiogram demonstrated severe dynamic left ventricular outflow tract (LVOT) obstruction (85 mmHg at rest and 140 mmHg on Valsalva) associated with increased septal thickness (18 mm) and significant mitral valve systolic anterior motion resulting in moderate-to-severe mitral regurgitation. Left and right ventricular volumes and ejection fraction (EF 55%) were normal. Pre-myectomy exercise stress echocardiography was electrically and symptomatically negative for inducible ischaemia, but showed evidence of severe dynamic intracavity obstruction post-exercise and moderate-severe dynamic mitral regurgitation. Coronary angiography revealed a right-dominant coronary system with type II left anterior descending artery and non-obstructive coronary artery disease. Post-surgical resting echocardiography demonstrated a significant reduction in LVOT gradient (now 5 mmHg).",
+     "k": 3
+    },
+    "result": [
+     {
+      "sentence": "One year earlier, the patient had undergone surgical myectomy for hypertrophic obstructive cardiomyopathy (HOCM) with persistent class II–III dyspnoea, and presyncope on medical therapy.",
+      "score": 3.766,
+      "section": "Clinical Presentation"
+     },
+     {
+      "sentence": "Despite appropriate resting bradycardia, pre-myectomy resting echocardiogram demonstrated severe dynamic left ventricular outflow tract (LVOT) obstruction and significant mitral valve systolic anterior motion resulting in moderate-to-severe mitral regurgitation.",
+      "score": 3.192,
+      "section": "Clinical Presentation"
+     },
+     {
+      "sentence": "Surgical myectomy reduced septal thickness and decreased the resting peak LVOT pressure gradient.",
+      "score": 2.751,
+      "section": "Clinical Presentation"
+     }
+    ],
+    "executed": true,
+    "found": true
+   },
+   {
+    "agent": "evidence_checker",
+    "tool": "case_search",
+    "args": {
+     "query": "The patient has a murmur due to LVOT obstruction",
+     "case_text": "Basic Information: 57-year-old male renal transplant recipient.\nClinical Presentation: The patient was admitted for evaluation of recurrent presyncope. Despite appropriate resting bradycardia, pre-myectomy resting echocardiogram demonstrated severe dynamic left ventricular outflow tract (LVOT) obstruction and significant mitral valve systolic anterior motion resulting in moderate-to-severe mitral regurgitation. One year earlier, the patient had undergone surgical myectomy for hypertrophic obstructive cardiomyopathy (HOCM) with persistent class II–III dyspnoea, and presyncope on medical therapy. Surgical myectomy reduced septal thickness and decreased the resting peak LVOT pressure gradient. Six months after surgery, the patient reported progressive exertional dyspnoea and orthostatic presyncope. A new left bundle branch block was noted. Given the known residual post-surgical LVOT gradient and occasional postural hypotension, repeat resting and stress echocardiography was arranged. Exercise stress echocardiogram did not induce ischaemia, arrhythmia, or a significant LVOT gradient, but an apparent shunt across the ventricular septum was noted. Computed tomography coronary angiography (CTCA) demonstrated a large calibre first septal perforating artery extending to the endocardial border of the LVOT, with probable communication with the LV cavity, and a ventricular septal defect was excluded. Invasive angiography confirmed a fistula between an unroofed first septal perforator and the LV cavity. Adenosine myocardial perfusion scan demonstrated septal post-surgical wall motion changes and an ejection fraction (EF) of 59%, with no evidence of myocardial ischaemia to suggest a steal phenomenon. Inpatient telemetry demonstrated incidental runs of asymptomatic non-sustained ventricular tachycardia. Given the lack of symptom-rhythm correlation between ventricular tachycardia and presyncope, fludrocortisone was initiated for recurrent presyncope due to orthostatic hypotension, resulting in symptomatic improvement.\nPhysical Examination: Heart rate was 63 b.p.m. and blood pressure 106/70 mmHg, with evidence of orthostatic hypotension (standing blood pressure 86/57 mmHg). There was a loud systolic murmur heard at the left sternal edge, radiating to the carotid arteries, with no significant augmentation with dynamic manoeuvres and no clinical signs of heart failure.\nPast Medical History: History of surgical myectomy for HOCM, renal transplant for end-stage renal failure secondary to reflux nephropathy, hypertension, and dyslipidaemia.\nInitial Test Results: Pre-myectomy resting echocardiogram demonstrated severe dynamic left ventricular outflow tract (LVOT) obstruction (85 mmHg at rest and 140 mmHg on Valsalva) associated with increased septal thickness (18 mm) and significant mitral valve systolic anterior motion resulting in moderate-to-severe mitral regurgitation. Left and right ventricular volumes and ejection fraction (EF 55%) were normal. Pre-myectomy exercise stress echocardiography was electrically and symptomatically negative for inducible ischaemia, but showed evidence of severe dynamic intracavity obstruction post-exercise and moderate-severe dynamic mitral regurgitation. Coronary angiography revealed a right-dominant coronary system with type II left anterior descending artery and non-obstructive coronary artery disease. Post-surgical resting echocardiography demonstrated a significant reduction in LVOT gradient (now 5 mmHg).",
+     "k": 3
+    },
+    "result": [
+     {
+      "sentence": "There was a loud systolic murmur heard at the left sternal edge, radiating to the carotid arteries, with no significant augmentation with dynamic manoeuvres and no clinical signs of heart failure.",
+      "score": 2.575,
+      "section": "Physical Examination"
+     },
+     {
+      "sentence": "Given the lack of symptom-rhythm correlation between ventricular tachycardia and presyncope, fludrocortisone was initiated for recurrent presyncope due to orthostatic hypotension, resulting in symptomatic improvement.",
+      "score": 2.509,
+      "section": "Clinical Presentation"
+     },
+     {
+      "sentence": "Despite appropriate resting bradycardia, pre-myectomy resting echocardiogram demonstrated severe dynamic left ventricular outflow tract (LVOT) obstruction and significant mitral valve systolic anterior motion resulting in moderate-to-severe mitral regurgitation.",
+      "score": 2.246,
+      "section": "Clinical Presentation"
+     }
+    ],
+    "executed": true,
+    "found": true
+   },
+   {
+    "agent": "evidence_checker",
+    "tool": "case_search",
+    "args": {
+     "query": "Orthostatic presyncope correlates with low standing blood pressure",
+     "case_text": "Basic Information: 57-year-old male renal transplant recipient.\nClinical Presentation: The patient was admitted for evaluation of recurrent presyncope. Despite appropriate resting bradycardia, pre-myectomy resting echocardiogram demonstrated severe dynamic left ventricular outflow tract (LVOT) obstruction and significant mitral valve systolic anterior motion resulting in moderate-to-severe mitral regurgitation. One year earlier, the patient had undergone surgical myectomy for hypertrophic obstructive cardiomyopathy (HOCM) with persistent class II–III dyspnoea, and presyncope on medical therapy. Surgical myectomy reduced septal thickness and decreased the resting peak LVOT pressure gradient. Six months after surgery, the patient reported progressive exertional dyspnoea and orthostatic presyncope. A new left bundle branch block was noted. Given the known residual post-surgical LVOT gradient and occasional postural hypotension, repeat resting and stress echocardiography was arranged. Exercise stress echocardiogram did not induce ischaemia, arrhythmia, or a significant LVOT gradient, but an apparent shunt across the ventricular septum was noted. Computed tomography coronary angiography (CTCA) demonstrated a large calibre first septal perforating artery extending to the endocardial border of the LVOT, with probable communication with the LV cavity, and a ventricular septal defect was excluded. Invasive angiography confirmed a fistula between an unroofed first septal perforator and the LV cavity. Adenosine myocardial perfusion scan demonstrated septal post-surgical wall motion changes and an ejection fraction (EF) of 59%, with no evidence of myocardial ischaemia to suggest a steal phenomenon. Inpatient telemetry demonstrated incidental runs of asymptomatic non-sustained ventricular tachycardia. Given the lack of symptom-rhythm correlation between ventricular tachycardia and presyncope, fludrocortisone was initiated for recurrent presyncope due to orthostatic hypotension, resulting in symptomatic improvement.\nPhysical Examination: Heart rate was 63 b.p.m. and blood pressure 106/70 mmHg, with evidence of orthostatic hypotension (standing blood pressure 86/57 mmHg). There was a loud systolic murmur heard at the left sternal edge, radiating to the carotid arteries, with no significant augmentation with dynamic manoeuvres and no clinical signs of heart failure.\nPast Medical History: History of surgical myectomy for HOCM, renal transplant for end-stage renal failure secondary to reflux nephropathy, hypertension, and dyslipidaemia.\nInitial Test Results: Pre-myectomy resting echocardiogram demonstrated severe dynamic left ventricular outflow tract (LVOT) obstruction (85 mmHg at rest and 140 mmHg on Valsalva) associated with increased septal thickness (18 mm) and significant mitral valve systolic anterior motion resulting in moderate-to-severe mitral regurgitation. Left and right ventricular volumes and ejection fraction (EF 55%) were normal. Pre-myectomy exercise stress echocardiography was electrically and symptomatically negative for inducible ischaemia, but showed evidence of severe dynamic intracavity obstruction post-exercise and moderate-severe dynamic mitral regurgitation. Coronary angiography revealed a right-dominant coronary system with type II left anterior descending artery and non-obstructive coronary artery disease. Post-surgical resting echocardiography demonstrated a significant reduction in LVOT gradient (now 5 mmHg).",
+     "k": 3
+    },
+    "result": [
+     {
+      "sentence": "Heart rate was 63 b.p.m. and blood pressure 106/70 mmHg, with evidence of orthostatic hypotension (standing blood pressure 86/57 mmHg).",
+      "score": 11.296,
+      "section": "Physical Examination"
+     },
+     {
+      "sentence": "Six months after surgery, the patient reported progressive exertional dyspnoea and orthostatic presyncope.",
+      "score": 4.331,
+      "section": "Clinical Presentation"
+     },
+     {
+      "sentence": "Given the lack of symptom-rhythm correlation between ventricular tachycardia and presyncope, fludrocortisone was initiated for recurrent presyncope due to orthostatic hypotension, resulting in symptomatic improvement.",
+      "score": 3.899,
+      "section": "Clinical Presentation"
+     }
+    ],
+    "executed": true,
+    "found": true
+   },
+   {
+    "agent": "evidence_checker",
+    "tool": "case_search",
+    "args": {
+     "query": "Orthostatic presyncope improves with fludrocortisone",
+     "case_text": "Basic Information: 57-year-old male renal transplant recipient.\nClinical Presentation: The patient was admitted for evaluation of recurrent presyncope. Despite appropriate resting bradycardia, pre-myectomy resting echocardiogram demonstrated severe dynamic left ventricular outflow tract (LVOT) obstruction and significant mitral valve systolic anterior motion resulting in moderate-to-severe mitral regurgitation. One year earlier, the patient had undergone surgical myectomy for hypertrophic obstructive cardiomyopathy (HOCM) with persistent class II–III dyspnoea, and presyncope on medical therapy. Surgical myectomy reduced septal thickness and decreased the resting peak LVOT pressure gradient. Six months after surgery, the patient reported progressive exertional dyspnoea and orthostatic presyncope. A new left bundle branch block was noted. Given the known residual post-surgical LVOT gradient and occasional postural hypotension, repeat resting and stress echocardiography was arranged. Exercise stress echocardiogram did not induce ischaemia, arrhythmia, or a significant LVOT gradient, but an apparent shunt across the ventricular septum was noted. Computed tomography coronary angiography (CTCA) demonstrated a large calibre first septal perforating artery extending to the endocardial border of the LVOT, with probable communication with the LV cavity, and a ventricular septal defect was excluded. Invasive angiography confirmed a fistula between an unroofed first septal perforator and the LV cavity. Adenosine myocardial perfusion scan demonstrated septal post-surgical wall motion changes and an ejection fraction (EF) of 59%, with no evidence of myocardial ischaemia to suggest a steal phenomenon. Inpatient telemetry demonstrated incidental runs of asymptomatic non-sustained ventricular tachycardia. Given the lack of symptom-rhythm correlation between ventricular tachycardia and presyncope, fludrocortisone was initiated for recurrent presyncope due to orthostatic hypotension, resulting in symptomatic improvement.\nPhysical Examination: Heart rate was 63 b.p.m. and blood pressure 106/70 mmHg, with evidence of orthostatic hypotension (standing blood pressure 86/57 mmHg). There was a loud systolic murmur heard at the left sternal edge, radiating to the carotid arteries, with no significant augmentation with dynamic manoeuvres and no clinical signs of heart failure.\nPast Medical History: History of surgical myectomy for HOCM, renal transplant for end-stage renal failure secondary to reflux nephropathy, hypertension, and dyslipidaemia.\nInitial Test Results: Pre-myectomy resting echocardiogram demonstrated severe dynamic left ventricular outflow tract (LVOT) obstruction (85 mmHg at rest and 140 mmHg on Valsalva) associated with increased septal thickness (18 mm) and significant mitral valve systolic anterior motion resulting in moderate-to-severe mitral regurgitation. Left and right ventricular volumes and ejection fraction (EF 55%) were normal. Pre-myectomy exercise stress echocardiography was electrically and symptomatically negative for inducible ischaemia, but showed evidence of severe dynamic intracavity obstruction post-exercise and moderate-severe dynamic mitral regurgitation. Coronary angiography revealed a right-dominant coronary system with type II left anterior descending artery and non-obstructive coronary artery disease. Post-surgical resting echocardiography demonstrated a significant reduction in LVOT gradient (now 5 mmHg).",
+     "k": 3
+    },
+    "result": [
+     {
+      "sentence": "Given the lack of symptom-rhythm correlation between ventricular tachycardia and presyncope, fludrocortisone was initiated for recurrent presyncope due to orthostatic hypotension, resulting in symptomatic improvement.",
+      "score": 6.408,
+      "section": "Clinical Presentation"
+     },
+     {
+      "sentence": "Six months after surgery, the patient reported progressive exertional dyspnoea and orthostatic presyncope.",
+      "score": 4.331,
+      "section": "Clinical Presentation"
+     },
+     {
+      "sentence": "The patient was admitted for evaluation of recurrent presyncope.",
+      "score": 2.424,
+      "section": "Clinical Presentation"
+     }
+    ],
+    "executed": true,
+    "found": true
+   },
+   {
+    "agent": "evidence_checker",
+    "tool": "case_search",
+    "args": {
+     "query": "Adenosine perfusion showed no steal phenomenon",
+     "case_text": "Basic Information: 57-year-old male renal transplant recipient.\nClinical Presentation: The patient was admitted for evaluation of recurrent presyncope. Despite appropriate resting bradycardia, pre-myectomy resting echocardiogram demonstrated severe dynamic left ventricular outflow tract (LVOT) obstruction and significant mitral valve systolic anterior motion resulting in moderate-to-severe mitral regurgitation. One year earlier, the patient had undergone surgical myectomy for hypertrophic obstructive cardiomyopathy (HOCM) with persistent class II–III dyspnoea, and presyncope on medical therapy. Surgical myectomy reduced septal thickness and decreased the resting peak LVOT pressure gradient. Six months after surgery, the patient reported progressive exertional dyspnoea and orthostatic presyncope. A new left bundle branch block was noted. Given the known residual post-surgical LVOT gradient and occasional postural hypotension, repeat resting and stress echocardiography was arranged. Exercise stress echocardiogram did not induce ischaemia, arrhythmia, or a significant LVOT gradient, but an apparent shunt across the ventricular septum was noted. Computed tomography coronary angiography (CTCA) demonstrated a large calibre first septal perforating artery extending to the endocardial border of the LVOT, with probable communication with the LV cavity, and a ventricular septal defect was excluded. Invasive angiography confirmed a fistula between an unroofed first septal perforator and the LV cavity. Adenosine myocardial perfusion scan demonstrated septal post-surgical wall motion changes and an ejection fraction (EF) of 59%, with no evidence of myocardial ischaemia to suggest a steal phenomenon. Inpatient telemetry demonstrated incidental runs of asymptomatic non-sustained ventricular tachycardia. Given the lack of symptom-rhythm correlation between ventricular tachycardia and presyncope, fludrocortisone was initiated for recurrent presyncope due to orthostatic hypotension, resulting in symptomatic improvement.\nPhysical Examination: Heart rate was 63 b.p.m. and blood pressure 106/70 mmHg, with evidence of orthostatic hypotension (standing blood pressure 86/57 mmHg). There was a loud systolic murmur heard at the left sternal edge, radiating to the carotid arteries, with no significant augmentation with dynamic manoeuvres and no clinical signs of heart failure.\nPast Medical History: History of surgical myectomy for HOCM, renal transplant for end-stage renal failure secondary to reflux nephropathy, hypertension, and dyslipidaemia.\nInitial Test Results: Pre-myectomy resting echocardiogram demonstrated severe dynamic left ventricular outflow tract (LVOT) obstruction (85 mmHg at rest and 140 mmHg on Valsalva) associated with increased septal thickness (18 mm) and significant mitral valve systolic anterior motion resulting in moderate-to-severe mitral regurgitation. Left and right ventricular volumes and ejection fraction (EF 55%) were normal. Pre-myectomy exercise stress echocardiography was electrically and symptomatically negative for inducible ischaemia, but showed evidence of severe dynamic intracavity obstruction post-exercise and moderate-severe dynamic mitral regurgitation. Coronary angiography revealed a right-dominant coronary system with type II left anterior descending artery and non-obstructive coronary artery disease. Post-surgical resting echocardiography demonstrated a significant reduction in LVOT gradient (now 5 mmHg).",
+     "k": 3
+    },
+    "result": [
+     {
+      "sentence": "Adenosine myocardial perfusion scan demonstrated septal post-surgical wall motion changes and an ejection fraction (EF) of 59%, with no evidence of myocardial ischaemia to suggest a steal phenomenon.",
+      "score": 9.551,
+      "section": "Clinical Presentation"
+     },
+     {
+      "sentence": "Pre-myectomy exercise stress echocardiography was electrically and symptomatically negative for inducible ischaemia, but showed evidence of severe dynamic intracavity obstruction post-exercise and moderate-severe dynamic mitral regurgitation.",
+      "score": 2.226,
+      "section": "Initial Test Results"
+     }
+    ],
+    "executed": true,
+    "found": true
+   },
+   {
+    "agent": "evidence_checker",
+    "tool": "case_search",
+    "args": {
+     "query": "Non‑sustained ventricular tachycardia is incidental and not linked to symptoms",
+     "case_text": "Basic Information: 57-year-old male renal transplant recipient.\nClinical Presentation: The patient was admitted for evaluation of recurrent presyncope. Despite appropriate resting bradycardia, pre-myectomy resting echocardiogram demonstrated severe dynamic left ventricular outflow tract (LVOT) obstruction and significant mitral valve systolic anterior motion resulting in moderate-to-severe mitral regurgitation. One year earlier, the patient had undergone surgical myectomy for hypertrophic obstructive cardiomyopathy (HOCM) with persistent class II–III dyspnoea, and presyncope on medical therapy. Surgical myectomy reduced septal thickness and decreased the resting peak LVOT pressure gradient. Six months after surgery, the patient reported progressive exertional dyspnoea and orthostatic presyncope. A new left bundle branch block was noted. Given the known residual post-surgical LVOT gradient and occasional postural hypotension, repeat resting and stress echocardiography was arranged. Exercise stress echocardiogram did not induce ischaemia, arrhythmia, or a significant LVOT gradient, but an apparent shunt across the ventricular septum was noted. Computed tomography coronary angiography (CTCA) demonstrated a large calibre first septal perforating artery extending to the endocardial border of the LVOT, with probable communication with the LV cavity, and a ventricular septal defect was excluded. Invasive angiography confirmed a fistula between an unroofed first septal perforator and the LV cavity. Adenosine myocardial perfusion scan demonstrated septal post-surgical wall motion changes and an ejection fraction (EF) of 59%, with no evidence of myocardial ischaemia to suggest a steal phenomenon. Inpatient telemetry demonstrated incidental runs of asymptomatic non-sustained ventricular tachycardia. Given the lack of symptom-rhythm correlation between ventricular tachycardia and presyncope, fludrocortisone was initiated for recurrent presyncope due to orthostatic hypotension, resulting in symptomatic improvement.\nPhysical Examination: Heart rate was 63 b.p.m. and blood pressure 106/70 mmHg, with evidence of orthostatic hypotension (standing blood pressure 86/57 mmHg). There was a loud systolic murmur heard at the left sternal edge, radiating to the carotid arteries, with no significant augmentation with dynamic manoeuvres and no clinical signs of heart failure.\nPast Medical History: History of surgical myectomy for HOCM, renal transplant for end-stage renal failure secondary to reflux nephropathy, hypertension, and dyslipidaemia.\nInitial Test Results: Pre-myectomy resting echocardiogram demonstrated severe dynamic left ventricular outflow tract (LVOT) obstruction (85 mmHg at rest and 140 mmHg on Valsalva) associated with increased septal thickness (18 mm) and significant mitral valve systolic anterior motion resulting in moderate-to-severe mitral regurgitation. Left and right ventricular volumes and ejection fraction (EF 55%) were normal. Pre-myectomy exercise stress echocardiography was electrically and symptomatically negative for inducible ischaemia, but showed evidence of severe dynamic intracavity obstruction post-exercise and moderate-severe dynamic mitral regurgitation. Coronary angiography revealed a right-dominant coronary system with type II left anterior descending artery and non-obstructive coronary artery disease. Post-surgical resting echocardiography demonstrated a significant reduction in LVOT gradient (now 5 mmHg).",
+     "k": 3
+    },
+    "result": [
+     {
+      "sentence": "Inpatient telemetry demonstrated incidental runs of asymptomatic non-sustained ventricular tachycardia.",
+      "score": 13.132,
+      "section": "Clinical Presentation"
+     },
+     {
+      "sentence": "Given the lack of symptom-rhythm correlation between ventricular tachycardia and presyncope, fludrocortisone was initiated for recurrent presyncope due to orthostatic hypotension, resulting in symptomatic improvement.",
+      "score": 5.579,
+      "section": "Clinical Presentation"
+     },
+     {
+      "sentence": "Coronary angiography revealed a right-dominant coronary system with type II left anterior descending artery and non-obstructive coronary artery disease.",
+      "score": 2.093,
+      "section": "Initial Test Results"
+     }
+    ],
+    "executed": true,
+    "found": true
+   },
+   {
+    "agent": "evidence_checker",
+    "tool": "case_search",
+    "args": {
+     "query": "CMR can quantify shunt volume and guide management",
+     "case_text": "Basic Information: 57-year-old male renal transplant recipient.\nClinical Presentation: The patient was admitted for evaluation of recurrent presyncope. Despite appropriate resting bradycardia, pre-myectomy resting echocardiogram demonstrated severe dynamic left ventricular outflow tract (LVOT) obstruction and significant mitral valve systolic anterior motion resulting in moderate-to-severe mitral regurgitation. One year earlier, the patient had undergone surgical myectomy for hypertrophic obstructive cardiomyopathy (HOCM) with persistent class II–III dyspnoea, and presyncope on medical therapy. Surgical myectomy reduced septal thickness and decreased the resting peak LVOT pressure gradient. Six months after surgery, the patient reported progressive exertional dyspnoea and orthostatic presyncope. A new left bundle branch block was noted. Given the known residual post-surgical LVOT gradient and occasional postural hypotension, repeat resting and stress echocardiography was arranged. Exercise stress echocardiogram did not induce ischaemia, arrhythmia, or a significant LVOT gradient, but an apparent shunt across the ventricular septum was noted. Computed tomography coronary angiography (CTCA) demonstrated a large calibre first septal perforating artery extending to the endocardial border of the LVOT, with probable communication with the LV cavity, and a ventricular septal defect was excluded. Invasive angiography confirmed a fistula between an unroofed first septal perforator and the LV cavity. Adenosine myocardial perfusion scan demonstrated septal post-surgical wall motion changes and an ejection fraction (EF) of 59%, with no evidence of myocardial ischaemia to suggest a steal phenomenon. Inpatient telemetry demonstrated incidental runs of asymptomatic non-sustained ventricular tachycardia. Given the lack of symptom-rhythm correlation between ventricular tachycardia and presyncope, fludrocortisone was initiated for recurrent presyncope due to orthostatic hypotension, resulting in symptomatic improvement.\nPhysical Examination: Heart rate was 63 b.p.m. and blood pressure 106/70 mmHg, with evidence of orthostatic hypotension (standing blood pressure 86/57 mmHg). There was a loud systolic murmur heard at the left sternal edge, radiating to the carotid arteries, with no significant augmentation with dynamic manoeuvres and no clinical signs of heart failure.\nPast Medical History: History of surgical myectomy for HOCM, renal transplant for end-stage renal failure secondary to reflux nephropathy, hypertension, and dyslipidaemia.\nInitial Test Results: Pre-myectomy resting echocardiogram demonstrated severe dynamic left ventricular outflow tract (LVOT) obstruction (85 mmHg at rest and 140 mmHg on Valsalva) associated with increased septal thickness (18 mm) and significant mitral valve systolic anterior motion resulting in moderate-to-severe mitral regurgitation. Left and right ventricular volumes and ejection fraction (EF 55%) were normal. Pre-myectomy exercise stress echocardiography was electrically and symptomatically negative for inducible ischaemia, but showed evidence of severe dynamic intracavity obstruction post-exercise and moderate-severe dynamic mitral regurgitation. Coronary angiography revealed a right-dominant coronary system with type II left anterior descending artery and non-obstructive coronary artery disease. Post-surgical resting echocardiography demonstrated a significant reduction in LVOT gradient (now 5 mmHg).",
+     "k": 3
+    },
+    "result": [
+     {
+      "sentence": "Left and right ventricular volumes and ejection fraction (EF 55%) were normal.",
+      "score": 3.364,
+      "section": "Initial Test Results"
+     },
+     {
+      "sentence": "Exercise stress echocardiogram did not induce ischaemia, arrhythmia, or a significant LVOT gradient, but an apparent shunt across the ventricular septum was noted.",
+      "score": 2.644,
+      "section": "Clinical Presentation"
+     }
+    ],
+    "executed": true,
+    "found": true
+   },
+   {
+    "agent": "evidence_checker",
+    "tool": "case_search",
+    "args": {
+     "query": "Invasive testing can assess hemodynamic impact and feasibility of percutaneous closure",
+     "case_text": "Basic Information: 57-year-old male renal transplant recipient.\nClinical Presentation: The patient was admitted for evaluation of recurrent presyncope. Despite appropriate resting bradycardia, pre-myectomy resting echocardiogram demonstrated severe dynamic left ventricular outflow tract (LVOT) obstruction and significant mitral valve systolic anterior motion resulting in moderate-to-severe mitral regurgitation. One year earlier, the patient had undergone surgical myectomy for hypertrophic obstructive cardiomyopathy (HOCM) with persistent class II–III dyspnoea, and presyncope on medical therapy. Surgical myectomy reduced septal thickness and decreased the resting peak LVOT pressure gradient. Six months after surgery, the patient reported progressive exertional dyspnoea and orthostatic presyncope. A new left bundle branch block was noted. Given the known residual post-surgical LVOT gradient and occasional postural hypotension, repeat resting and stress echocardiography was arranged. Exercise stress echocardiogram did not induce ischaemia, arrhythmia, or a significant LVOT gradient, but an apparent shunt across the ventricular septum was noted. Computed tomography coronary angiography (CTCA) demonstrated a large calibre first septal perforating artery extending to the endocardial border of the LVOT, with probable communication with the LV cavity, and a ventricular septal defect was excluded. Invasive angiography confirmed a fistula between an unroofed first septal perforator and the LV cavity. Adenosine myocardial perfusion scan demonstrated septal post-surgical wall motion changes and an ejection fraction (EF) of 59%, with no evidence of myocardial ischaemia to suggest a steal phenomenon. Inpatient telemetry demonstrated incidental runs of asymptomatic non-sustained ventricular tachycardia. Given the lack of symptom-rhythm correlation between ventricular tachycardia and presyncope, fludrocortisone was initiated for recurrent presyncope due to orthostatic hypotension, resulting in symptomatic improvement.\nPhysical Examination: Heart rate was 63 b.p.m. and blood pressure 106/70 mmHg, with evidence of orthostatic hypotension (standing blood pressure 86/57 mmHg). There was a loud systolic murmur heard at the left sternal edge, radiating to the carotid arteries, with no significant augmentation with dynamic manoeuvres and no clinical signs of heart failure.\nPast Medical History: History of surgical myectomy for HOCM, renal transplant for end-stage renal failure secondary to reflux nephropathy, hypertension, and dyslipidaemia.\nInitial Test Results: Pre-myectomy resting echocardiogram demonstrated severe dynamic left ventricular outflow tract (LVOT) obstruction (85 mmHg at rest and 140 mmHg on Valsalva) associated with increased septal thickness (18 mm) and significant mitral valve systolic anterior motion resulting in moderate-to-severe mitral regurgitation. Left and right ventricular volumes and ejection fraction (EF 55%) were normal. Pre-myectomy exercise stress echocardiography was electrically and symptomatically negative for inducible ischaemia, but showed evidence of severe dynamic intracavity obstruction post-exercise and moderate-severe dynamic mitral regurgitation. Coronary angiography revealed a right-dominant coronary system with type II left anterior descending artery and non-obstructive coronary artery disease. Post-surgical resting echocardiography demonstrated a significant reduction in LVOT gradient (now 5 mmHg).",
+     "k": 3
+    },
+    "result": [
+     {
+      "sentence": "Invasive angiography confirmed a fistula between an unroofed first septal perforator and the LV cavity.",
+      "score": 3.15,
+      "section": "Clinical Presentation"
+     }
+    ],
+    "executed": true,
+    "found": true
+   }
+  ],
+  "trace": [
+   {
+    "step": "propose",
+    "input": {
+     "case_id": 170,
+     "stage": "initial",
+     "case_text": "Basic Information: 57-year-old male renal transplant recipient.\nClinical Presentation: The patient was admitted for evaluation of recurrent presyncope. Despite appropriate resting bradycardia, pre-myectomy resting echocardiogram demonstrated severe dynamic left ventricular outflow tract (LVOT) obstruction and significant mitral valve systolic anterior motion resulting in moderate-to-severe mitral regurgitation. One year earlier, the patient had undergone surgical myectomy for hypertrophic obstructive cardiomyopathy (HOCM) with persistent class II–III dyspnoea, and presyncope on medical therapy. Surgical myectomy reduced septal thickness and decreased the resting peak LVOT pressure gradient. Six months after surgery, the patient reported progressive exertional dyspnoea and orthostatic presyncope. A new left bundle branch block was noted. Given the known residual post-surgical LVOT gradient and occasional postural hypotension, repeat resting and stress echocardiography was arranged. Exercise stress echocardiogram did not induce ischaemia, arrhythmia, or a significant LVOT gradient, but an apparent shunt across the ventricular septum was noted. Computed tomography coronary angiography (CTCA) demonstrated a large calibre first septal perforating artery extending to the endocardial border of the LVOT, with probable communication with the LV cavity, and a ventricular septal defect was excluded. Invasive angiography confirmed a fistula between an unroofed first septal perforator and the LV cavity. Adenosine myocardial perfusion scan demonstrated septal post-surgical wall motion changes and an ejection fraction (EF) of 59%, with no evidence of myocardial ischaemia to suggest a steal phenomenon. Inpatient telemetry demonstrated incidental runs of asymptomatic non-sustained ventricular tachycardia. Given the lack of symptom-rhythm correlation between ventricular tachycardia and presyncope, fludrocortisone was initiated for recurrent presyncope due to orthostatic hypotension, resulting in symptomatic improvement.\nPhysical Examination: Heart rate was 63 b.p.m. and blood pressure 106/70 mmHg, with evidence of orthostatic hypotension (standing blood pressure 86/57 mmHg). There was a loud systolic murmur heard at the left sternal edge, radiating to the carotid arteries, with no significant augmentation with dynamic manoeuvres and no clinical signs of heart failure.\nPast Medical History: History of surgical myectomy for HOCM, renal transplant for end-stage renal failure secondary to reflux nephropathy, hypertension, and dyslipidaemia.\nInitial Test Results: Pre-myectomy resting echocardiogram demonstrated severe dynamic left ventricular outflow tract (LVOT) obstruction (85 mmHg at rest and 140 mmHg on Valsalva) associated with increased septal thickness (18 mm) and significant mitral valve systolic anterior motion resulting in moderate-to-severe mitral regurgitation. Left and right ventricular volumes and ejection fraction (EF 55%) were normal. Pre-myectomy exercise stress echocardiography was electrically and symptomatically negative for inducible ischaemia, but showed evidence of severe dynamic intracavity obstruction post-exercise and moderate-severe dynamic mitral regurgitation. Coronary angiography revealed a right-dominant coronary system with type II left anterior descending artery and non-obstructive coronary artery disease. Post-surgical resting echocardiography demonstrated a significant reduction in LVOT gradient (now 5 mmHg)."
+    },
+    "output": {
+     "most_likely_diagnosis": "Coronary artery fistula",
+     "differential": [
+      "Hypertrophic obstructive cardiomyopathy (post‑myectomy residual obstruction)",
+      "Orthostatic hypotension (autonomic dysfunction)",
+      "Non‑sustained ventricular tachycardia",
+      "Post‑myectomy syndrome"
+     ],
+     "recommended_tests": [
+      "Cardiac magnetic resonance imaging with flow quantification",
+      "Invasive hemodynamic assessment with fistula occlusion test",
+      "Repeat exercise stress echocardiography with simultaneous blood pressure monitoring",
+      "Holter monitoring for arrhythmia burden"
+     ],
+     "rationale": "The patient has a large calibre first septal perforator artery communicating directly with the LV cavity, consistent with a coronary artery fistula. The fistula was identified on CTCA and confirmed by invasive angiography. Persistent LVOT obstruction after myectomy explains the murmur but does not account for the new shunt. Orthostatic presyncope correlates with low standing blood pressure and improves with fludrocortisone, suggesting volume‑related symptoms rather than ischemia. Adenosine perfusion showed no steal phenomenon, supporting that the fistula is not causing ischemia. Non‑sustained VT is incidental and not linked to symptoms. Imaging (CMR) can quantify shunt volume and guide management, while invasive testing can assess hemodynamic impact and feasibility of percutaneous closure."
+    },
+    "diagnosis": "Coronary artery fistula"
+   },
+   {
+    "step": "check",
+    "input": {
+     "diagnosis": "Coronary artery fistula",
+     "claims": [
+      {
+       "claim_id": 0,
+       "text": "The patient has a large calibre first septal perforator artery communicating directly with the LV cavity",
+       "kind": "finding"
+      },
+      {
+       "claim_id": 1,
+       "text": "The fistula was identified on CT coronary angiography",
+       "kind": "test_result"
+      },
+      {
+       "claim_id": 2,
+       "text": "The fistula was confirmed by invasive coronary angiography",
+       "kind": "test_result"
+      },
+      {
+       "claim_id": 3,
+       "text": "The patient has persistent LVOT obstruction after myectomy",
+       "kind": "finding"
+      },
+      {
+       "claim_id": 4,
+       "text": "The patient has a murmur due to LVOT obstruction",
+       "kind": "finding"
+      },
+      {
+       "claim_id": 5,
+       "text": "Orthostatic presyncope correlates with low standing blood pressure",
+       "kind": "finding"
+      },
+      {
+       "claim_id": 6,
+       "text": "Orthostatic presyncope improves with fludrocortisone",
+       "kind": "finding"
+      },
+      {
+       "claim_id": 7,
+       "text": "Adenosine perfusion showed no steal phenomenon",
+       "kind": "test_result"
+      },
+      {
+       "claim_id": 8,
+       "text": "Non‑sustained ventricular tachycardia is incidental and not linked to symptoms",
+       "kind": "finding"
+      },
+      {
+       "claim_id": 9,
+       "text": "CMR can quantify shunt volume and guide management",
+       "kind": "disease_knowledge"
+      },
+      {
+       "claim_id": 10,
+       "text": "Invasive testing can assess hemodynamic impact and feasibility of percutaneous closure",
+       "kind": "disease_knowledge"
+      }
+     ]
+    },
+    "output": [
+     {
+      "claim_id": 0,
+      "label": "SUPPORTED",
+      "evidence": "Computed tomography coronary angiography (CTCA) demonstrated a large calibre first septal perforating artery extending to the endocardial border of the LVOT, with probable communication with the LV cavity",
+      "source": "case"
+     },
+     {
+      "claim_id": 1,
+      "label": "SUPPORTED",
+      "evidence": "Computed tomography coronary angiography (CTCA) demonstrated a large calibre first septal perforating artery extending to the endocardial border of the LVOT, with probable communication with the LV cavity",
+      "source": "case"
+     },
+     {
+      "claim_id": 2,
+      "label": "SUPPORTED",
+      "evidence": "Invasive angiography confirmed a fistula between an unroofed first septal perforator and the LV cavity",
+      "source": "case"
+     },
+     {
+      "claim_id": 3,
+      "label": "CONTRADICTED",
+      "evidence": "Surgical myectomy reduced septal thickness and decreased the resting peak LVOT pressure gradient",
+      "source": "case"
+     },
+     {
+      "claim_id": 4,
+      "label": "NOT_FOUND",
+      "evidence": "There was a loud systolic murmur heard at the left sternal edge, radiating to the carotid arteries, with no significant augmentation with dynamic manoeuvres and no clinical signs of heart failure",
+      "source": "case"
+     },
+     {
+      "claim_id": 5,
+      "label": "SUPPORTED",
+      "evidence": "Heart rate was 63 b.p.m. and blood pressure 106/70 mmHg, with evidence of orthostatic hypotension (standing blood pressure 86/57 mmHg)",
+      "source": "case"
+     },
+     {
+      "claim_id": 6,
+      "label": "SUPPORTED",
+      "evidence": "Given the lack of symptom-rhythm correlation between ventricular tachycardia and presyncope, fludrocortisone was initiated for recurrent presyncope due to orthostatic hypotension, resulting in symptomatic improvement",
+      "source": "case"
+     },
+     {
+      "claim_id": 7,
+      "label": "SUPPORTED",
+      "evidence": "Adenosine myocardial perfusion scan demonstrated septal post-surgical wall motion changes and an ejection fraction (EF) of 59%, with no evidence of myocardial ischaemia to suggest a steal phenomenon",
+      "source": "case"
+     },
+     {
+      "claim_id": 8,
+      "label": "SUPPORTED",
+      "evidence": "Inpatient telemetry demonstrated incidental runs of asymptomatic non-sustained ventricular tachycardia",
+      "source": "case"
+     },
+     {
+      "claim_id": 9,
+      "label": "NOT_FOUND",
+      "evidence": "Left and right ventricular volumes and ejection fraction (EF 55%) were normal",
+      "source": "case"
+     },
+     {
+      "claim_id": 10,
+      "label": "SUPPORTED",
+      "evidence": "Invasive angiography confirmed a fistula between an unroofed first septal perforator and the LV cavity",
+      "source": "case"
+     }
+    ],
+    "n_claims": 11,
+    "contradicted": 1
+   },
+   {
+    "step": "verify",
+    "input": {
+     "case_id": 170,
+     "stage": "initial",
+     "diagnosis": "Coronary artery fistula",
+     "differential": [
+      "Hypertrophic obstructive cardiomyopathy (post‑myectomy residual obstruction)",
+      "Orthostatic hypotension (autonomic dysfunction)",
+      "Non‑sustained ventricular tachycardia",
+      "Post‑myectomy syndrome"
+     ],
+     "claim_summary": "11 claims: 8 supported, 1 contradicted, 2 not found in the record.\n- CONTRADICTED: The patient has persistent LVOT obstruction after myectomy\n- NOT_FOUND: The patient has a murmur due to LVOT obstruction\n- NOT_FOUND: CMR can quantify shunt volume and guide management"
+    },
+    "output": {
+     "verdicts": [
+      {
+       "verifier": "verifier_a",
+       "model": "groq/qwen/qwen3.8-27b",
+       "verdict": "SUPPORT",
+       "confidence": 0.95,
+       "alternative_diagnosis": null,
+       "reason": "Invasive angiography explicitly confirmed a fistula between an unroofed first septal perforator and the LV cavity. This anatomical finding is the specific diagnosis for the coronary anomaly identified."
+      },
+      {
+       "verifier": "verifier_b",
+       "model": "gemini/gemini-3.5-flash-lite",
+       "verdict": "SUPPORT",
+       "confidence": 0.95,
+       "alternative_diagnosis": null,
+       "reason": "Invasive angiography and CTCA confirmed a coronary-cameral fistula between an unroofed first septal perforating artery and the left ventricular cavity following septal myectomy."
+      },
+      {
+       "verifier": "verifier_c",
+       "model": "groq/openai/gpt-oss-safeguard-20b",
+       "verdict": "SUPPORT",
+       "confidence": 0.8,
+       "alternative_diagnosis": null,
+       "reason": "Imaging confirms a fistula between a septal perforator and the LV, matching the described shunt and explaining the abnormal flow; other findings do not negate this diagnosis."
+      }
+     ],
+     "errors": []
+    },
+    "verdicts": [
+     "verifier_a:SUPPORT:0.95",
+     "verifier_b:SUPPORT:0.95",
+     "verifier_c:SUPPORT:0.80"
+    ]
+   },
+   {
+    "step": "decide",
+    "input": {
+     "raw_score": 0.8060606060606061,
+     "confidence": 0.9984243617262338,
+     "tau_accept": 0.6,
+     "loops": 0,
+     "max_loops": 2,
+     "verdicts": [
+      {
+       "verifier": "verifier_a",
+       "model": "groq/qwen/qwen3.8-27b",
+       "verdict": "SUPPORT",
+       "confidence": 0.95,
+       "alternative_diagnosis": null,
+       "reason": "Invasive angiography explicitly confirmed a fistula between an unroofed first septal perforator and the LV cavity. This anatomical finding is the specific diagnosis for the coronary anomaly identified."
+      },
+      {
+       "verifier": "verifier_b",
+       "model": "gemini/gemini-3.5-flash-lite",
+       "verdict": "SUPPORT",
+       "confidence": 0.95,
+       "alternative_diagnosis": null,
+       "reason": "Invasive angiography and CTCA confirmed a coronary-cameral fistula between an unroofed first septal perforating artery and the left ventricular cavity following septal myectomy."
+      },
+      {
+       "verifier": "verifier_c",
+       "model": "groq/openai/gpt-oss-safeguard-20b",
+       "verdict": "SUPPORT",
+       "confidence": 0.8,
+       "alternative_diagnosis": null,
+       "reason": "Imaging confirms a fistula between a septal perforator and the LV, matching the described shunt and explaining the abnormal flow; other findings do not negate this diagnosis."
+      }
+     ]
+    },
+    "output": "ACCEPT",
+    "raw": 0.806,
+    "confidence": 0.998,
+    "decision": "ACCEPT"
+   }
+  ],
+  "reproducibility": {
+   "source_sha256": "5822bad3ba4c2cf24179c89111d27a03287d3dee36adeafbd712fe25dc4d091a",
+   "files": {
+    "src/veridx/__init__.py": "7daaf80054a7e0baf63f0c3de9ab3f5f4d75d70880a1f4552098a139eba0b931",
+    "src/veridx/__main__.py": "83f0e9c1ba248c5591ef0a9323d46060cb8071a2e995e8229b2a61d96f29b020",
+    "src/veridx/agents/__init__.py": "db50114137817b00e1d72235fe13bf79fbd3489f3d747022da651b01a380b9bb",
+    "src/veridx/agents/aggregator.py": "db45b8331edcbef38e5a3d6dc2868ae751416965a43babe2f94c2c4b60a11048",
+    "src/veridx/agents/base.py": "7af642d0bfca8aac3d069145750e7c7fe3e829fd785cd2ad8ac5340157630915",
+    "src/veridx/agents/claims.py": "20417305023e5ad87c323e9c6ea52a09053f1b7960bf9a343ffc78000bc51e77",
+    "src/veridx/agents/prompts.py": "72408c6599057bf0a17b5195855d12f433b47e5382ff33a791e60ebf81b4e906",
+    "src/veridx/agents/proposer.py": "847633302ee5daa5941b7a7bfe2ca5ea963d1db300b2615ba4934972d953e91c",
+    "src/veridx/agents/verifier.py": "35bc59a2334f84ac0936b9b7b2cf59d4e93b1ff054656aa947fb9bff82fb1079",
+    "src/veridx/baselines/__init__.py": "76df2f416c824a07ec2dc6c8828e6ae8aed5278dd09ddf0a3b72d6a2588fbd35",
+    "src/veridx/baselines/mac.py": "b7f532109d08ea8c3be6b613c6ead28063936549874b3f15a8fe49a9ab4e3dee",
+    "src/veridx/baselines/single.py": "01905f9d55d2ae392554cb14f8a58d84e2fd1b6d99b770a733e672e00e02f4a6",
+    "src/veridx/config.py": "1bb1c642d541050c0ad99110989bafb51401d324e69cf1cc096ed2ebece538f7",
+    "src/veridx/data/__init__.py": "ef85ce38c696bce7ff6db62849cda4db9ee0ca0b9e9c35403971636b0a1b9c4d",
+    "src/veridx/data/loader.py": "973059ebf8aa903453404d4e3b64aeac8e4e0cae1aa06877de833bc0e9eec941",
+    "src/veridx/eval/__init__.py": "12dec891122cfc7d17d572249f48eb99006574ccb9365a23f7b360223f45c41b",
+    "src/veridx/eval/calibrate.py": "74f4f78911821508e1dae5970aad024ece07200696dab9afeaf37a32ab116243",
+    "src/veridx/eval/error_analysis.py": "70bc67f2b2ac191bbeba8436addbd077fc58b41fba4c54a64036aeb9a3fb5eb4",
+    "src/veridx/eval/failure_analysis.py": "78c5707995ca5db8c78979d3c81667f639484a8f528c264688f4ea357f7f92e5",
+    "src/veridx/eval/judge.py": "9f2eb5331ea9380844620ff55fb8a0abff7295aa78a7ee14f471abfae65a6352",
+    "src/veridx/eval/judge_audit.py": "7795c0b76be371af03f32a5796599c3f751a695d55a931c0aa6541e04bab716f",
+    "src/veridx/eval/mac_fidelity.py": "1eeb02e1b2d5828ae1c85b69bed67d2dbf8d7361eafbd255968bcadd8810f7e5",
+    "src/veridx/eval/metrics.py": "2854ae35af58bcc4cf850e1f2f403be88b68d73e1a61c8b0ca58311be4664585",
+    "src/veridx/eval/phase2_report.py": "bb6590b9d5d4ae4efa4cd6ea594ccbbd82fc2e4bcf2d7d6227b56b1378f13d9f",
+    "src/veridx/eval/planted.py": "644f06f0b26b08cca9c7445519f3daa58658d3e0d20a94351f27922f0dc10527",
+    "src/veridx/eval/repeated.py": "04f7270dcfa55a7f1636c0e35e14d3c91cb09cf8ae77c01c783be3a1128153ef",
+    "src/veridx/eval/report.py": "47d26b8032bb6119ef9e868706cd99559b96dc73a80a44e3ac38d0467116a5c8",
+    "src/veridx/jsonparse.py": "69828c5d9336436f18017fa50a9ba36536c76bfdaaaa3088248ad1f7bc20f06d",
+    "src/veridx/llm/__init__.py": "59c03db5762b52208a4e3baa7d709d8fdbb04a887cd728ed5573f4ff0d7a7243",
+    "src/veridx/llm/cache.py": "0b6809fda6db6139337ffe05dd7a02cd606a48710e5fa08c3cfa2a44cf6463db",
+    "src/veridx/llm/client.py": "eaced34b1f2a81eb9af9aa827b081eda5aa038055c1eea939f08499353b8be87",
+    "src/veridx/llm/mock.py": "08ced34cfebf8d28087126e2d11b6850e56928a8e9cfff1f28f3353c3d9e5728",
+    "src/veridx/pipeline/__init__.py": "a50316b22a8782e2a768be7cc7afc12bc32b8d76df01035ccbae198b2d22f029",
+    "src/veridx/pipeline/orchestrator.py": "7165f134c495eec59af6d9948c2a861afa4b30156d18cb5c8ac64e6bc88ac46b",
+    "src/veridx/pipeline/runner.py": "a3fe844769c559a7046387411e7d3c772a031ed31e3c4a0e12ad890c9017db9a",
+    "src/veridx/provenance.py": "22abed9362280450f1c835401fcbd821133b642a692ef0774e5fa8a632e15c89",
+    "src/veridx/schemas.py": "bbaa8e09f9c7c52e088702f01d84bf56059624e4b8021eab58fff760371c3307",
+    "src/veridx/tools/__init__.py": "648b92134f7ff4f7ae27f37d374e175c85a802be02cd6df313fd5ab039f849ff",
+    "src/veridx/tools/case_search.py": "98e7ef6bd3c9a4e59f307bb91eab9ba80bb1ed37f787ef8f6ce683be9fb329d7",
+    "src/veridx/tools/diagnosis_match.py": "6137838635fc4b8df2254ff7e196307c6cb08cdaff0d96c1248c4585f53a151d",
+    "src/veridx/tools/orphadata.py": "b5913033a71673b2215c06b6a0143d01f27af8596ac172ab44d94025f5ea6963",
+    "src/veridx/tools/text.py": "3c2ae5a32ceb80943d0e4e923b6e4ae11694e53f5ff741d151e0a5a06061ff00",
+    "configs/experiment.yaml": "234ef5fdbb56819d79b0c597cb06d151cedfe41b34cbfe2e894344c7dae86971",
+    "configs/models.yaml": "1ca9bb7050fabcd9beb63af823bafab1a55f93bde4b7a5b69a25f5ddaa41c9e7",
+    "data/splits/split_v1.json": "76e13f8674ec47ba8ade4ee34ece35c0e8d52e02255afce901f1ac081c8eacaa",
+    "data/raw/rare_disease_302.json": "d9f4acfb291f300b2f73e20c66578f9fc7774d0e37d7a563440f1ac48c005b2c",
+    "results/calibration/live/veridx_calibrator.json": "8d2e320c9eac651864757a4b0784899306bf6dcf2de012808e9c8ff0abc14955"
+   },
+   "git_commit": "5d9eebc4c1a2c84e62844b83de27f80a5f147bb3",
+   "python": "3.13.5",
+   "packages": {
+    "veridx": "0.1.0",
+    "openai": "3.33.0",
+    "pydantic": "2.14.1",
+    "numpy": "2.5.4",
+    "scikit-learn": "1.9.1",
+    "pyyaml": "6.0.3",
+    "requests": "2.34.2"
+   },
+   "mock": false,
+   "repeat": 0,
+   "requested_seed": null,
+   "seed_policy": "Sent only to providers explicitly configured with supports_seed; other providers are sampled independently, without a seed guarantee.",
+   "case_sha256": "0dab470462d24af54482974fdb00b2232b648b957ceb768223dfaf5217bb1b38",
+   "stage": "initial",
+   "created_utc": "2026-11-10T19:30:08.304016+00:00"
+  },
+  "llm_calls": [
+   {
+    "role": "proposer",
+    "task": "propose",
+    "messages": [
+     {
+      "role": "system",
+      "content": "This is a research simulation on published, de-identified case reports. No real patient is involved.\nYou are a diagnostician working on difficult, often rare, diseases.\nRead the case and give your diagnosis. Focus only on diagnosis and diagnostic tests.\n\nYou may use one tool before answering:\n  orphadata_lookup(name) -> Orphanet entry for a disease: ORPHA code, synonyms, definition and typical phenotypes.\nTo call it, reply with ONLY: {\"action\": \"tool\", \"tool\": \"orphadata_lookup\", \"args\": {\"name\": \"<disease name>\"}}\nYou can call it at most 1 times. When you are ready, reply with the final JSON.\n\nFinal answer format (JSON only, no other text):\n{\"action\": \"final\",\n \"most_likely_diagnosis\": \"<one specific disease name>\",\n \"differential\": [\"<2nd most likely>\", \"<3rd>\", \"<4th>\", \"<5th>\"],\n \"recommended_tests\": [\"<test>\", \"...\"],\n \"rationale\": \"<4-8 short sentences. Each sentence states one concrete finding from the case or one fact about the disease and how it supports the diagnosis.>\"}\nUse specific disease names (as in Orphanet), not symptoms. Leave recommended_tests empty if the case already contains the full work-up."
+     },
+     {
+      "role": "user",
+      "content": "STAGE: first consultation (only initial information is available; also recommend tests)\n\nCASE:\nBasic Information: 57-year-old male renal transplant recipient.\nClinical Presentation: The patient was admitted for evaluation of recurrent presyncope. Despite appropriate resting bradycardia, pre-myectomy resting echocardiogram demonstrated severe dynamic left ventricular outflow tract (LVOT) obstruction and significant mitral valve systolic anterior motion resulting in moderate-to-severe mitral regurgitation. One year earlier, the patient had undergone surgical myectomy for hypertrophic obstructive cardiomyopathy (HOCM) with persistent class II–III dyspnoea, and presyncope on medical therapy. Surgical myectomy reduced septal thickness and decreased the resting peak LVOT pressure gradient. Six months after surgery, the patient reported progressive exertional dyspnoea and orthostatic presyncope. A new left bundle branch block was noted. Given the known residual post-surgical LVOT gradient and occasional postural hypotension, repeat resting and stress echocardiography was arranged. Exercise stress echocardiogram did not induce ischaemia, arrhythmia, or a significant LVOT gradient, but an apparent shunt across the ventricular septum was noted. Computed tomography coronary angiography (CTCA) demonstrated a large calibre first septal perforating artery extending to the endocardial border of the LVOT, with probable communication with the LV cavity, and a ventricular septal defect was excluded. Invasive angiography confirmed a fistula between an unroofed first septal perforator and the LV cavity. Adenosine myocardial perfusion scan demonstrated septal post-surgical wall motion changes and an ejection fraction (EF) of 59%, with no evidence of myocardial ischaemia to suggest a steal phenomenon. Inpatient telemetry demonstrated incidental runs of asymptomatic non-sustained ventricular tachycardia. Given the lack of symptom-rhythm correlation between ventricular tachycardia and presyncope, fludrocortisone was initiated for recurrent presyncope due to orthostatic hypotension, resulting in symptomatic improvement.\nPhysical Examination: Heart rate was 63 b.p.m. and blood pressure 106/70 mmHg, with evidence of orthostatic hypotension (standing blood pressure 86/57 mmHg). There was a loud systolic murmur heard at the left sternal edge, radiating to the carotid arteries, with no significant augmentation with dynamic manoeuvres and no clinical signs of heart failure.\nPast Medical History: History of surgical myectomy for HOCM, renal transplant for end-stage renal failure secondary to reflux nephropathy, hypertension, and dyslipidaemia.\nInitial Test Results: Pre-myectomy resting echocardiogram demonstrated severe dynamic left ventricular outflow tract (LVOT) obstruction (85 mmHg at rest and 140 mmHg on Valsalva) associated with increased septal thickness (18 mm) and significant mitral valve systolic anterior motion resulting in moderate-to-severe mitral regurgitation. Left and right ventricular volumes and ejection fraction (EF 55%) were normal. Pre-myectomy exercise stress echocardiography was electrically and symptomatically negative for inducible ischaemia, but showed evidence of severe dynamic intracavity obstruction post-exercise and moderate-severe dynamic mitral regurgitation. Coronary angiography revealed a right-dominant coronary system with type II left anterior descending artery and non-obstructive coronary artery disease. Post-surgical resting echocardiography demonstrated a significant reduction in LVOT gradient (now 5 mmHg).\n\nGive your answer as JSON."
+     }
+    ],
+    "temperature": 0.0,
+    "max_tokens": 2000,
+    "sample_tag": "",
+    "repeat": 0,
+    "requested_seed": null,
+    "provider_seed_sent": false,
+    "response": {
+     "text": "{\n  \"action\": \"final\",\n  \"most_likely_diagnosis\": \"Coronary artery fistula\",\n  \"differential\": [\n    \"Hypertrophic obstructive cardiomyopathy (post‑myectomy residual obstruction)\",\n    \"Orthostatic hypotension (autonomic dysfunction)\",\n    \"Non‑sustained ventricular tachycardia\",\n    \"Post‑myectomy syndrome\"\n  ],\n  \"recommended_tests\": [\n    \"Cardiac magnetic resonance imaging with flow quantification\",\n    \"Invasive hemodynamic assessment with fistula occlusion test\",\n    \"Repeat exercise stress echocardiography with simultaneous blood pressure monitoring\",\n    \"Holter monitoring for arrhythmia burden\"\n  ],\n  \"rationale\": \"The patient has a large calibre first septal perforator artery communicating directly with the LV cavity, consistent with a coronary artery fistula. The fistula was identified on CTCA and confirmed by invasive angiography. Persistent LVOT obstruction after myectomy explains the murmur but does not account for the new shunt. Orthostatic presyncope correlates with low standing blood pressure and improves with fludrocortisone, suggesting volume‑related symptoms rather than ischemia. Adenosine perfusion showed no steal phenomenon, supporting that the fistula is not causing ischemia. Non‑sustained VT is incidental and not linked to symptoms. Imaging (CMR) can quantify shunt volume and guide management, while invasive testing can assess hemodynamic impact and feasibility of percutaneous closure.\"\n}",
+     "role": "proposer",
+     "provider": "groq",
+     "model": "openai/gpt-oss-120b",
+     "prompt_tokens": 1094,
+     "completion_tokens": 449,
+     "latency_s": 0.0,
+     "cached": true
+    }
+   },
+   {
+    "role": "claim_extractor",
+    "task": "extract_claims",
+    "messages": [
+     {
+      "role": "system",
+      "content": "You split a diagnostic rationale into atomic factual claims.\nEach claim must be one short, checkable statement (one fact, no \"and\").\nLabel each claim with a kind:\n  finding           - a symptom or sign the patient has (e.g. \"patient has bilateral cataracts\")\n  test_result       - a lab, imaging, genetic or biopsy result\n  history           - age, sex, family or past history, exposures\n  disease_knowledge - a general fact about a disease (e.g. \"Fabry disease causes angiokeratomas\")\n  inference         - a reasoning step linking findings to a diagnosis\nReturn at most 12 claims, most important first. JSON only:\n{\"claims\": [{\"text\": \"...\", \"kind\": \"finding\"}, ...]}"
+     },
+     {
+      "role": "user",
+      "content": "PROPOSED DIAGNOSIS: Coronary artery fistula\n\nRATIONALE:\nThe patient has a large calibre first septal perforator artery communicating directly with the LV cavity, consistent with a coronary artery fistula. The fistula was identified on CTCA and confirmed by invasive angiography. Persistent LVOT obstruction after myectomy explains the murmur but does not account for the new shunt. Orthostatic presyncope correlates with low standing blood pressure and improves with fludrocortisone, suggesting volume‑related symptoms rather than ischemia. Adenosine perfusion showed no steal phenomenon, supporting that the fistula is not causing ischemia. Non‑sustained VT is incidental and not linked to symptoms. Imaging (CMR) can quantify shunt volume and guide management, while invasive testing can assess hemodynamic impact and feasibility of percutaneous closure."
+     }
+    ],
+    "temperature": 0.0,
+    "max_tokens": 1500,
+    "sample_tag": "",
+    "repeat": 0,
+    "requested_seed": null,
+    "provider_seed_sent": false,
+    "response": {
+     "text": "{\"claims\":[{\"text\":\"The patient has a large calibre first septal perforator artery communicating directly with the LV cavity\",\"kind\":\"finding\"},{\"text\":\"The fistula was identified on CT coronary angiography\",\"kind\":\"test_result\"},{\"text\":\"The fistula was confirmed by invasive coronary angiography\",\"kind\":\"test_result\"},{\"text\":\"The patient has persistent LVOT obstruction after myectomy\",\"kind\":\"finding\"},{\"text\":\"The patient has a murmur due to LVOT obstruction\",\"kind\":\"finding\"},{\"text\":\"Orthostatic presyncope correlates with low standing blood pressure\",\"kind\":\"finding\"},{\"text\":\"Orthostatic presyncope improves with fludrocortisone\",\"kind\":\"finding\"},{\"text\":\"Adenosine perfusion showed no steal phenomenon\",\"kind\":\"test_result\"},{\"text\":\"Non‑sustained ventricular tachycardia is incidental and not linked to symptoms\",\"kind\":\"finding\"},{\"text\":\"CMR can quantify shunt volume and guide management\",\"kind\":\"disease_knowledge\"},{\"text\":\"Invasive testing can assess hemodynamic impact and feasibility of percutaneous closure\",\"kind\":\"disease_knowledge\"}]}",
+     "role": "claim_extractor",
+     "provider": "groq",
+     "model": "openai/gpt-oss-20b",
+     "prompt_tokens": 406,
+     "completion_tokens": 244,
+     "latency_s": 0.9343790001003072,
+     "cached": false
+    }
+   },
+   {
+    "role": "evidence_checker",
+    "task": "check_claims",
+    "messages": [
+     {
+      "role": "system",
+      "content": "You check claims against evidence. For every claim you get:\n  - case_evidence: the sentences from the patient record that best match the claim\n  - reference: Orphanet phenotypes of the proposed disease (for disease_knowledge claims)\nLabel each claim:\n  SUPPORTED     - the evidence states it (allow paraphrase and synonyms)\n  CONTRADICTED  - the evidence states something incompatible (wrong value, opposite side, wrong sex/age, absent finding)\n  NOT_FOUND     - the evidence does not mention it\nInference claims are SUPPORTED only if every finding they rely on is in the evidence.\nDo not use outside knowledge about the patient. JSON only:\n{\"checks\": [{\"claim_id\": 0, \"label\": \"SUPPORTED\", \"evidence\": \"<quote, max 25 words>\", \"source\": \"case\"}, ...]}\nsource is \"case\", \"orphadata\" or \"none\"."
+     },
+     {
+      "role": "user",
+      "content": "Check these claims.\n```json\n{\n \"proposed_diagnosis\": \"Coronary artery fistula\",\n \"claims\": [\n  {\n   \"claim_id\": 0,\n   \"kind\": \"finding\",\n   \"text\": \"The patient has a large calibre first septal perforator artery communicating directly with the LV cavity\",\n   \"case_evidence\": [\n    \"Computed tomography coronary angiography (CTCA) demonstrated a large calibre first septal perforating artery extending to the endocardial border of the LVOT, with probable communication with the LV cavity, and a ventricular septal defect was excluded.\",\n    \"Invasive angiography confirmed a fistula between an unroofed first septal perforator and the LV cavity.\",\n    \"Coronary angiography revealed a right-dominant coronary system with type II left anterior descending artery and non-obstructive coronary artery disease.\"\n   ]\n  },\n  {\n   \"claim_id\": 1,\n   \"kind\": \"test_result\",\n   \"text\": \"The fistula was identified on CT coronary angiography\",\n   \"case_evidence\": [\n    \"Invasive angiography confirmed a fistula between an unroofed first septal perforator and the LV cavity.\",\n    \"Coronary angiography revealed a right-dominant coronary system with type II left anterior descending artery and non-obstructive coronary artery disease.\",\n    \"Computed tomography coronary angiography (CTCA) demonstrated a large calibre first septal perforating artery extending to the endocardial border of the LVOT, with probable communication with the LV cavity, and a ventricular septal defect was excluded.\"\n   ]\n  },\n  {\n   \"claim_id\": 2,\n   \"kind\": \"test_result\",\n   \"text\": \"The fistula was confirmed by invasive coronary angiography\",\n   \"case_evidence\": [\n    \"Invasive angiography confirmed a fistula between an unroofed first septal perforator and the LV cavity.\",\n    \"Coronary angiography revealed a right-dominant coronary system with type II left anterior descending artery and non-obstructive coronary artery disease.\",\n    \"Computed tomography coronary angiography (CTCA) demonstrated a large calibre first septal perforating artery extending to the endocardial border of the LVOT, with probable communication with the LV cavity, and a ventricular septal defect was excluded.\"\n   ]\n  },\n  {\n   \"claim_id\": 3,\n   \"kind\": \"finding\",\n   \"text\": \"The patient has persistent LVOT obstruction after myectomy\",\n   \"case_evidence\": [\n    \"One year earlier, the patient had undergone surgical myectomy for hypertrophic obstructive cardiomyopathy (HOCM) with persistent class II–III dyspnoea, and presyncope on medical therapy.\",\n    \"Despite appropriate resting bradycardia, pre-myectomy resting echocardiogram demonstrated severe dynamic left ventricular outflow tract (LVOT) obstruction and significant mitral valve systolic anterior motion resulting in moderate-to-severe mitral regurgitation.\",\n    \"Surgical myectomy reduced septal thickness and decreased the resting peak LVOT pressure gradient.\"\n   ]\n  },\n  {\n   \"claim_id\": 4,\n   \"kind\": \"finding\",\n   \"text\": \"The patient has a murmur due to LVOT obstruction\",\n   \"case_evidence\": [\n    \"There was a loud systolic murmur heard at the left sternal edge, radiating to the carotid arteries, with no significant augmentation with dynamic manoeuvres and no clinical signs of heart failure.\",\n    \"Given the lack of symptom-rhythm correlation between ventricular tachycardia and presyncope, fludrocortisone was initiated for recurrent presyncope due to orthostatic hypotension, resulting in symptomatic improvement.\",\n    \"Despite appropriate resting bradycardia, pre-myectomy resting echocardiogram demonstrated severe dynamic left ventricular outflow tract (LVOT) obstruction and significant mitral valve systolic anterior motion resulting in moderate-to-severe mitral regurgitation.\"\n   ]\n  },\n  {\n   \"claim_id\": 5,\n   \"kind\": \"finding\",\n   \"text\": \"Orthostatic presyncope correlates with low standing blood pressure\",\n   \"case_evidence\": [\n    \"Heart rate was 63 b.p.m. and blood pressure 106/70 mmHg, with evidence of orthostatic hypotension (standing blood pressure 86/57 mmHg).\",\n    \"Six months after surgery, the patient reported progressive exertional dyspnoea and orthostatic presyncope.\",\n    \"Given the lack of symptom-rhythm correlation between ventricular tachycardia and presyncope, fludrocortisone was initiated for recurrent presyncope due to orthostatic hypotension, resulting in symptomatic improvement.\"\n   ]\n  },\n  {\n   \"claim_id\": 6,\n   \"kind\": \"finding\",\n   \"text\": \"Orthostatic presyncope improves with fludrocortisone\",\n   \"case_evidence\": [\n    \"Given the lack of symptom-rhythm correlation between ventricular tachycardia and presyncope, fludrocortisone was initiated for recurrent presyncope due to orthostatic hypotension, resulting in symptomatic improvement.\",\n    \"Six months after surgery, the patient reported progressive exertional dyspnoea and orthostatic presyncope.\",\n    \"The patient was admitted for evaluation of recurrent presyncope.\"\n   ]\n  },\n  {\n   \"claim_id\": 7,\n   \"kind\": \"test_result\",\n   \"text\": \"Adenosine perfusion showed no steal phenomenon\",\n   \"case_evidence\": [\n    \"Adenosine myocardial perfusion scan demonstrated septal post-surgical wall motion changes and an ejection fraction (EF) of 59%, with no evidence of myocardial ischaemia to suggest a steal phenomenon.\",\n    \"Pre-myectomy exercise stress echocardiography was electrically and symptomatically negative for inducible ischaemia, but showed evidence of severe dynamic intracavity obstruction post-exercise and moderate-severe dynamic mitral regurgitation.\"\n   ]\n  },\n  {\n   \"claim_id\": 8,\n   \"kind\": \"finding\",\n   \"text\": \"Non‑sustained ventricular tachycardia is incidental and not linked to symptoms\",\n   \"case_evidence\": [\n    \"Inpatient telemetry demonstrated incidental runs of asymptomatic non-sustained ventricular tachycardia.\",\n    \"Given the lack of symptom-rhythm correlation between ventricular tachycardia and presyncope, fludrocortisone was initiated for recurrent presyncope due to orthostatic hypotension, resulting in symptomatic improvement.\",\n    \"Coronary angiography revealed a right-dominant coronary system with type II left anterior descending artery and non-obstructive coronary artery disease.\"\n   ]\n  },\n  {\n   \"claim_id\": 9,\n   \"kind\": \"disease_knowledge\",\n   \"text\": \"CMR can quantify shunt volume and guide management\",\n   \"case_evidence\": [\n    \"Left and right ventricular volumes and ejection fraction (EF 55%) were normal.\",\n    \"Exercise stress echocardiogram did not induce ischaemia, arrhythmia, or a significant LVOT gradient, but an apparent shunt across the ventricular septum was noted.\"\n   ],\n   \"reference\": []\n  },\n  {\n   \"claim_id\": 10,\n   \"kind\": \"disease_knowledge\",\n   \"text\": \"Invasive testing can assess hemodynamic impact and feasibility of percutaneous closure\",\n   \"case_evidence\": [\n    \"Invasive angiography confirmed a fistula between an unroofed first septal perforator and the LV cavity.\"\n   ],\n   \"reference\": []\n  }\n ]\n}\n```"
+     }
+    ],
+    "temperature": 0.0,
+    "max_tokens": 2500,
+    "sample_tag": "",
+    "repeat": 0,
+    "requested_seed": null,
+    "provider_seed_sent": false,
+    "response": {
+     "text": "{\"checks\":[{\"claim_id\":0,\"label\":\"SUPPORTED\",\"evidence\":\"Computed tomography coronary angiography (CTCA) demonstrated a large calibre first septal perforating artery extending to the endocardial border of the LVOT, with probable communication with the LV cavity\",\"source\":\"case\"},{\"claim_id\":1,\"label\":\"SUPPORTED\",\"evidence\":\"Computed tomography coronary angiography (CTCA) demonstrated a large calibre first septal perforating artery extending to the endocardial border of the LVOT, with probable communication with the LV cavity\",\"source\":\"case\"},{\"claim_id\":2,\"label\":\"SUPPORTED\",\"evidence\":\"Invasive angiography confirmed a fistula between an unroofed first septal perforator and the LV cavity\",\"source\":\"case\"},{\"claim_id\":3,\"label\":\"CONTRADICTED\",\"evidence\":\"Surgical myectomy reduced septal thickness and decreased the resting peak LVOT pressure gradient\",\"source\":\"case\"},{\"claim_id\":4,\"label\":\"NOT_FOUND\",\"evidence\":\"There was a loud systolic murmur heard at the left sternal edge, radiating to the carotid arteries, with no significant augmentation with dynamic manoeuvres and no clinical signs of heart failure\",\"source\":\"case\"},{\"claim_id\":5,\"label\":\"SUPPORTED\",\"evidence\":\"Heart rate was 63 b.p.m. and blood pressure 106/70 mmHg, with evidence of orthostatic hypotension (standing blood pressure 86/57 mmHg)\",\"source\":\"case\"},{\"claim_id\":6,\"label\":\"SUPPORTED\",\"evidence\":\"Given the lack of symptom-rhythm correlation between ventricular tachycardia and presyncope, fludrocortisone was initiated for recurrent presyncope due to orthostatic hypotension, resulting in symptomatic improvement\",\"source\":\"case\"},{\"claim_id\":7,\"label\":\"SUPPORTED\",\"evidence\":\"Adenosine myocardial perfusion scan demonstrated septal post-surgical wall motion changes and an ejection fraction (EF) of 59%, with no evidence of myocardial ischaemia to suggest a steal phenomenon\",\"source\":\"case\"},{\"claim_id\":8,\"label\":\"SUPPORTED\",\"evidence\":\"Inpatient telemetry demonstrated incidental runs of asymptomatic non-sustained ventricular tachycardia\",\"source\":\"case\"},{\"claim_id\":9,\"label\":\"NOT_FOUND\",\"evidence\":\"Left and right ventricular volumes and ejection fraction (EF 55%) were normal\",\"source\":\"case\"},{\"claim_id\":10,\"label\":\"SUPPORTED\",\"evidence\":\"Invasive angiography confirmed a fistula between an unroofed first septal perforator and the LV cavity\",\"source\":\"case\"}]}",
+     "role": "evidence_checker",
+     "provider": "groq",
+     "model": "openai/gpt-oss-20b",
+     "prompt_tokens": 1872,
+     "completion_tokens": 556,
+     "latency_s": 1.2913953330134973,
+     "cached": false
+    }
+   },
+   {
+    "role": "verifier_a",
+    "task": "verify",
+    "messages": [
+     {
+      "role": "system",
+      "content": "This is a research simulation on published, de-identified case reports. No real patient is involved.\nYou are an independent reviewer of a proposed diagnosis. You work alone: you have not seen any\nother reviewer's opinion and nobody will see yours before you answer.\nDecide whether the PROPOSED DIAGNOSIS is the single best explanation of this case.\nBe critical: look for key findings it does not explain and for a better alternative.\n\nYou may use one tool before answering:\n  orphadata_lookup(name) -> Orphanet entry for a disease: ORPHA code, synonyms, definition and typical phenotypes.\nTo call it, reply with ONLY: {\"action\": \"tool\", \"tool\": \"orphadata_lookup\", \"args\": {\"name\": \"<disease name>\"}}\nYou can call it at most 0 times. When you are ready, reply with the final JSON.\n\nFinal answer format (JSON only):\n{\"action\": \"final\",\n \"verdict\": \"SUPPORT\" | \"REFUTE\" | \"UNSURE\",\n \"confidence\": <probability from 0 to 1 that the proposed diagnosis is correct>,\n \"alternative_diagnosis\": \"<your best alternative if you REFUTE, else null>\",\n \"reason\": \"<one or two short sentences, at most 40 words>\"}\nReply with exactly one JSON object and nothing else."
+     },
+     {
+      "role": "user",
+      "content": "CASE:\nBasic Information: 57-year-old male renal transplant recipient.\nClinical Presentation: The patient was admitted for evaluation of recurrent presyncope. Despite appropriate resting bradycardia, pre-myectomy resting echocardiogram demonstrated severe dynamic left ventricular outflow tract (LVOT) obstruction and significant mitral valve systolic anterior motion resulting in moderate-to-severe mitral regurgitation. One year earlier, the patient had undergone surgical myectomy for hypertrophic obstructive cardiomyopathy (HOCM) with persistent class II–III dyspnoea, and presyncope on medical therapy. Surgical myectomy reduced septal thickness and decreased the resting peak LVOT pressure gradient. Six months after surgery, the patient reported progressive exertional dyspnoea and orthostatic presyncope. A new left bundle branch block was noted. Given the known residual post-surgical LVOT gradient and occasional postural hypotension, repeat resting and stress echocardiography was arranged. Exercise stress echocardiogram did not induce ischaemia, arrhythmia, or a significant LVOT gradient, but an apparent shunt across the ventricular septum was noted. Computed tomography coronary angiography (CTCA) demonstrated a large calibre first septal perforating artery extending to the endocardial border of the LVOT, with probable communication with the LV cavity, and a ventricular septal defect was excluded. Invasive angiography confirmed a fistula between an unroofed first septal perforator and the LV cavity. Adenosine myocardial perfusion scan demonstrated septal post-surgical wall motion changes and an ejection fraction (EF) of 59%, with no evidence of myocardial ischaemia to suggest a steal phenomenon. Inpatient telemetry demonstrated incidental runs of asymptomatic non-sustained ventricular tachycardia. Given the lack of symptom-rhythm correlation between ventricular tachycardia and presyncope, fludrocortisone was initiated for recurrent presyncope due to orthostatic hypotension, resulting in symptomatic improvement.\nPhysical Examination: Heart rate was 63 b.p.m. and blood pressure 106/70 mmHg, with evidence of orthostatic hypotension (standing blood pressure 86/57 mmHg). There was a loud systolic murmur heard at the left sternal edge, radiating to the carotid arteries, with no significant augmentation with dynamic manoeuvres and no clinical signs of heart failure.\nPast Medical History: History of surgical myectomy for HOCM, renal transplant for end-stage renal failure secondary to reflux nephropathy, hypertension, and dyslipidaemia.\nInitial Test Results: Pre-myectomy resting echocardiogram demonstrated severe dynamic left ventricular outflow tract (LVOT) obstruction (85 mmHg at rest and 140 mmHg on Valsalva) associated with increased septal thickness (18 mm) and significant mitral valve systolic anterior motion resulting in moderate-to-severe mitral regurgitation. Left and right ventricular volumes and ejection fraction (EF 55%) were normal. Pre-myectomy exercise stress echocardiography was electrically and symptomatically negative for inducible ischaemia, but showed evidence of severe dynamic intracavity obstruction post-exercise and moderate-severe dynamic mitral regurgitation. Coronary angiography revealed a right-dominant coronary system with type II left anterior descending artery and non-obstructive coronary artery disease. Post-surgical resting echocardiography demonstrated a significant reduction in LVOT gradient (now 5 mmHg).\n\nPROPOSED DIAGNOSIS: Coronary artery fistula\nPROPOSED DIFFERENTIAL: Hypertrophic obstructive cardiomyopathy (post‑myectomy residual obstruction); Orthostatic hypotension (autonomic dysfunction); Non‑sustained ventricular tachycardia; Post‑myectomy syndrome\n\nCLAIM CHECK SUMMARY (automatic check of the proposer's reasoning against the record):\n11 claims: 8 supported, 1 contradicted, 2 not found in the record.\n- CONTRADICTED: The patient has persistent LVOT obstruction after myectomy\n- NOT_FOUND: The patient has a murmur due to LVOT obstruction\n- NOT_FOUND: CMR can quantify shunt volume and guide management\n\nGive your verdict as JSON."
+     }
+    ],
+    "temperature": 0.0,
+    "max_tokens": 512,
+    "sample_tag": "",
+    "repeat": 0,
+    "requested_seed": null,
+    "provider_seed_sent": false,
+    "response": {
+     "text": "{\"action\": \"final\", \"verdict\": \"SUPPORT\", \"confidence\": 0.95, \"alternative_diagnosis\": null, \"reason\": \"Invasive angiography explicitly confirmed a fistula between an unroofed first septal perforator and the LV cavity. This anatomical finding is the specific diagnosis for the coronary anomaly identified.\"}",
+     "role": "verifier_a",
+     "provider": "groq",
+     "model": "qwen/qwen3.8-27b",
+     "prompt_tokens": 1232,
+     "completion_tokens": 74,
+     "latency_s": 0.31900508399121463,
+     "cached": false
+    }
+   },
+   {
+    "role": "verifier_c",
+    "task": "verify",
+    "provider": "groq",
+    "model": "openai/gpt-oss-20b",
+    "temperature": 0.0,
+    "max_tokens": 512,
+    "messages": [
+     {
+      "role": "system",
+      "content": "This is a research simulation on published, de-identified case reports. No real patient is involved.\nYou are an independent reviewer of a proposed diagnosis. You work alone: you have not seen any\nother reviewer's opinion and nobody will see yours before you answer.\nDecide whether the PROPOSED DIAGNOSIS is the single best explanation of this case.\nBe critical: look for key findings it does not explain and for a better alternative.\n\nYou may use one tool before answering:\n  orphadata_lookup(name) -> Orphanet entry for a disease: ORPHA code, synonyms, definition and typical phenotypes.\nTo call it, reply with ONLY: {\"action\": \"tool\", \"tool\": \"orphadata_lookup\", \"args\": {\"name\": \"<disease name>\"}}\nYou can call it at most 0 times. When you are ready, reply with the final JSON.\n\nFinal answer format (JSON only):\n{\"action\": \"final\",\n \"verdict\": \"SUPPORT\" | \"REFUTE\" | \"UNSURE\",\n \"confidence\": <probability from 0 to 1 that the proposed diagnosis is correct>,\n \"alternative_diagnosis\": \"<your best alternative if you REFUTE, else null>\",\n \"reason\": \"<one or two short sentences, at most 40 words>\"}\nReply with exactly one JSON object and nothing else."
+     },
+     {
+      "role": "user",
+      "content": "CASE:\nBasic Information: 57-year-old male renal transplant recipient.\nClinical Presentation: The patient was admitted for evaluation of recurrent presyncope. Despite appropriate resting bradycardia, pre-myectomy resting echocardiogram demonstrated severe dynamic left ventricular outflow tract (LVOT) obstruction and significant mitral valve systolic anterior motion resulting in moderate-to-severe mitral regurgitation. One year earlier, the patient had undergone surgical myectomy for hypertrophic obstructive cardiomyopathy (HOCM) with persistent class II–III dyspnoea, and presyncope on medical therapy. Surgical myectomy reduced septal thickness and decreased the resting peak LVOT pressure gradient. Six months after surgery, the patient reported progressive exertional dyspnoea and orthostatic presyncope. A new left bundle branch block was noted. Given the known residual post-surgical LVOT gradient and occasional postural hypotension, repeat resting and stress echocardiography was arranged. Exercise stress echocardiogram did not induce ischaemia, arrhythmia, or a significant LVOT gradient, but an apparent shunt across the ventricular septum was noted. Computed tomography coronary angiography (CTCA) demonstrated a large calibre first septal perforating artery extending to the endocardial border of the LVOT, with probable communication with the LV cavity, and a ventricular septal defect was excluded. Invasive angiography confirmed a fistula between an unroofed first septal perforator and the LV cavity. Adenosine myocardial perfusion scan demonstrated septal post-surgical wall motion changes and an ejection fraction (EF) of 59%, with no evidence of myocardial ischaemia to suggest a steal phenomenon. Inpatient telemetry demonstrated incidental runs of asymptomatic non-sustained ventricular tachycardia. Given the lack of symptom-rhythm correlation between ventricular tachycardia and presyncope, fludrocortisone was initiated for recurrent presyncope due to orthostatic hypotension, resulting in symptomatic improvement.\nPhysical Examination: Heart rate was 63 b.p.m. and blood pressure 106/70 mmHg, with evidence of orthostatic hypotension (standing blood pressure 86/57 mmHg). There was a loud systolic murmur heard at the left sternal edge, radiating to the carotid arteries, with no significant augmentation with dynamic manoeuvres and no clinical signs of heart failure.\nPast Medical History: History of surgical myectomy for HOCM, renal transplant for end-stage renal failure secondary to reflux nephropathy, hypertension, and dyslipidaemia.\nInitial Test Results: Pre-myectomy resting echocardiogram demonstrated severe dynamic left ventricular outflow tract (LVOT) obstruction (85 mmHg at rest and 140 mmHg on Valsalva) associated with increased septal thickness (18 mm) and significant mitral valve systolic anterior motion resulting in moderate-to-severe mitral regurgitation. Left and right ventricular volumes and ejection fraction (EF 55%) were normal. Pre-myectomy exercise stress echocardiography was electrically and symptomatically negative for inducible ischaemia, but showed evidence of severe dynamic intracavity obstruction post-exercise and moderate-severe dynamic mitral regurgitation. Coronary angiography revealed a right-dominant coronary system with type II left anterior descending artery and non-obstructive coronary artery disease. Post-surgical resting echocardiography demonstrated a significant reduction in LVOT gradient (now 5 mmHg).\n\nPROPOSED DIAGNOSIS: Coronary artery fistula\nPROPOSED DIFFERENTIAL: Hypertrophic obstructive cardiomyopathy (post‑myectomy residual obstruction); Orthostatic hypotension (autonomic dysfunction); Non‑sustained ventricular tachycardia; Post‑myectomy syndrome\n\nCLAIM CHECK SUMMARY (automatic check of the proposer's reasoning against the record):\n11 claims: 8 supported, 1 contradicted, 2 not found in the record.\n- CONTRADICTED: The patient has persistent LVOT obstruction after myectomy\n- NOT_FOUND: The patient has a murmur due to LVOT obstruction\n- NOT_FOUND: CMR can quantify shunt volume and guide management\n\nGive your verdict as JSON."
+     }
+    ],
+    "error": "rate/quota limit: Error code: 429 - {'error': {'message': 'Rate limit reached for model `openai/gpt-oss-20b` in organization `org_01m6kt5f3gem8b1vqq937tr5fy` service tier `on_demand` on tokens per day (TPD): Limit 200000, Used 199141, Requested 1236. Please try again in 2m42.864s. Need more tokens? Upgrade to Dev Tier today at https://console.groq.com/settings/billing', 'type': 'tokens', 'code': 'rate_limit_exceeded'}}",
+    "repeat": 0,
+    "requested_seed": null
+   },
+   {
+    "role": "verifier_b",
+    "task": "verify",
+    "messages": [
+     {
+      "role": "system",
+      "content": "This is a research simulation on published, de-identified case reports. No real patient is involved.\nYou are an independent reviewer of a proposed diagnosis. You work alone: you have not seen any\nother reviewer's opinion and nobody will see yours before you answer.\nDecide whether the PROPOSED DIAGNOSIS is the single best explanation of this case.\nBe critical: look for key findings it does not explain and for a better alternative.\n\nYou may use one tool before answering:\n  orphadata_lookup(name) -> Orphanet entry for a disease: ORPHA code, synonyms, definition and typical phenotypes.\nTo call it, reply with ONLY: {\"action\": \"tool\", \"tool\": \"orphadata_lookup\", \"args\": {\"name\": \"<disease name>\"}}\nYou can call it at most 0 times. When you are ready, reply with the final JSON.\n\nFinal answer format (JSON only):\n{\"action\": \"final\",\n \"verdict\": \"SUPPORT\" | \"REFUTE\" | \"UNSURE\",\n \"confidence\": <probability from 0 to 1 that the proposed diagnosis is correct>,\n \"alternative_diagnosis\": \"<your best alternative if you REFUTE, else null>\",\n \"reason\": \"<one or two short sentences, at most 40 words>\"}\nReply with exactly one JSON object and nothing else."
+     },
+     {
+      "role": "user",
+      "content": "CASE:\nBasic Information: 57-year-old male renal transplant recipient.\nClinical Presentation: The patient was admitted for evaluation of recurrent presyncope. Despite appropriate resting bradycardia, pre-myectomy resting echocardiogram demonstrated severe dynamic left ventricular outflow tract (LVOT) obstruction and significant mitral valve systolic anterior motion resulting in moderate-to-severe mitral regurgitation. One year earlier, the patient had undergone surgical myectomy for hypertrophic obstructive cardiomyopathy (HOCM) with persistent class II–III dyspnoea, and presyncope on medical therapy. Surgical myectomy reduced septal thickness and decreased the resting peak LVOT pressure gradient. Six months after surgery, the patient reported progressive exertional dyspnoea and orthostatic presyncope. A new left bundle branch block was noted. Given the known residual post-surgical LVOT gradient and occasional postural hypotension, repeat resting and stress echocardiography was arranged. Exercise stress echocardiogram did not induce ischaemia, arrhythmia, or a significant LVOT gradient, but an apparent shunt across the ventricular septum was noted. Computed tomography coronary angiography (CTCA) demonstrated a large calibre first septal perforating artery extending to the endocardial border of the LVOT, with probable communication with the LV cavity, and a ventricular septal defect was excluded. Invasive angiography confirmed a fistula between an unroofed first septal perforator and the LV cavity. Adenosine myocardial perfusion scan demonstrated septal post-surgical wall motion changes and an ejection fraction (EF) of 59%, with no evidence of myocardial ischaemia to suggest a steal phenomenon. Inpatient telemetry demonstrated incidental runs of asymptomatic non-sustained ventricular tachycardia. Given the lack of symptom-rhythm correlation between ventricular tachycardia and presyncope, fludrocortisone was initiated for recurrent presyncope due to orthostatic hypotension, resulting in symptomatic improvement.\nPhysical Examination: Heart rate was 63 b.p.m. and blood pressure 106/70 mmHg, with evidence of orthostatic hypotension (standing blood pressure 86/57 mmHg). There was a loud systolic murmur heard at the left sternal edge, radiating to the carotid arteries, with no significant augmentation with dynamic manoeuvres and no clinical signs of heart failure.\nPast Medical History: History of surgical myectomy for HOCM, renal transplant for end-stage renal failure secondary to reflux nephropathy, hypertension, and dyslipidaemia.\nInitial Test Results: Pre-myectomy resting echocardiogram demonstrated severe dynamic left ventricular outflow tract (LVOT) obstruction (85 mmHg at rest and 140 mmHg on Valsalva) associated with increased septal thickness (18 mm) and significant mitral valve systolic anterior motion resulting in moderate-to-severe mitral regurgitation. Left and right ventricular volumes and ejection fraction (EF 55%) were normal. Pre-myectomy exercise stress echocardiography was electrically and symptomatically negative for inducible ischaemia, but showed evidence of severe dynamic intracavity obstruction post-exercise and moderate-severe dynamic mitral regurgitation. Coronary angiography revealed a right-dominant coronary system with type II left anterior descending artery and non-obstructive coronary artery disease. Post-surgical resting echocardiography demonstrated a significant reduction in LVOT gradient (now 5 mmHg).\n\nPROPOSED DIAGNOSIS: Coronary artery fistula\nPROPOSED DIFFERENTIAL: Hypertrophic obstructive cardiomyopathy (post‑myectomy residual obstruction); Orthostatic hypotension (autonomic dysfunction); Non‑sustained ventricular tachycardia; Post‑myectomy syndrome\n\nCLAIM CHECK SUMMARY (automatic check of the proposer's reasoning against the record):\n11 claims: 8 supported, 1 contradicted, 2 not found in the record.\n- CONTRADICTED: The patient has persistent LVOT obstruction after myectomy\n- NOT_FOUND: The patient has a murmur due to LVOT obstruction\n- NOT_FOUND: CMR can quantify shunt volume and guide management\n\nGive your verdict as JSON."
+     }
+    ],
+    "temperature": 0.0,
+    "max_tokens": 512,
+    "sample_tag": "",
+    "repeat": 0,
+    "requested_seed": null,
+    "provider_seed_sent": false,
+    "response": {
+     "text": "```json\n{\"action\": \"final\",\n \"verdict\": \"SUPPORT\",\n \"confidence\": 0.95,\n \"alternative_diagnosis\": null,\n \"reason\": \"Invasive angiography and CTCA confirmed a coronary-cameral fistula between an unroofed first septal perforating artery and the left ventricular cavity following septal myectomy.\"}\n```",
+     "role": "verifier_b",
+     "provider": "gemini",
+     "model": "gemini-3.5-flash-lite",
+     "prompt_tokens": 1124,
+     "completion_tokens": 78,
+     "latency_s": 6.566905583022162,
+     "cached": false
+    }
+   },
+   {
+    "role": "verifier_c",
+    "task": "verify",
+    "messages": [
+     {
+      "role": "system",
+      "content": "This is a research simulation on published, de-identified case reports. No real patient is involved.\nYou are an independent reviewer of a proposed diagnosis. You work alone: you have not seen any\nother reviewer's opinion and nobody will see yours before you answer.\nDecide whether the PROPOSED DIAGNOSIS is the single best explanation of this case.\nBe critical: look for key findings it does not explain and for a better alternative.\n\nYou may use one tool before answering:\n  orphadata_lookup(name) -> Orphanet entry for a disease: ORPHA code, synonyms, definition and typical phenotypes.\nTo call it, reply with ONLY: {\"action\": \"tool\", \"tool\": \"orphadata_lookup\", \"args\": {\"name\": \"<disease name>\"}}\nYou can call it at most 0 times. When you are ready, reply with the final JSON.\n\nFinal answer format (JSON only):\n{\"action\": \"final\",\n \"verdict\": \"SUPPORT\" | \"REFUTE\" | \"UNSURE\",\n \"confidence\": <probability from 0 to 1 that the proposed diagnosis is correct>,\n \"alternative_diagnosis\": \"<your best alternative if you REFUTE, else null>\",\n \"reason\": \"<one or two short sentences, at most 40 words>\"}\nReply with exactly one JSON object and nothing else."
+     },
+     {
+      "role": "user",
+      "content": "CASE:\nBasic Information: 57-year-old male renal transplant recipient.\nClinical Presentation: The patient was admitted for evaluation of recurrent presyncope. Despite appropriate resting bradycardia, pre-myectomy resting echocardiogram demonstrated severe dynamic left ventricular outflow tract (LVOT) obstruction and significant mitral valve systolic anterior motion resulting in moderate-to-severe mitral regurgitation. One year earlier, the patient had undergone surgical myectomy for hypertrophic obstructive cardiomyopathy (HOCM) with persistent class II–III dyspnoea, and presyncope on medical therapy. Surgical myectomy reduced septal thickness and decreased the resting peak LVOT pressure gradient. Six months after surgery, the patient reported progressive exertional dyspnoea and orthostatic presyncope. A new left bundle branch block was noted. Given the known residual post-surgical LVOT gradient and occasional postural hypotension, repeat resting and stress echocardiography was arranged. Exercise stress echocardiogram did not induce ischaemia, arrhythmia, or a significant LVOT gradient, but an apparent shunt across the ventricular septum was noted. Computed tomography coronary angiography (CTCA) demonstrated a large calibre first septal perforating artery extending to the endocardial border of the LVOT, with probable communication with the LV cavity, and a ventricular septal defect was excluded. Invasive angiography confirmed a fistula between an unroofed first septal perforator and the LV cavity. Adenosine myocardial perfusion scan demonstrated septal post-surgical wall motion changes and an ejection fraction (EF) of 59%, with no evidence of myocardial ischaemia to suggest a steal phenomenon. Inpatient telemetry demonstrated incidental runs of asymptomatic non-sustained ventricular tachycardia. Given the lack of symptom-rhythm correlation between ventricular tachycardia and presyncope, fludrocortisone was initiated for recurrent presyncope due to orthostatic hypotension, resulting in symptomatic improvement.\nPhysical Examination: Heart rate was 63 b.p.m. and blood pressure 106/70 mmHg, with evidence of orthostatic hypotension (standing blood pressure 86/57 mmHg). There was a loud systolic murmur heard at the left sternal edge, radiating to the carotid arteries, with no significant augmentation with dynamic manoeuvres and no clinical signs of heart failure.\nPast Medical History: History of surgical myectomy for HOCM, renal transplant for end-stage renal failure secondary to reflux nephropathy, hypertension, and dyslipidaemia.\nInitial Test Results: Pre-myectomy resting echocardiogram demonstrated severe dynamic left ventricular outflow tract (LVOT) obstruction (85 mmHg at rest and 140 mmHg on Valsalva) associated with increased septal thickness (18 mm) and significant mitral valve systolic anterior motion resulting in moderate-to-severe mitral regurgitation. Left and right ventricular volumes and ejection fraction (EF 55%) were normal. Pre-myectomy exercise stress echocardiography was electrically and symptomatically negative for inducible ischaemia, but showed evidence of severe dynamic intracavity obstruction post-exercise and moderate-severe dynamic mitral regurgitation. Coronary angiography revealed a right-dominant coronary system with type II left anterior descending artery and non-obstructive coronary artery disease. Post-surgical resting echocardiography demonstrated a significant reduction in LVOT gradient (now 5 mmHg).\n\nPROPOSED DIAGNOSIS: Coronary artery fistula\nPROPOSED DIFFERENTIAL: Hypertrophic obstructive cardiomyopathy (post‑myectomy residual obstruction); Orthostatic hypotension (autonomic dysfunction); Non‑sustained ventricular tachycardia; Post‑myectomy syndrome\n\nCLAIM CHECK SUMMARY (automatic check of the proposer's reasoning against the record):\n11 claims: 8 supported, 1 contradicted, 2 not found in the record.\n- CONTRADICTED: The patient has persistent LVOT obstruction after myectomy\n- NOT_FOUND: The patient has a murmur due to LVOT obstruction\n- NOT_FOUND: CMR can quantify shunt volume and guide management\n\nGive your verdict as JSON."
+     }
+    ],
+    "temperature": 0.0,
+    "max_tokens": 512,
+    "sample_tag": "",
+    "repeat": 0,
+    "requested_seed": null,
+    "provider_seed_sent": false,
+    "response": {
+     "text": "{\"action\":\"final\",\"verdict\":\"SUPPORT\",\"confidence\":0.8,\"alternative_diagnosis\":null,\"reason\":\"Imaging confirms a fistula between a septal perforator and the LV, matching the described shunt and explaining the abnormal flow; other findings do not negate this diagnosis.\"}",
+     "role": "verifier_c",
+     "provider": "groq",
+     "model": "openai/gpt-oss-safeguard-20b",
+     "prompt_tokens": 1231,
+     "completion_tokens": 311,
+     "latency_s": 0.5546262909192592,
+     "cached": false
+    }
+   }
+  ]
+ }
+}

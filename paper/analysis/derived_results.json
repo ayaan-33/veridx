@@ -1,0 +1,121 @@
+{
+  "description": "Derived from saved artifacts; no generated clinical outcomes or new API calls.",
+  "paired_b0_veridx": {
+    "case_ids": [
+      103,
+      107,
+      152,
+      161,
+      170,
+      175,
+      208,
+      216,
+      232,
+      238,
+      251,
+      295
+    ],
+    "n": 12,
+    "b0_correct": 7,
+    "veridx_correct": 8,
+    "a_only": 1,
+    "b_only": 2,
+    "p_value": 1.0
+  },
+  "b0_normalized_exact_repeat_agreement": [
+    {
+      "trials": [
+        0,
+        1
+      ],
+      "same": 14,
+      "n": 20,
+      "agreement": 0.7
+    },
+    {
+      "trials": [
+        0,
+        2
+      ],
+      "same": 13,
+      "n": 20,
+      "agreement": 0.65
+    },
+    {
+      "trials": [
+        1,
+        2
+      ],
+      "same": 14,
+      "n": 20,
+      "agreement": 0.7
+    }
+  ],
+  "extreme_case_accuracy_bounds": {
+    "b0_single": {
+      "correct": 7,
+      "scored": 18,
+      "unscored": 2,
+      "lower": 0.35,
+      "upper": 0.45
+    },
+    "veridx": {
+      "correct": 8,
+      "scored": 12,
+      "unscored": 8,
+      "lower": 0.4,
+      "upper": 0.8
+    }
+  },
+  "selective_accuracy_80": 0.6,
+  "accepted_scored_reports": {
+    "n": 10,
+    "correct": 6,
+    "claim_labels": {
+      "SUPPORTED": 82,
+      "NOT_FOUND": 25,
+      "CONTRADICTED": 3
+    },
+    "micro_unsupported_fraction": 0.2545454545454545,
+    "macro_unsupported_fraction": 0.2578787878787879,
+    "qualification": "Checker-assigned support labels, not human-adjudicated hallucination prevalence."
+  },
+  "calibration": {
+    "method": "platt",
+    "xs": null,
+    "ys": null,
+    "a": 57.79623973450531,
+    "b": -40.13575407370405,
+    "raw_threshold_at_p_0_6": 0.7014508100880555
+  },
+  "hypothetical_cost_usd_at_1_per_million_tokens": {
+    "veridx": 0.010142,
+    "b0": 0.001264,
+    "qualification": "Illustrative planning calculation from rounded table averages; not actual prices or bills."
+  },
+  "source_sha256": {
+    "data/splits/eval_test20_v1.json": "53b4d88c2a1226622102c93c21abff82a2f1b47635df05500d7d5e35bf292a78",
+    "results/eval/live/scores_b0_single_initial_test.jsonl": "cf3110b287822b6213b76ecc8fb85d1bc3e65a1f67694f788575b82ad421e273",
+    "results/eval/live/scores_veridx_initial_test.jsonl": "77f2a1b71f6238e4505472fa33a9a0cda730ecfb8c44de8040c858e6eb80c6aa",
+    "results/runs/live/veridx/initial/103.json": "55f44930e4290768dbb5ce1e9b265c011bd3654b33736ede2a34b4d5b7076707",
+    "results/runs/live/veridx/initial/107.json": "709ccfc715ad378ed1afe4a81206e1266292b2cbba87880a59234ef9cb72cbf8",
+    "results/runs/live/veridx/initial/152.json": "569912fc66329c1f0b610e4d018a3c90a7f33e0227d78d48cca9ef2549f021bb",
+    "results/runs/live/veridx/initial/161.json": "be1371a2b0b61625774d9938f03bdabbee9ab88b159356d945793418d0ffa8e6",
+    "results/runs/live/veridx/initial/170.json": "22d8234e97ff961a803739558b69f0c16a0c2a2b00d8641f1cabd54d903b38b7",
+    "results/runs/live/veridx/initial/175.json": "314edfb1ba59d850a0088f48b941fdfb711cb812f2f7860f256299e39f1fb0e9",
+    "results/runs/live/veridx/initial/208.json": "4d25d649896bfd70c22af2a0035a512ef93d4e93e4c8dceaa7f963eb6c80613e",
+    "results/runs/live/veridx/initial/216.json": "c02b591cc36a0e81aac8eb21327417b10a97fe6ec0e92a138beae00474e63df0",
+    "results/runs/live/veridx/initial/232.json": "f2be5b5433bd377432eb4670246c9a5d28a12f16e1840f12c2224b296fbb55f4",
+    "results/runs/live/veridx/initial/295.json": "2a8f8cf8ad0a20f52485e408e449691a1c481234da12f5acf303a61d99c87af2",
+    "results/calibration/live/veridx_calibrator.json": "8d2e320c9eac651864757a4b0784899306bf6dcf2de012808e9c8ff0abc14955",
+    "results/eval/live/repeat_1/scores_b0_single_initial_test.jsonl": "24e22d1ad7605b48da46cca6acab25b2f2a7cf937c25d5b9819ef08ce7349d99",
+    "results/eval/live/repeat_2/scores_b0_single_initial_test.jsonl": "9508defb094a99631aee9e158689e89aba3731916ff78647406109769b8972d7",
+    "results/eval/live/planted_errors.json": "4e1e47c2bcdfbe1aaed7d2f781ef2dea024b6de206d5400e2075bbf6d09d9ae7",
+    "results/eval/live/real_errors.json": "9608f10cc0abc601d31240b9f7d4789dcca099030f8eeace445863742eed27c8",
+    "results/judge_audit/live/judge_audit.json": "7cea30c73aa2d374dd66dc55b2961d3a3efcf1fe17a4c4edd8288c7250b0b138",
+    "results/eval/live/failure_analysis_veridx_test.json": "5844d9574b82d262fb039401ce8460103e5a34d62683b73fac20abf88ea7457a",
+    "results/phase2/phase2_summary.json": "cbf5b0b988493bc0c9460d39a89f000ccac2515e3e4cc9afa7bf2ab5bd4cf73a",
+    "configs/models.yaml": "1ca9bb7050fabcd9beb63af823bafab1a55f93bde4b7a5b69a25f5ddaa41c9e7",
+    "configs/experiment.yaml": "234ef5fdbb56819d79b0c597cb06d151cedfe41b34cbfe2e894344c7dae86971"
+  }
+}

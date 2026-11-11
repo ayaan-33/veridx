@@ -164,11 +164,16 @@ def _write(name: str, header: list[str], rows: list[list], caption: str, label: 
     esc = lambda x: (str(x).replace("%", r"\%").replace("&", r"\&").replace("_", r"\_")
                      .replace("±", r"$\pm$").replace("–", "--").replace("κ", r"$\kappa$"))
     spec = colspec or ("l" + "c" * (len(header) - 1))
-    tex = [r"\begin{table}[t]", r"\centering", r"\footnotesize", r"\setlength{\tabcolsep}{3pt}",
-           rf"\caption{{{esc(caption)}}}", rf"\label{{{label}}}", rf"\begin{{tabular}}{{{spec}}}", r"\toprule",
-           " & ".join(rf"\textbf{{{esc(h)}}}" for h in header) + r" \\", r"\midrule"]
+    wide = len(header) >= 5          # wide tables span both IEEE columns and are scaled to fit
+    env = "table*" if wide else "table"
+    tex = [rf"\begin{{{env}}}[t]", r"\centering", r"\footnotesize", r"\setlength{\tabcolsep}{3pt}",
+           rf"\caption{{{esc(caption)}}}", rf"\label{{{label}}}"]
+    if wide:
+        tex.append(r"\resizebox{\ifdim\width>\textwidth\textwidth\else\width\fi}{!}{%")  # shrink only
+    tex += [rf"\begin{{tabular}}{{{spec}}}", r"\toprule",
+            " & ".join(rf"\textbf{{{esc(h)}}}" for h in header) + r" \\", r"\midrule"]
     tex += [" & ".join(esc(c) for c in r) + r" \\" for r in rows]
-    tex += [r"\bottomrule", r"\end{tabular}", r"\end{table}"]
+    tex += [r"\bottomrule", r"\end{tabular}"] + (["}"] if wide else []) + [rf"\end{{{env}}}"]
     (TEX / f"{name}.tex").write_text("\n".join(tex) + "\n", encoding="utf-8")
 
 
@@ -255,9 +260,10 @@ def build() -> dict:
     # gap-resolution table
     gap = gap_resolution(S, planted, real)
     _write("gap_resolution", ["Gap", "Method / component", "Metric", "Base paper result", "Our result", "Addressed?"],
-           gap, "Gap-resolution table (first visit, fixed 20-case test set)", "tab:gaps", "p{0.6cm}p{2.0cm}p{1.6cm}p{1.2cm}p{1.6cm}p{1.0cm}")
+           gap, "Gap-resolution table (first visit, fixed 20-case test set)", "tab:gaps", "p{1.0cm}p{4.2cm}p{3.6cm}p{3.0cm}p{4.6cm}p{1.6cm}")
 
     figures(res)
+    paper_assets(res)
     traces = export_traces()
     res["trace_samples"] = traces
     (OUT / "phase2_summary.json").write_text(json.dumps(res, indent=1, default=str), encoding="utf-8")
@@ -390,7 +396,7 @@ def figures(res: dict) -> None:
         lines.append(rf"\addplot+[mark=none,thick] coordinates {{{coords}}}; \addlegendentry{{{name}}}")
     (TEX / "fig_risk_coverage.tex").write_text("\n".join([
         r"\begin{figure}[t]", r"\centering", r"\begin{tikzpicture}",
-        r"\begin{axis}[width=\columnwidth,height=4.6cm,xlabel={Coverage},ylabel={Risk (\% wrong)},"
+        r"\begin{axis}[width=\columnwidth,height=3.8cm,xlabel={Coverage},ylabel={Risk (\% wrong)},"
         r"legend pos=north west,legend style={font=\scriptsize},ymin=0,ymax=100]"] + lines + [
         r"\end{axis}", r"\end{tikzpicture}",
         r"\caption{Risk--coverage curve of VeriDx on the test set: answering the most confident cases first.}",
@@ -427,3 +433,132 @@ def export_traces(n_each: int = 2) -> list[str]:
             p.write_text(runs[i].model_dump_json(indent=1), encoding="utf-8")
             written.append(str(p.relative_to(config.ROOT)))
     return written
+
+
+# ------------------------------------------------------------------ paper assets
+def _texfile(name: str, lines: list[str]) -> None:
+    TEX.mkdir(parents=True, exist_ok=True)
+    (TEX / f"{name}.tex").write_text("\n".join(lines) + "\n", encoding="utf-8")
+
+
+def paper_assets(res: dict) -> None:
+    """Extra tables and figures for the paper, all derived from repository files:
+    dataset statistics, model/settings table, judge audit, reliability diagram,
+    ablation bar chart and failure taxonomy."""
+    import yaml
+    from collections import Counter
+    from ..data import load_cases
+
+    # --- dataset table
+    split = json.loads(config.SPLIT_PATH.read_text(encoding="utf-8"))
+    cases = {c.case_id: c for c in load_cases()}
+    calib = set(json.loads((config.ROOT / "data/splits/calib_dev15_v1.json").read_text())["case_ids"])
+    rows = []
+    for name, ids, use in (("All cases", list(cases), "--"), ("Dev split", split["dev"], "prompt design, calibration"),
+                           ("Test split", split["test"], "held out"),
+                           ("Calibration subset", sorted(calib), "Platt fitting only"),
+                           ("Evaluation subset", sorted(test_ids()), "E1--E6 (never tuned on)")):
+        cs = [cases[i] for i in ids]
+        rows.append(rf"{name} & {len(cs)} & {len({c.category for c in cs})} & "
+                    rf"{np.mean([len(c.initial.split()) for c in cs]):.0f} & "
+                    rf"{np.mean([len(c.follow_up.split()) for c in cs]):.0f} & {use} \\")
+    _texfile("tab_dataset", [r"\begin{table*}[t]", r"\centering", r"\footnotesize", r"\setlength{\tabcolsep}{3pt}",
+        r"\caption{Dataset and fixed splits (MAC rare-disease set). Words = mean words per case text.}",
+        r"\label{tab:dataset}", r"\begin{tabular}{lccccl}", r"\toprule",
+        r"\textbf{Set} & \textbf{Cases} & \textbf{Categories} & \textbf{Words (first)} & \textbf{Words (follow-up)} & \textbf{Use} \\",
+        r"\midrule"] + rows + [r"\bottomrule", r"\end{tabular}", r"\end{table*}"])
+
+    # --- models and settings table (read from the frozen configs)
+    roles = yaml.safe_load((config.CONFIG_DIR / "models.yaml").read_text())["roles"]
+    exp = yaml.safe_load((config.CONFIG_DIR / "experiment.yaml").read_text())
+    nice = [("proposer", "Proposer"), ("claim_extractor", "Claim extractor"), ("evidence_checker", "Evidence checker"),
+            ("verifier_a", "Verifier A"), ("verifier_b", "Verifier B"), ("verifier_c", "Verifier C"),
+            ("baseline", "Baselines B0/B2"), ("judge", "Judge")]
+    trows = []
+    for key, label in nice:
+        chain = roles.get(key, [])
+        primary = chain[0]["model"] if chain else "--"
+        fb = ", ".join(t["model"] for t in chain[1:] if t["provider"] != "openrouter" and t["provider"] != "cerebras") or "--"
+        trows.append(rf"{label} & {primary} & {fb} \\".replace("_", r"\_"))
+    _texfile("tab_models", [r"\begin{table}[t]", r"\centering", r"\scriptsize", r"\setlength{\tabcolsep}{2pt}",
+        r"\caption{Models per role (all free tiers), fallbacks, and run settings.}", r"\label{tab:models}",
+        r"\begin{tabular}{@{}p{1.55cm}p{2.75cm}p{3.5cm}@{}}", r"\toprule",
+        r"\textbf{Role} & \textbf{Primary model} & \textbf{Fallback(s)} \\", r"\midrule"] + trows + [r"\midrule",
+        rf"\multicolumn{{3}}{{p{{7.9cm}}}}{{Temperature 0 (same-model ablation 0.7); seeds 42--44 for trials; "
+        rf"tool calls per turn: proposer {exp['max_tool_calls']}, verifiers {exp.get('verifier_max_tool_calls', exp['max_tool_calls'])}; "
+        rf"re-proposal loops $\le {exp['max_repropose_loops']}$; acceptance threshold $\tau={exp['tau_accept']}$; "
+        rf"aggregator weights $w_v={exp['agg_weights']['verdict']}$, $w_c={exp['agg_weights']['claim_support']}$, "
+        rf"$w_p={exp['agg_weights']['contradiction_penalty']}$; MAC: {exp['mac_num_doctors']} doctors, "
+        rf"$\le {exp['mac_max_messages']}$ messages.}} \\", r"\bottomrule", r"\end{tabular}", r"\end{table}"])
+
+    # --- judge audit table
+    ja = _load(config.RESULTS_DIR / "judge_audit" / "live" / "judge_audit.json")
+    c, h = ja.get("controls", {}), ja.get("human", {})
+    def ag(a):
+        return ("--", "--", "0") if not a or not a.get("n") else (pct(a["agreement"], 0), num(a["kappa"], 2), str(a["n"]))
+    jrows = [("Positive controls (should score 5)", pct(c.get("positive_recall"), 0), "--", str(c.get("n_positive", 0))),
+             ("Negative controls (should not score 5)", pct(c.get("negative_specificity"), 0), "--", str(c.get("n_negative", 0))),
+             ("All controls", *ag(c.get("agreement")))]
+    for k, label in (("judge_vs_label_ayaan", "Judge vs. annotator 1"), ("judge_vs_label_gri", "Judge vs. annotator 2"),
+                     ("annotator_vs_annotator", "Annotator 1 vs. annotator 2"), ("judge_vs_consensus", "Judge vs. consensus")):
+        jrows.append((label, *ag(h.get(k))))
+    _texfile("tab_judge", [r"\begin{table}[t]", r"\centering", r"\footnotesize",
+        r"\caption{Reliability of the LLM judge (" + ", ".join(ja.get("controls", {}).get("judge_models", [])).replace("_", r"\_") + r").}",
+        r"\label{tab:judge}", r"\begin{tabular}{lccc}", r"\toprule",
+        r"\textbf{Comparison} & \textbf{Agreement} & \textbf{$\kappa$} & \textbf{n} \\", r"\midrule"]
+        + [" & ".join(c.replace("%", r"\%") for c in r) + r" \\" for r in jrows] + [r"\bottomrule", r"\end{tabular}", r"\end{table}"])
+
+    # --- reliability diagram (10 bins) for calibrated and raw confidence
+    vr = [r for r in rows_for("veridx") if r.get("top1_correct") is not None]
+    plots = []
+    for field, name, style in (("confidence", "calibrated", "blue"), ("raw_score", "raw", "red")):
+        pts = [(r[field], float(r["top1_correct"])) for r in vr if r.get(field) is not None]
+        if not pts:
+            continue
+        coords = []
+        for b in range(10):
+            inb = [y for x, y in pts if min(int(x * 10), 9) == b]
+            if inb:
+                coords.append(f"({(b + 0.5) / 10:.2f},{np.mean(inb):.3f})")
+        plots.append(rf"\addplot+[{style},mark=*] coordinates {{{' '.join(coords)}}}; \addlegendentry{{{name}}}")
+    _texfile("fig_reliability", [r"\begin{figure}[t]", r"\centering", r"\begin{tikzpicture}",
+        r"\begin{axis}[width=0.72\columnwidth,height=3.8cm,xmin=0,xmax=1,ymin=0,ymax=1,"
+        r"xlabel={Predicted confidence (bin centre)},ylabel={Observed accuracy},"
+        r"legend style={font=\scriptsize,at={(1.03,1)},anchor=north west}]", r"\addplot[dashed,gray,domain=0:1] {x}; \addlegendentry{perfect}"] + plots + [
+        r"\end{axis}", r"\end{tikzpicture}",
+        r"\caption{Reliability diagram of VeriDx confidence on the evaluation set (10 bins).}",
+        r"\label{fig:reliability}", r"\end{figure}"])
+
+    # --- ablation bar chart (top-1 per variant)
+    S = res["systems"]
+    sym, coords = [], []
+    for k, label in ABLATIONS:
+        s_ = S[k]
+        if s_["n_scored"]:
+            short = label.split(":")[0] if ":" in label else label
+            tag = {"veridx": "Full", "veridx_same_model": "Same model", "veridx_1v": "1 verifier",
+                   "veridx_no_calibration": "No calib.", "veridx_no_claims": "No claims",
+                   "veridx_no_loop": "No loop"}[k]
+            sym.append(tag)
+            coords.append(f"({tag},{100 * s_['top1']:.1f})")
+    _texfile("fig_ablation", [r"\begin{figure}[t]", r"\centering", r"\begin{tikzpicture}",
+        rf"\begin{{axis}}[ybar,width=\columnwidth,height=4.6cm,ymin=0,ymax=100,ylabel={{Top-1 (\%)}},"
+        rf"symbolic x coords={{{','.join(sym) or 'Full'}}},xtick=data,x tick label style={{rotate=25,anchor=east,font=\scriptsize}},"
+        r"nodes near coords,nodes near coords style={font=\tiny},bar width=10pt]",
+        rf"\addplot coordinates {{{' '.join(coords)}}};", r"\end{axis}", r"\end{tikzpicture}",
+        r"\caption{Ablation: top-1 accuracy when one component is removed (trial 0; see Table~\ref{tab:ablation} for n).}",
+        r"\label{fig:ablation}", r"\end{figure}"])
+
+    # --- failure taxonomy chart
+    fa = _load(eval_dir(False) / "failure_analysis_veridx_test.json") or _load(eval_dir(False) / "failure_analysis_veridx.json")
+    cats = (fa.get("stages", {}).get(STAGE, {}) or {}).get("categories", {})
+    names = {"incomplete_run": "Incomplete run", "unscored_judge_failure": "Judge failure",
+             "right_to_wrong_after_revision": "Right-to-wrong", "incorrect_diagnosis_accepted": "Wrong (accepted)",
+             "wrong_with_contradicted_claims": "Wrong (contradicted)", "incorrect_unresolved_or_escalated": "Wrong (escalated)"}
+    items = [(names.get(k, k), v) for k, v in sorted(cats.items(), key=lambda kv: -kv[1])]
+    _texfile("fig_failures", [r"\begin{figure}[t]", r"\centering", r"\begin{tikzpicture}",
+        rf"\begin{{axis}}[xbar,width=0.85\columnwidth,height=4.2cm,xmin=0,xlabel={{Cases}},"
+        rf"symbolic y coords={{{','.join(n for n, _ in items) or 'none'}}},ytick=data,"
+        r"y tick label style={font=\scriptsize},nodes near coords,nodes near coords style={font=\tiny},bar width=6pt]",
+        rf"\addplot coordinates {{{' '.join(f'({v},{n})' for n, v in items)}}};", r"\end{axis}", r"\end{tikzpicture}",
+        r"\caption{Failure categories of VeriDx on the evaluation set.}", r"\label{fig:failures}", r"\end{figure}"])

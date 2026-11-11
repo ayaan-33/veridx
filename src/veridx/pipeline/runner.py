@@ -82,10 +82,14 @@ def run_system(name: str, cases: list[Case], stages: list[Stage], client: LLMCli
             if old is not None and client.repeat:
                 previous = old.detail.get("reproducibility", {})
                 current = run_metadata(client, case, stage, source)
-                for field in ("source_sha256", "requested_seed", "case_sha256", "repeat"):
+                # the trial identity must not change; a changed source hash (e.g. an edit
+                # to report-only code between resumed rounds) is recorded, not fatal
+                for field in ("requested_seed", "case_sha256", "repeat"):
                     if previous.get(field) != current[field]:
                         raise RuntimeError(f"Refusing mixed configurations in {out}; {field} changed. "
                                            "Use a new --repeat or explicitly --overwrite.")
+                if previous.get("source_sha256") != current["source_sha256"]:
+                    old.detail.setdefault("source_changed_since", current["source_sha256"])
             if old is not None and not _incomplete(old):
                 records.append(old)
                 continue
