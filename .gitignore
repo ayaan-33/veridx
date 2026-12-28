@@ -66,3 +66,9 @@ paper/*.out
 paper/main.pdf
 paper.zip
 paper/*_as_compiled_*
+
+results/phase3/*/private/
+results/phase3/mock/
+
+# Published study metadata lives in results/phase3/snapshot/
+results/phase3/live/

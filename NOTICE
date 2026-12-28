@@ -1,0 +1,5 @@
+Third-party material
+- MAC dataset and prompts: Copyright (c) 2024 geteff1 (Chen et al.), MIT License,
+  https://github.com/geteff1/Multi-agent-conversation-for-disease-diagnosis
+  (the dataset is downloaded at run time; tests/fixtures holds 3 cases from it).
+- Orphadata (Orphanet) data: CC BY 4.0, https://www.orphadata.com

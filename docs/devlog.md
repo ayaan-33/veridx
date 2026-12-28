@@ -183,3 +183,11 @@ the measured effect. Entries are in date order.
 - **Effect:** judge vs. each annotator: 100% agreement, kappa 1.00 on the 44
   pairs still judge-decided after re-scoring; controls 97%, kappa 0.94 (35
   pairs). The repeat trials can resume in later rounds.
+
+### 2026-12-28 — First-visit replication
+
+Replaced proposal-conditioned review in a separate experiment with three blinded diagnoses and a deterministic majority rule. Isolated 20 pilot cases from the primary 222 and locked the original development IDs. The literal-name audit flagged 6/60 development and 14/222 primary visits. Rechecked the historical planted set and found only 8/220 claims in the saved aggregate. Narrowed the paper to an exploratory audit. Verified all 2,718 offline records and three mock fits. Live Gemini 503 responses and Groq limits interrupted collection. Added bounded retries, preserved failures and kept model assignments fixed. See docs/phase3.md for the analysis rules.
+
+### 2026-12-28 — Retrospective audits and release
+
+The score file differs from its archived digest. The 17 current pairs include five additional joint misses. Exact McNemar p = 1.00, paired bootstrap interval −11.8 to 23.5 percentage points. Recomputed verifier kappa differed from the original summary even on the original IDs. Preserved the discrepancy. A separate offline sentence screen found 28 of 39 edits with 25 unedited flags across 220 claims. Its F1 difference against whole-record overlap had an interval crossing zero. The screen does not change the ongoing study. Verified 43 tests and both analyses in a clean release copy. Published the paper and code at https://github.com/ayaan-33/veridx-replication and verified an anonymous download against the local PDF checksum.

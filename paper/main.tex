@@ -25,31 +25,32 @@
 
 \begin{document}
 
-\title{VeriDx: Evaluating Independent Verification, Evidence Grounding, and Calibrated Escalation for Rare-Disease Diagnosis}
+\title{When Reviewers Agree on the Wrong Diagnosis: A Paired Pilot Study of VeriDx in Rare-Disease Cases}
 
-\author{
-\IEEEauthorblockN{Gri Raj}
-\IEEEauthorblockA{Roll no. 23I-0601\\
-Dept. of Computer Science, FAST-NUCES\\
-Islamabad, Pakistan\\
-\textcolor{red}{i230601@isb.nu.edu.pk}}
-\and
-\IEEEauthorblockN{Ayaan Naveed}
-\IEEEauthorblockA{Roll no. 23I-0041\\
-Dept. of Computer Science, FAST-NUCES\\
-Islamabad, Pakistan\\
-\textcolor{red}{i230041@isb.nu.edu.pk}}
-\and
-\IEEEauthorblockN{Project code: G1-05}
-\IEEEauthorblockA{AI4015 Agentic AI, Fall 2026\\
-Supervisor: Muhammad Sajjad}
-}
+\author{\IEEEauthorblockN{Gri Raj and Ayaan Naveed}
+\IEEEauthorblockA{Department of Computer Science, FAST-NUCES, Islamabad, Pakistan}}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 \maketitle
 
 \begin{abstract}
 
-One problem with the use of large language models is that they can give plausible explanations that are diagnostic, yet fail to account for evidence that contradicts their own findings. A good answer is multi-agent discussion, but it does not imply independent verification as part of a shared discussion. We introduce VeriDx, a modular diagnostic verification system consisting of isolated verifiers from various model families, atomic claim verification against the patient records and Orphadata, and a development-fitted confidence calibrator, plus an escalation option. Our test is an execution snapshot of a fixed subset of 20 cases from the 302-case MAC rare-disease dataset, using the first case visits. The top-1 accuracy of VeriDx is 66.7\% on 12 cases, while the single-model baseline is 38.9\% on 18 cases. The results are comparable on the 12 jointly scored cases: 66.7\% and 58.3\% accuracy, with no statistically detectable difference. The components oriented towards safety demonstrate the following limitations: mean pairwise verifier error agreement is 0.876, calibration increases the expected calibration error from 0.325 to 0.440, and accepted-case accuracy is 60.0\%. Claim-level checking obtains an F1 score of 0.571 on eight evaluable planted-error claims, while a holistic checker obtains 0.800. Trajectory analysis shows that supported patient facts can coexist with an incorrect diagnostic inference, and that the aggregation rule can accept a proposal even when there are several refutations. The contribution is an auditable implementation and a reproducible analysis of these failure mechanisms, rather than evidence of clinical readiness.
+What does a second opinion add when reviewers see the same proposed diagnosis? We examined 20 published first visits using VeriDx, a system combining isolated reviews, evidence checks and calibrated escalation. The archived report included 12 paired outcomes. The available score files yield 17 pairs, with eight correct diagnoses for VeriDx and seven for a single model. Only three pairs differed in correctness. The paired difference was 5.9 percentage points (95\% bootstrap interval $-11.8$ to $23.5$, exact McNemar $p=1.00$). Calibration increased the Brier score by 0.141 on these pairs. In a separate audit of 220 claims, a sentence-level screen identified 28 of 39 planted edits and also flagged 25 unedited claims. One accepted diagnosis illustrates the gap between grounding and inference. All 12 observations were supported, yet two reviewers rejected the diagnosis and the reference confirmed the mismatch. The study identifies failure mechanisms and leaves the comparative benefit of verification unresolved.
 \end{abstract}
 
 \begin{IEEEkeywords}
@@ -61,26 +62,20 @@ Multi-agent systems, rare-disease diagnosis, evidence grounding, confidence cali
 
 \para{Motivation.} Rare-disease diagnosis combines uncommon conditions, overlapping features, and evidence distributed across patient histories. The collective burden is substantial~\cite{nguengang2020prevalence}. Studies show that language models can also relate case descriptions to medical knowledge, as in clinical-knowledge studies~\cite{singhal2023medpalm}, differential-diagnosis studies~\cite{mcduff2025ddx}, and diagnostic-conversation studies~\cite{tu2025amie}. However, strong explanations may mask poor inferences. Hallucination is related to false facts and the lack of enough supporting evidence for conclusions~\cite{ji2023hallucination}.
 
-\para{Multi-agent diagnosis.} The approach presented by Chen et al.~\cite{chen2025mac} places doctor agents and a supervisor in a shared discussion. Its strongest reported configuration uses four doctors and GPT-4, providing our architectural baseline. The published results do not represent the results of GPT-4o-mini, which was an initial project choice. Structured collaboration is also encouraged by MedAgents and MDAgents~\cite{tang2024medagents,kim2024mdagents}. We ask whether there are other agents that provide checks different from the proposing agent in an important way.
+\para{Multi-agent diagnosis.} Chen et al.~\cite{chen2025mac} report their strongest results with four doctors, a supervisor and GPT-4 in a shared discussion. We adopt this architecture as a baseline. Like MedAgents and MDAgents~\cite{tang2024medagents,kim2024mdagents}, it raises a practical question. What does a second opinion add when the reviewer has already seen the first?
 
 \para{Research gaps.} We investigate three gaps. First, a shared transcript can pass along a first error to all of the participants, and a shared model can perpetuate the same blind spots. Attention to this dependence~\cite{du2024debate,liang2024divergent} is motivated by debate and divergent-thinking methods. Second, the probability of correctness is not part of agreement scores, and therefore calibration and selective prediction should be evaluated as separate tasks~\cite{guo2017calibration,geifman2017selective}. Third, final-label accuracy is not an indicator of whether the explanation contains unsupported intermediate claims. Atomic factual evaluation and consistency-based checking offer useful starting points~\cite{min2023factscore,manakul2023selfcheckgpt}.
 
-\para{Approach.} Proposals are separate from verification in VeriDx. Every verifier gets a new context, and a deterministic aggregator merges the verdict of the verifier with claim-level evidence. A learned mapping transforms the combined score into a level of confidence to support acceptance, bounded revision, or escalation. We make a distinction between the concept of architectural isolation, enforced by the implementation, and the concept of statistical independence, which only measured errors can support.
+\para{Approach.} Each verifier reviews the proposal in a fresh context. VeriDx combines the verdicts with evidence checks and maps the resulting score to a confidence estimate. Separate contexts prevent reviewers from reading one another's responses. They can still share the proposer's mistakes.
 
 \para{Research questions.}
 \begin{itemize}
   \item \textbf{RQ1 (Gap 1):} Do isolated (heterogeneous) verifiers reduce error agreement and/or harmful diagnostic revisions compared to shared-context or same-model alternatives?
   \item \textbf{RQ2 (Gap 2):} Does development-fitted calibration improve the quality of probabilities and focus on correct predictions in accepted cases?
-  \item \textbf{RQ3 (Gap 3):} Is it more effective to obtain a more accurate detection of planted and natural errors by using atomic claim checking than holistic assessment?
+  \item \textbf{RQ3 (Gap 3):} Which claims does the evidence checker flag for review, and how often do those flags coincide with planted edits or incorrect diagnoses?
 \end{itemize}
 
-\para{Contributions.}
-\begin{itemize}
-  \item A modular implementation connecting isolated verification, evidence retrieval, confidence calibration, and explicit escalation.
-  \item An evaluation protocol with fixed development/test membership, per-case scoring, judge auditing, and ablations of components.
-  \item A paired analysis and failure taxonomy showing where agreement, factual support, and calibrated confidence diverge from diagnostic correctness.
-  \item Reproducible scripts, structured trajectories, and source-linked tables that preserve both successful outputs and execution failures.
-\end{itemize}
+\para{Contributions.} We provide the verification pipeline, paired evaluation scripts and a failure taxonomy. Saved trajectories link each decision to its evidence, including cases where agreement and confidence conceal an error.
 
 
 
@@ -120,7 +115,7 @@ Here $M$ is the disease matcher and $J$ is the five-point judge; unavailable jud
 \midrule
 RQ1 & H1: Isolated, heterogeneous verifiers reduce correlated errors and harmful revisions. & E4 (Gap 1), E5 & pairwise error $\kappa$; flip-to-wrong rate & $\bar\kappa\le0.40$; FTW at least 30\% lower than MAC \\
 RQ2 & H2: Calibration improves confidence quality and selective accuracy. & E4 (Gap 2), E5 & ECE, Brier, AURC, accepted accuracy & ECE $\le0.10$; report AURC and accuracy at 80\% coverage \\
-RQ3 & H3: Atomic checking detects unsupported rationale claims. & E4 (Gap 3), E5 & precision/recall/F1 on planted errors; detection on real errors & Planted-error F1 $\ge0.75$; report precision, recall, and accepted-report support \\
+RQ3 & Exploratory audit of claim flags and their correspondence with known edits. & E4 (Gap 3), E5 & precision/recall/F1 on planted errors; detection on real errors & Planted-error F1 $\ge0.75$; report precision, recall, and accepted-report support \\
 \bottomrule
 \end{tabular}
 \end{table*}
@@ -281,35 +276,37 @@ For Gap 2, expected calibration error (ECE) uses ten equal-width confidence bins
 \end{align}
 where $e_k$ is the per-case error indicator of verifier $k$, $S_b$ the cases in confidence bin $b$ ($B=10$), and $(i)$ orders cases by decreasing confidence.
 
-Planted perturbations for Gap 3 change numbers, swap attributes, or introduce fabricated findings. A claim is flagged if it is not labelled \textsc{supported}. Precision, recall, and F1 compare these flags with the planted labels; a holistic checker receives the same claims in one assessment. Unmodified generated claims are considered negatives, although they are not necessarily true. This can give a false impression of false positives. The evaluator skips rationales whose claim-check call fails, while a failed holistic call produces no flags, creating asymmetric missingness. Real-error analysis compares contradiction and unsupported flags individually with initial diagnostic correctness. Efficiency uses tokens, model/tool calls, observed latency, and execution and judge failures.
+The generator permits number changes, swaps and fabrications. No number changes occurred in this sample. A claim is flagged if it is not labelled \textsc{supported}. Precision, recall, and F1 compare these flags with the planted labels; a holistic checker receives the same claims in one assessment. Unmodified generated claims are considered negatives, although they are not necessarily true. This can give a false impression of false positives. The evaluator skips rationales whose claim-check call fails, while a failed holistic call produces no flags, creating asymmetric missingness. Real-error analysis compares contradiction and unsupported flags individually with initial diagnostic correctness. Efficiency uses tokens, model/tool calls, observed latency, and execution and judge failures.
 
-\subsection{Statistics and base-paper comparison}
-The 95\% percentile bootstrap intervals are calculated with 1,000 case resamples~\cite{efron1979bootstrap}, together with the sample standard deviation across available trials and exact McNemar testing on common scored case IDs~\cite{mcnemar1947}. Marginal interval overlap does not replace the paired test. Published GPT-4 figures are contextual references on the original cohort, not outputs of local B2. Due to the small sample and multiple endpoints, inference is exploratory.
+\subsection{Statistical analysis}
+The original tables use 1,000 case resamples~\cite{efron1979bootstrap}. For the retrospective audit we recomputed two-sided exact McNemar tests~\cite{mcnemar1947}, percentile intervals from 10,000 paired case resamples (seed 2026), and leave-one-case-out estimates. We resampled entire rationales for claim metrics. These exploratory intervals can be unstable with few discordant pairs. We report the original tables separately because the saved VeriDx score file differs from the hash recorded at manuscript preparation.
 
 \section{Results}
 \label{sec:results}
 
 \subsection{Overall performance (E1--E3)}
-Table~\ref{tab:main} reports B0's three-trial mean top-1 accuracy of 36.3\% ($\mathrm{SD}=2.2$ percentage points). In trial 0, B0 got 38.9\% (7/18) correct answers and VeriDx got 66.7\% (8/12). The approximate trial-0 bootstrap intervals for these quantities are 17--61\% and 42--92\%, respectively. These are unpaired percentages, which makes them a combination of system behaviour and the availability of cases. On the 12 common scored cases, B0 is correct on seven and VeriDx on eight: an 8.3-point difference. There is one B0-only success and two VeriDx-only successes; the two-sided McNemar $p$-value is 1.00. Thus the snapshot does not establish superiority. The local MAC accuracy is not estimable because B2 does not make any scored test predictions.
+\para{Current score files.} Both systems have 18 scored outcomes among 20 cases, with 17 in common. On those 17, VeriDx alone succeeds twice and B0 alone once. The difference of $1/17$ has a 95\% interval of $[-11.8,23.5]$ percentage points ($p=1.00$). Leaving out one case at a time gives differences from 0 to 12.5 points. Counting only normalized name matches yields four versus two successes ($p=0.50$). This stricter rule misses some equivalent names. Assigning every missing score first against and then in favor of VeriDx bounds the full 20-case difference at $[-5,15]$ points.
 
-To quantify sensitivity without inventing outcomes, let $c$ be the observed successes, $m$ the unscored cases, and $N=20$. The extreme-case bounds $[c/N,(c+m)/N]$ are 35--45\% for B0 and 40--80\% for VeriDx. These are not confidence intervals and not predictions. They overlap and show why the available-case ranking cannot determine the full-subset ranking.
+\para{Archived analysis.} The original 12 paired IDs give eight versus seven successes ($p=1.00$, paired interval $[-16.7,33.3]$ points). Both systems missed the five additional common cases. Table~\ref{tab:main} and subsequent system tables and figures retain the original snapshot, including the three-trial B0 average. No local MAC test result was available in that snapshot. The two analyses overlap and cannot be pooled.
 \input{generated/e1_e3_main}
 
 \subsection{Gap 1: verifier independence (RQ1)}
-Mean pairwise verifier error agreement is $\bar\kappa=0.876$, exceeding the project target of 0.40 (Table~\ref{tab:gapwise}). No harmful revision is observed among the seven initially correct, jointly scored proposals. Among four initially incorrect proposals with both labels, one is corrected. Seven cases with zero observed harmful flips, and no scored MAC comparator, give only weak evidence of protection. Same-model and one-verifier variants do not provide scored trial-0 endpoints. RQ1 is therefore not supported: context isolation is implemented, but low error dependence is not demonstrated. A plausible source of anchoring is the shared proposed label and claim summary; this is an interpretation of the architecture and traces, not a causal estimate.
+The archived summary reports $\bar\kappa=0.876$ (Table~\ref{tab:gapwise}). The current verifier labels yield 0.846 on 18 scored cases and 0.768 on the original 12 IDs. We cannot reconstruct the original value from those rows. All three estimates exceed the 0.40 target. The original analysis observed no harmful flips in seven initially correct cases and one correction in four initially incorrect cases. Shared exposure to the proposal may help explain agreement, but inherited proposal labels also affect this metric.
 \input{generated/e4_gapwise}
 
 \subsection{Gap 2: calibrated escalation (RQ2)}
-Calibration worsens both probability metrics: ECE increases from 0.325 to 0.440, and the Brier score increases from 0.231 to 0.409. The calibrated ECE interval is 0.21--0.72, compared with 0.14--0.54 for raw confidence. Figures~\ref{fig:reliability} and~\ref{fig:riskcov} visualize the subset that is available for scoring. The resulting risk--coverage curves are the same for the raw and the calibrated confidence, as the saved Platt map is strictly increasing and preserves ranking. Its AURC is 0.208; selective accuracy at nominal 80\% coverage is 60.0\% (six of ten retained predictions). The threshold accepts ten of 12 scored cases, and six of these ten are correct. Both escalated scored cases are correct, so acceptance fails to concentrate correctness.
+In the archived 12 cases, calibration worsens both probability metrics: ECE increases from 0.325 to 0.440, and the Brier score increases from 0.231 to 0.409. The calibrated ECE interval is 0.21--0.72, compared with 0.14--0.54 for raw confidence. Figures~\ref{fig:reliability} and~\ref{fig:riskcov} visualize the subset that is available for scoring. The resulting risk--coverage curves are the same for the raw and the calibrated confidence, as the saved Platt map is strictly increasing and preserves ranking. Its AURC is 0.208; selective accuracy at nominal 80\% coverage is 60.0\% (six of ten retained predictions). The threshold accepts ten of 12 scored cases, and six of these ten are correct. Both escalated scored cases are correct, so acceptance fails to concentrate correctness.
 
-The saved sigmoid is steep: the 0.60 acceptance threshold corresponds to a raw score of around 0.701. Small differences in scores close to that boundary can then result in large changes in confidence. This is in keeping with the observed overconfidence, but the snapshot does not distinguish between small-sample fitting, judge changes, and model substitutions. RQ2 is not supported, and the ECE target of 0.10 is not met. Implementing a calibrator is a step; improving calibration is a result, which must be proven.
+On the 17 current pairs, the mean increase in squared probability error was 0.141 (paired 95\% interval $[0.00025,0.285]$). Raw ECE ranged from 0.273 to 0.286 across 3, 5, 10 and 15 equal-width bins. Calibrated ECE was 0.479 in each partition. The direction persists across these choices, although the sample cannot isolate the effects of the fitted slope, provider changes and judging errors.
 \input{generated/fig_reliability}
 \input{generated/fig_risk_coverage}
 
 \subsection{Gap 3: claim-level grounding (RQ3)}
-The planted-error file lists 20 input rationales, but only eight claims, including two planted errors, contribute to the saved metrics. The claim checker finds both planted errors and flags three unmodified claims: precision 0.400, recall 1.000, and F1 0.571. The holistic checker also identifies both errors but flags only one unmodified claim, giving a precision of 0.667 and an F1 of 0.800. The claim-level target of 0.75 is not reached; perfect recall on two positives does not mean high sensitivity.
+The 20 rationales contain 220 claims, including 39 planted edits. Only eight claims (3.6\%), including two edits, entered the saved comparison. The evaluator skipped rationales when claim checking failed and treated failed holistic calls as empty flag lists. The aggregate file does not identify which calls failed. The claim checker finds both planted errors and flags three unmodified claims: precision 0.400, recall 1.000, and F1 0.571. The holistic checker also identifies both errors but flags only one unmodified claim, giving a precision of 0.667 and an F1 of 0.800. Both scores describe a small, selected subset. The claim checker misses the original F1 target of 0.75. We use its flags to locate statements for review and draw no conclusion about comparative detection performance.
 
-There were 13 scored initial proposals in the real-error audit pool, five of which were wrong and eight right. Contradiction flags identify two wrong proposals (40.0\%) and flag two right ones (25.0\%). These pooled figures differ from the VeriDx-only false-alarm rate of 28.6\% on seven correct proposals. Treating every unsupported claim as an error raises pooled detection to 80.0\% but flags all correct proposals. The absence of an evidence match is therefore too broad a rejection rule in this snapshot. RQ3 receives only partial mechanistic support: the checker exposes inspectable evidence problems, but does not outperform the holistic comparison. Across the ten scored accepted reports, the final claim checks contain 82 supported, 25 not-found, and three contradicted claims. Therefore 25.5\% of the claims (28/110) are not supported under the checker, and the mean per-report fraction is 25.8\%. These are automatic support labels rather than confirmed hallucinations; they demonstrate that acceptance does not require a fully grounded report.
+\para{Retrospective evidence screen.} We processed all 220 claims without model calls. For 147 patient statements we took the best token coverage among the top three BM25 sentences. Coverage below 0.30, unmatched numbers, opposing attributes or a negation mismatch triggered review. The other 73 knowledge and inference claims went to external review and counted as unflagged for edit detection. An ablation used whole-record token coverage alone. Neither method saw edit labels or original wording during prediction.
+
+The sentence screen detected 26 of 36 fabricated findings and two of three swaps. It flagged 25 unedited claims (precision 0.528, recall 0.718, F1 0.609). Whole-record overlap detected 20 edits with 11 additional flags (F1 0.571). The paired F1 difference was 0.037 (95\% interval $[-0.083,0.176]$). Sentence F1 ranged from 0.530 to 0.636 over thresholds 0.20, 0.30 and 0.40. This retrospective comparison measures edit detection. It cannot establish superiority over the earlier holistic language model. In the original ten accepted reports, 28 of 110 claims lacked support, including three contradictions.
 
 \subsection{Gap-resolution summary}
 The repository assessment is preserved in Table~\ref{tab:gaps}. ``Partially'' for Gap 3 denotes inspectable checks and some error detection, not attainment of the F1 target. Resolution of the targeted gap does not automatically follow from an operational verification or calibration component.
@@ -323,7 +320,7 @@ Table~\ref{tab:ablation} summarizes the component-removal variants. The no-calib
 
 Full VeriDx uses approximately 10,142 tokens and 7.6 model calls per case in the reported table, versus 1,264 tokens and one call for B0: roughly eight times the tokens. Reported latency is 50.7 versus 7.6 seconds, a 6.7-fold ratio. Table~\ref{tab:efficiency} shows this accuracy--resource trade-off. These are neither standardized nor uncached figures, owing to cache reuse, concurrent requests, retries, and different sets of successful cases. Low ablation latencies are very sensitive to cached calls.
 
-\para{Illustrative cost scenario.} For cost planning only, a hypothetical uniform price of US\$1 per million tokens would suggest that a VeriDx case costs about US\$0.0101 and a B0 case about US\$0.00126. These are intended only as examples, not as measured invoices or provider prices; separate input/output tariffs and failed calls would change them. The operational snapshot contains three incomplete VeriDx runs and five judge failures, with 15 out of 20 runs employing a fallback model. Requested heterogeneity is therefore not the same as a fixed experimental treatment. Across B0 trials, normalized exact diagnosis agreement is 14/20, 13/20, and 14/20 for the pairs (0,1), (0,2), and (1,2), respectively: 68.3\% averaged over pairs. This lexical measure does not disambiguate synonymous disease names. A complete VeriDx repeat-agreement endpoint and a clean aggregate first-response JSON failure rate are not reported, and neither is equated with the run-failure rate.
+The archived run had three incomplete cases and five judge failures. Fifteen of 20 runs used a fallback. Across B0 trials, normalized names matched on 14, 13 and 14 of 20 cases for the three trial pairs (mean 68.3\%). This measure is sensitive to synonyms.
 
 The three-case development fidelity check yields the same final results under round-robin and language-model-selected MAC speakers, with both being incorrect. The latter uses 40,043 tokens per case instead of 29,478. This confirms execution of the alternative scheduler, not equivalence to AutoGen or the published MAC.
 \input{generated/e6_efficiency}
@@ -331,7 +328,7 @@ The three-case development fidelity check yields the same final results under ro
 \section{Failure Analysis}
 \label{sec:failures}
 
-Across the 20 attempted test cases, the failure audit shows four incorrect accepted diagnoses, three incomplete runs, and five judge failures, representing 20\%, 15\%, and 25\%, respectively. Eight cases are scored correct. No scored wrong-escalated or right-to-wrong category is observed. Figure~\ref{fig:failures} separates operational failures from diagnostic errors; Table~\ref{tab:failcauses} connects them to plausible remedies. The four selected trajectories are given in Table~\ref{tab:trajectory}. The categories have different impacts: a missing score limits evaluation, whereas an accepted incorrect diagnosis directly undermines the intended decision rule.
+In the archived 20-case snapshot, the failure audit shows four incorrect accepted diagnoses, three incomplete runs, and five judge failures, representing 20\%, 15\%, and 25\%, respectively. Eight cases are scored correct. No scored wrong-escalated or right-to-wrong category is observed. Figure~\ref{fig:failures} separates operational failures from diagnostic errors; Table~\ref{tab:failcauses} connects them to plausible remedies. The four selected trajectories are given in Table~\ref{tab:trajectory}. The categories have different impacts: a missing score limits evaluation, whereas an accepted incorrect diagnosis directly undermines the intended decision rule.
 \input{generated/fig_failures}
 
 \begin{table}[t]
@@ -377,22 +374,22 @@ The checker establishes whether observations were stated, while acceptance requi
 \section{Limitations and Threats to Validity}
 \label{sec:limits}
 
-\para{Internal validity.} Unequal score availability can favor cases that are easier to execute or judge; paired analysis retains only 12 cases. Provider substitutions change the treatment, verifier C shares the proposer's family, and the same-model ablation changes temperature. Development calibration uses an earlier judge configuration and lacks a complete fit-time manifest. The effect of these factors cannot be separated here.
+\para{Internal validity.} Unequal score availability can favor cases that are easier to execute or judge; the archive retains 12 pairs and the current files retain 17. Provider substitutions change the treatment, verifier C shares the proposer's family, and the same-model ablation changes temperature. Development calibration uses an earlier judge configuration and lacks a complete fit-time manifest. The effect of these factors cannot be separated here.
 
-\para{Construct validity.} Matcher and judge scores measure disease equivalence, not clinical utility or patient outcomes. Judge--verifier family overlap and the small author audit limit independence. Error $\kappa$ partly reflects inherited proposal labels. Planted negatives are unmodified generated claims rather than verified truths, and only eight claims support F1. Automatic unsupported-claim rates also reflect retrieval limitations.
+\para{Construct validity.} Matcher and judge scores measure disease equivalence, not clinical utility or patient outcomes. Judge--verifier family overlap and the small author audit limit independence. Error $\kappa$ partly reflects inherited proposal labels. Planted negatives are unmodified generated claims rather than verified truths, and only eight claims support the original LLM comparison. Automatic unsupported-claim rates also reflect retrieval limitations.
 
 \para{External validity and ethics.} Published English case reports are selected and may overlap with model training data. Explicit diagnoses and confirmatory findings in some first-visit fields make them unlike undifferentiated consultations. One case per represented category cannot estimate disease-specific performance. Findings do not establish transfer to follow-up visits, other languages, prospective patients, or different providers. This research prototype's \textsc{accept} output does not authorize treatment; escalation is not an evaluated clinician handoff. Prospective assessment requires de-identified, temporally held-out cases, specialist adjudication, and a prespecified review workflow.
 
 \section{Conclusion}
 \label{sec:conclusion}
 
-VeriDx makes diagnostic verification inspectable, but the recorded safeguards do not meet their targets: verifier error agreement is 0.876, calibrated ECE is 0.440, and claim-level F1 is 0.571. The paired accuracy difference is one additional correct answer in 12 cases. The principal finding is that supported observations need not justify a diagnosis, while calibration can amplify confidence despite disagreement.
+Three discordant outcomes drive the entire observed accuracy difference. The latest score files widen the paired sample from 12 to 17 without adding a correct diagnosis for either system. The more informative finding is how an unsupported inference survived review. In case 152, evidence for patient observations offset explicit disagreement about the proposed disease. The retrospective screen located more planted edits than whole-record overlap at the cost of more false alarms. Neither result warrants a claim of improved clinical decisions.
 
-The next evaluation should fix provider identities, expand to both stages of the full test split, and include shared-context and five-verifier controls. Larger, consistently adjudicated calibration data, diagnosis-specific inference checks, and disagreement-aware acceptance should be assessed against selective risk, clinically adjudicated grounding, accuracy, and cost.
+A separate replication protocol asks reviewers for diagnoses before showing any proposal, requires a majority and blocks acceptance after a contradiction. It reserves 60 cases for calibration, 20 for pilot replication and 222 for the primary comparison. No replication outcomes enter this paper.
 
 \section*{Data and Code Availability}
 
-Code, fixed split definitions, analysis scripts, and representative trajectories are maintained at \url{https://github.com/ayaan-33/veridx}. The public MAC dataset and source code are credited to Chen et al.~\cite{macgithub}; Orphadata is accessed under its stated CC BY 4.0 terms~\cite{orphadata}. This manuscript describes the local 11 November 2026 snapshot; it does not assert that its uncommitted artifacts form a published release.
+The MIT-licensed code, saved pilot summaries, pilot score files and audit scripts are available at \url{https://github.com/ayaan-33/veridx}. The MAC cases come from Chen et al.~\cite{macgithub}. Orphadata provides reference terms under CC BY 4.0~\cite{orphadata}. Historical tables are preserved as artifacts. The new audits can be rerun without provider keys.
 
 \section*{Acknowledgment}
 The authors thank Muhammad Sajjad for supervision and feedback during the AI4015 Agentic AI semester project at FAST-NUCES, Islamabad.

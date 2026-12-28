@@ -1,0 +1,63 @@
+{
+  "complete": {
+    "42": {
+      "dev": {
+        "b0": 10,
+        "blind": 10,
+        "mac": 1
+      },
+      "pilot": {
+        "b0": 0,
+        "blind": 0,
+        "mac": 0
+      },
+      "primary": {
+        "b0": 0,
+        "blind": 0,
+        "mac": 0
+      }
+    },
+    "43": {
+      "dev": {
+        "b0": 10,
+        "blind": 9,
+        "mac": 1
+      },
+      "pilot": {
+        "b0": 0,
+        "blind": 0,
+        "mac": 0
+      },
+      "primary": {
+        "b0": 0,
+        "blind": 0,
+        "mac": 0
+      }
+    },
+    "44": {
+      "dev": {
+        "b0": 10,
+        "blind": 9,
+        "mac": 1
+      },
+      "pilot": {
+        "b0": 0,
+        "blind": 0,
+        "mac": 0
+      },
+      "primary": {
+        "b0": 0,
+        "blind": 0,
+        "mac": 0
+      }
+    }
+  },
+  "fits": [],
+  "literal_mentions": {
+    "dev": 6,
+    "pilot": 0,
+    "primary": 14
+  },
+  "mock": false,
+  "target_per_system": 906
+}
